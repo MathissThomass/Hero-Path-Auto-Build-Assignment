@@ -22,30 +22,39 @@
                         <!-- Titre -->
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="40" HorizontalAlignment="Center" VerticalAlignment="Top" Brush="Recruitment.Popup.Title.Text" Brush.FontSize="28" Text="@HeroSelectionTitle" MarginTop="10" />
 
-                        <!-- Scrollable grid 2 colonnes -->
+                        <!-- Scrollable grid 3 colonnes -->
                         <ScrollablePanel Id="Scroll" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" SuggestedHeight="420" MarginLeft="12" MarginRight="12" MarginTop="50" AutoHideScrollBars="true" ClipRect="ClipRect" InnerPanel="ClipRect\InnerList" VerticalScrollbar="..\ScrollbarParent\VerticalScrollbar">
                             <Children>
 
                                 <Widget Id="ClipRect" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MaxHeight="440" ClipContents="true">
                                     <Children>
 
-                                        <NavigatableGridWidget Id="InnerList" DataSource="{HeroItemList}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="0" MarginRight="0" MarginTop="0" MarginBottom="0" DefaultCellWidth="140" DefaultCellHeight="120" ColumnCount="3" LayoutImp.VerticalLayoutMethod="TopToBottom" StepSize="10">
+                                        <NavigatableGridWidget Id="InnerList" DataSource="{HeroItemList}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="0" MarginRight="0" MarginTop="0" MarginBottom="0" DefaultCellWidth="140" DefaultCellHeight="142" ColumnCount="3" LayoutImp.VerticalLayoutMethod="TopToBottom" StepSize="10">
                                             <ItemTemplate>
 
-                                                <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="5" MarginRight="5" StackLayout.LayoutMethod="VerticalBottomToTop" HorizontalAlignment="Center" VerticalAlignment="Top">
+                                                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="135">
                                                     <Children>
 
-                                                        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="83" MarginTop="5" MarginBottom="5" Brush="TownManagement.GovernorPopup.Governor.Background" Command.Click="ExecuteToggleHero" UpdateChildrenStates="true" IsEnabled="@IsEnabled" IsSelected="@IsSelected">
+                                                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="5" MarginRight="5" StackLayout.LayoutMethod="VerticalBottomToTop" HorizontalAlignment="Center" VerticalAlignment="Top">
                                                             <Children>
-                                                                <ImageIdentifierWidget DataSource="{Visual}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ImageId="@Id" TextureProviderName="@TextureProviderName" />
-                                                                <HintWidget DataSource="{HeroHint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" IsDisabled="true" />
-                                                                <BrushWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="TownManagement.GovernorPopup.GoldFrame" />
+
+                                                                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="83" MarginTop="3" MarginBottom="5" Brush="TownManagement.GovernorPopup.Governor.Background" Command.Click="ExecuteToggleHero" UpdateChildrenStates="true" IsEnabled="@IsEnabled" IsSelected="@IsSelected">
+                                                                    <Children>
+                                                                        <ImageIdentifierWidget DataSource="{Visual}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ImageId="@Id" TextureProviderName="@TextureProviderName" />
+                                                                        <HintWidget DataSource="{HeroHint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" IsDisabled="true" />
+                                                                        <BrushWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="TownManagement.GovernorPopup.GoldFrame" />
+                                                                    </Children>
+                                                                </ButtonWidget>
+                                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="30" HorizontalAlignment="Center" Text="@NameText" Brush="TownManagement.GovernorPopup.Name.Text" />
+
                                                             </Children>
-                                                        </ButtonWidget>
-                                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="30" HorizontalAlignment="Center" Text="@NameText" Brush="TownManagement.GovernorPopup.Name.Text" />
+                                                        </ListPanel>
+
+                                                        <Widget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="5" MarginBottom="2"
+                                                                VerticalAlignment="Bottom" Sprite="Clan\divider_mid"/>
 
                                                     </Children>
-                                                </ListPanel>
+                                                </Widget>
 
                                             </ItemTemplate>
                                         </NavigatableGridWidget>
