@@ -148,44 +148,45 @@ public class AutoAssign
     public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template, SkillObject skill,
         int initialLvl)
     {
-        var unlockedPerks = CharacterUtils.GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill));
-        var templatePerkList = template.PerkList.FindAll(perk => perk.Enable).Select(perk => perk.StringId).ToList();
-        var unlockedPerkIdInTemplate =
-            unlockedPerks.Select(perkObject => perkObject.StringId).Intersect(templatePerkList);
+        var unlockedPerks = CharacterUtils
+            .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill))
+            .OrderBy(p => p.RequiredSkillValue)
+            .ToList();
+        var templatePerkIds = template.PerkList
+            .FindAll(perk => perk.Enable)
+            .Select(perk => perk.StringId)
+            .ToHashSet();
+        var unlockedPerkIdInTemplate = unlockedPerks
+            .Select(perkObject => perkObject.StringId)
+            .Intersect(templatePerkIds);
         var perkInTemplateToAdd = PerkObject.All
             .Where(perkObject => unlockedPerkIdInTemplate.Contains(perkObject.StringId))
             .ToList();
         var settings = GlobalSettings<HeroPathSettings>.Instance;
+        bool randomEnabled = settings == null || settings.UnSelectedPerkRandomAssignment;
 
-        foreach (var perk in from perk in perkInTemplateToAdd
-                 let perkValue = target.GetPerkValue(perk)
-                 let alternativePerkValue = target.GetPerkValue(perk.AlternativePerk)
-                 where !perkValue && !alternativePerkValue
-                 select perk)
+        var handled = new HashSet<PerkObject>();
+
+        bool IsTaken(PerkObject? p) => p != null && (handled.Contains(p) || target.GetPerkValue(p));
+        bool InTemplate(PerkObject? p) => p != null && templatePerkIds.Contains(p.StringId);
+
+        foreach (var perk in unlockedPerks)
         {
-            target.AddPerk(ChoosePerkRespectingCaps(target, perk));
-        }
+            var alt = perk.AlternativePerk;
+            if (IsTaken(perk) || IsTaken(alt)) continue;
 
-        if (settings is { UnSelectedPerkRandomAssignment: false })
-        {
-            return;
-        }
-        
-        var perkToRandomize = unlockedPerks.Except(perkInTemplateToAdd);
-        foreach (var perk in perkToRandomize)
-        {
-            if (!target.GetPerkValue(perk) && perk.AlternativePerk == null)
-            {
-                target.AddPerk(ChoosePerkRespectingCaps(target, perk));
-                continue;
-            }
+            PerkObject wanted;
+            if (InTemplate(perk)) wanted = perk;
+            else if (InTemplate(alt)) wanted = alt!;
+            else if (!randomEnabled) continue;
+            else wanted = alt == null || _rng.Next(2) == 0 ? perk : alt;
 
-            if (target.GetPerkValue(perk) || perk.AlternativePerk == null ||
-                target.GetPerkValue(perk.AlternativePerk)) continue;
-            var rand = _rng.Next(2);
+            var chosen = ChoosePerkRespectingCaps(target, wanted);
+            target.AddPerk(chosen);
 
-            var picked = rand == 0 ? perk : perk.AlternativePerk;
-            target.AddPerk(ChoosePerkRespectingCaps(target, picked));
+            handled.Add(chosen);
+            handled.Add(wanted);
+            if (wanted.AlternativePerk != null) handled.Add(wanted.AlternativePerk);
         }
     }
 

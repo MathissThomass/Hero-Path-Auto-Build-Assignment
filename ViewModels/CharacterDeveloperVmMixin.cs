@@ -4,6 +4,7 @@ using Bannerlord.UIExtenderEx.ViewModels;
 using HeroPathAutoBuildAssignment.Behaviors;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
@@ -85,7 +86,6 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         int selectedIndex = assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
 
         TemplateSelector = new SelectorVM<SelectorItemVM>(items, selectedIndex, OnTemplateSelectionChanged);
-        
     }
 
     private void OnTemplateSelectionChanged(SelectorVM<SelectorItemVM> selector)
@@ -149,6 +149,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     private void OpenTemplate()
     {
+        _vm.ExecuteReset();
         var gameState = GameStateManager.Current.CreateState<TemplateManagerState>();
         gameState.SelectedHero = _vm.CurrentCharacter?.Hero;
         GameStateManager.Current.PushState(gameState, 0);
@@ -171,9 +172,17 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             return;
         }
 
+        var settings = HeroPathSettings.Instance;
+        if (settings is { ResetAllPerksOnForceApplyTemplate: true })
+        {
+            PerkSnapshot.TakeAndClear(currentHero);
+            _vm.RefreshValues();
+        }
+
         var target = new CharacterDeveloperAutoAssignTarget(_vm.CurrentCharacter);
 
         AutoAssign.CatchUpAssignedHero(target, heroTemplate);
+        _vm.RefreshValues();
     }
 
     [DataSourceProperty]
