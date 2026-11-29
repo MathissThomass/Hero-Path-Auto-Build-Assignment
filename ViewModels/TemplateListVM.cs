@@ -170,6 +170,7 @@ public class TemplateListVM : ViewModel
         var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
+        _templateManagerCharacterList[index].SetIsNameConfirmed(true);
         RefreshTemplateList(index);
     }
 
