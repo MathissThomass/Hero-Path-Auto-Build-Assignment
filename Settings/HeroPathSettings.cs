@@ -14,6 +14,7 @@ internal sealed class  HeroPathSettings : AttributeGlobalSettings<HeroPathSettin
     private bool _attributAutomaticAssignment = true;
     private bool _focusAutomaticAssignment = true;
     private bool _unSelectedPerkRandomAssignment = true;
+    private bool _resetAllPerksOnForceApplyTemplate = false;
 
 
     [SettingPropertyBool("{=attribut_automatic_assignment_option_title}Attributes automatic assignment",
@@ -66,6 +67,27 @@ internal sealed class  HeroPathSettings : AttributeGlobalSettings<HeroPathSettin
             {
                 _unSelectedPerkRandomAssignment = value;
                 OnPropertyChanged("UnSelectedPerkRandomAssignment");
+            }
+        }
+    }
+    
+    
+    
+    
+    [SettingPropertyBool("{=reset_all_perks_on_force_apply_template_title}Reset all perks using Apply Template",
+        Order = 3,
+        RequireRestart = false,
+        HintText = "{=reset_all_perks_on_force_apply_template_hint}When enabled, clicking the Apply Template button in the Character Developer screen will reset all currently selected perks before applying the assigned template. This allows the template to replace perks that were already selected.")]
+    [SettingPropertyGroup("General")]
+    public bool ResetAllPerksOnForceApplyTemplate
+    {
+        get => _resetAllPerksOnForceApplyTemplate;
+        set
+        {
+            if (value != _resetAllPerksOnForceApplyTemplate)
+            {
+                _resetAllPerksOnForceApplyTemplate = value;
+                OnPropertyChanged("ResetAllPerksOnForceApplyTemplate");
             }
         }
     }

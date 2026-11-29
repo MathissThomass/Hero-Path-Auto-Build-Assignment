@@ -6,6 +6,7 @@
     <strings>
         <string id="templates_title" text="Templates" />
         <string id="set_skill_priority_text" text="Set the priority of this skill :" />
+        <string id="import_perk_text" text="Import perks" />
         <string id="clear_all_perks_text" text="Clear all perks" />
         <string id="clear_all_skill_perk_text" text="Clear all skill perks" />
         <string id="template_list_title" text="Template list" />
@@ -22,7 +23,7 @@
         <string id="unsaved_inquiry_title" text="There is some unsaved template" />
         <string id="unsaved_inquiry_text" text="Are you sure you want to continue?" />
         <string id="templates_force_apply" text="Apply Template" />
-        <string id="templates_force_apply_hint" text="Applies the hero assigned template by automatically assigning available attribute, focus points and perks. Existing assignments will not be changed.{newline}Use This button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod." />
+        <string id="templates_force_apply_hint" text="Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM." />
         
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Attributes automatic assignment" />
@@ -31,5 +32,7 @@
         <string id="focus_automatic_assignment_option_hint" text="Should Hero's Path automatically assign the Focus point for the heroes you assigned a template?" />
         <string id="unselected_perk_random_assignment_option_title" text="Unselected Perk random assignment" />
         <string id="unassigned_perk_random_assignment_option_hint" text="Should Hero's Path choose a random assignment for the unselected perk in the template?" />
+        <string id="reset_all_perks_on_force_apply_template_title" text="Reset all perks using Apply Template" />
+        <string id="reset_all_perks_on_force_apply_template_hint" text="When enabled, clicking the Apply Template button in the Character Developer screen will reset all currently selected perks before applying the assigned template. This allows the template to replace perks that were already selected." />
     </strings>
 </base>

@@ -4,9 +4,11 @@ using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.HarmonyPatches;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
+using HeroPathAutoBuildAssignment.Utils;
 using HeroPathAutoBuildAssignment.ViewModels;
 using TaleWorlds.Core;
 using TaleWorlds.Engine.GauntletUI;
+using TaleWorlds.InputSystem;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade.View.Screens;
 using TaleWorlds.ScreenSystem;
@@ -24,6 +26,7 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
     private SpriteCategory? _navalCategory;
     private SpriteCategory _townManagementCategory;
     public TemplateStore TemplateStore { get; set; }
+    private bool _wasInquiryActive;
 
 
     public TemplateManagerScreen(TemplateManagerState state)
@@ -35,8 +38,34 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
     {
         base.OnFrameTick(dt);
 
-        //caused to exit even with an Inquiry open and the inquiry exit before this is executed so can't just close the inquiry with this code active
-        /*if (Input.IsKeyReleased(InputKey.Escape))
+        if (_dataSource == null || _layer == null)
+        {
+            return;
+        }
+
+        bool isInquiryActive = InformationManager.IsAnyInquiryActive();
+
+        if (_layer.IsFocusedOnInput())
+        {
+            _wasInquiryActive = isInquiryActive;
+            return;
+        }
+        
+        if (isInquiryActive || _wasInquiryActive)
+        {
+            _wasInquiryActive = isInquiryActive;
+            return;
+        }
+        
+        _wasInquiryActive = false;
+
+        if (Input.IsKeyReleased(InputKey.Delete))
+        {
+            _dataSource.ExecuteDeleteSelectedTemplate();
+        }
+        
+
+        if (Input.IsKeyReleased(InputKey.Escape))
         {
             _dataSource.ExecuteCancel();
         }
@@ -44,7 +73,7 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
         if (Input.IsKeyReleased(InputKey.Enter) || Input.IsKeyReleased(InputKey.NumpadEnter))
         {
             _dataSource.ExecuteDone();
-        }*/
+        }
     }
 
     void IGameStateListener.OnActivate()
