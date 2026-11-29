@@ -50,6 +50,12 @@ public class TemplateSaveManager
             throw;
         }
     }
+    
+    public static void SaveTemplate(TemplateManagerCharacter template)
+    {
+        var dto = TemplateCharacterDto.FromModel(template);
+        SaveTemplate(dto);
+    }
 
     public static TemplateCharacterDto LoadTemplateFromFile(string filePath)
     {
@@ -236,7 +242,7 @@ public class TemplateSaveManager
         foreach (var file in files)
         {
             var dto = LoadTemplateFromFile(file);
-            if (dto.HeroIdList.Contains(hero.StringId))
+            if (!dto.HeroIdList.Contains(hero.StringId))
             {
                 continue;
             }
