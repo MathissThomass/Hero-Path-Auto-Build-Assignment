@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
@@ -20,6 +21,7 @@ public class TemplateManagerVM : ViewModel
     private MBBindingList<TemplateManagerSkillGridVM> SkillGridListVm;
     private TemplateListVM _templateListVM;
     private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private bool _hasOrderChanged;
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
     {
@@ -59,7 +61,7 @@ public class TemplateManagerVM : ViewModel
         _currentTemplateIndex = selectedIndex;
         _currentSkillGridVM = SkillGridListVm[selectedIndex];
         _templateListVM = new TemplateListVM(_templateManagerCharacterList, OnTemplateCharacterSelectedChange,
-            OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign,
+            OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign, OnTemplateMoved,
             selectedIndex);
 
         _cancelLbl = new TextObject("{=3CpNUnVl}Cancel").ToString();
@@ -113,7 +115,7 @@ public class TemplateManagerVM : ViewModel
             index++;
         }
 
-        if (unSavedTemplate)
+        if (unSavedTemplate || _hasOrderChanged)
         {
             string unsavedInquiryTitle =
                 new TextObject("{=unsaved_inquiry_title}There is some unsaved template").ToString();
@@ -149,6 +151,7 @@ public class TemplateManagerVM : ViewModel
             }
         }
 
+        TemplateSaveManager.SaveTemplateOrder(_templateManagerCharacterList.Select(t=> t.Name));
         Close();
     }
 
@@ -297,6 +300,19 @@ public class TemplateManagerVM : ViewModel
         }
 
         _currentSkillGridVM.CurrentSkill.RefreshSkillPerksState();
+    }
+    
+    private void OnTemplateMoved(int oldIndex, int newIndex)
+    {
+        var grid = SkillGridListVm[oldIndex];
+        SkillGridListVm.RemoveAt(oldIndex);
+        SkillGridListVm.Insert(newIndex, grid);
+
+        _currentTemplateIndex = newIndex;
+        _currentTemplate = _templateManagerCharacterList[newIndex];
+        _currentSkillGridVM = SkillGridListVm[newIndex];
+        _hasOrderChanged = true;
+        OnPropertyChanged("TemplateSkillGridVM");
     }
 
     private void RefreshValues()
