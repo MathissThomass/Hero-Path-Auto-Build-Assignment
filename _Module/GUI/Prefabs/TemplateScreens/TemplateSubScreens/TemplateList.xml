@@ -10,7 +10,7 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top">
             <Children>
-                <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="682" HorizontalAlignment="Left"
+                <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="645" HorizontalAlignment="Left"
                            VerticalAlignment="Top" UpdateChildrenStates="true" MarginLeft="15" MarginTop="125"
                            MarginBottom="50" StackLayout.LayoutMethod="VerticalTopToBottom">
                     <Children>
@@ -108,7 +108,6 @@
                                 <ScrollablePanel Id="TemplateElementsScrollablePanel"
                                                  WidthSizePolicy="StretchToParent"
                                                  HeightSizePolicy="StretchToParent"
-                                                 MarginLeft="3"
                                                  AutoHideScrollBars="true"
                                                  ClipRect="TemplateElementsRect"
                                                  InnerPanel="TemplateElementsRect\TemplateElementsListPanel"

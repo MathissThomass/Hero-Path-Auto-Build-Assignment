@@ -9,19 +9,18 @@
         <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="140"
                    StackLayout.LayoutMethod="HorizontalLeftToRight" AcceptDrop="true" DropEventHandledManually="true" Command.Drop="ExecuteDrop">
             <Children>
-                
-                <ListPanel WidthSizePolicy="Fixed" SuggestedWidth="40" HeightSizePolicy="CoverChildren"
+
+                <ListPanel WidthSizePolicy="Fixed" SuggestedWidth="30" HeightSizePolicy="CoverChildren"
                            VerticalAlignment="Center" StackLayout.LayoutMethod="VerticalTopToBottom">
                     <Children>
                         <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="32" SuggestedHeight="32" Brush="Party.Sort.Order.Button.Ascending" MarginBottom="6"
+                                      SuggestedWidth="30" SuggestedHeight="30" Brush="Party.Sort.Order.Button.Ascending" MarginBottom="6"
                                       IsVisible="@CanMoveUp" Command.Click="ExecuteMoveUp" />
                         <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="32" SuggestedHeight="32" Brush="Party.Sort.Order.Button.Descending"
+                                      SuggestedWidth="30" SuggestedHeight="30" Brush="Party.Sort.Order.Button.Descending"
                                       IsVisible="@CanMoveDown" Command.Click="ExecuteMoveDown" />
                     </Children>
                 </ListPanel>
-
                 <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
                               Command.Click="OnTemplateSelected" Brush="Clan.Item.Tuple"
                               DoNotPassEventsToChildren="true" IsSelected="@IsInspected"
@@ -30,23 +29,21 @@
                         <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="StretchToParent"
                                    StackLayout.LayoutMethod="HorizontalLeftToRight" UpdateChildrenStates="true">
                             <Children>
-                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent"
-                                            SuggestedWidth="300" Text="@TemplateName"/>
+                                <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@TemplateName"/>
                                 <TemplateSkillGridOverview />
                             </Children>
                         </ListPanel>
                         
                         <BrushWidget Id="DragGhost" IsVisible="false" IsDisabled="true" DoNotPassEventsToChildren="true"
                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                     SuggestedWidth="620" SuggestedHeight="140"
+                                     SuggestedWidth="560" SuggestedHeight="140"
                                      HorizontalAlignment="Left" VerticalAlignment="Top"
                                      Brush="Clan.Item.Tuple" AlphaFactor="0.85">
                             <Children>
                                 <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="StretchToParent"
                                            StackLayout.LayoutMethod="HorizontalLeftToRight">
                                     <Children>
-                                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent"
-                                                    SuggestedWidth="300" Text="@TemplateName"/>
+                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@TemplateName"/>
                                         <TemplateSkillGridOverview />
                                     </Children>
                                 </ListPanel>
