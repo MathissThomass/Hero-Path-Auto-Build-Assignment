@@ -38,7 +38,7 @@
                                                 <RichTextWidget WidthSizePolicy="StretchToParent"
                                                                 HeightSizePolicy="StretchToParent"
                                                                 Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@DeleteCurrentText"/>
+                                                                Brush.FontColor="#E04040FF" Text="@DeleteCurrentText"/>
                                             </Children>
                                         </ButtonWidget>
 
