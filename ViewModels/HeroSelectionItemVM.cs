@@ -53,13 +53,9 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _isEnabled = value;
                 OnPropertyChanged("IsEnabled");
-                OnPropertyChanged("IsHoverOverlayVisible");
             }
         }
     }
-    
-    [DataSourceProperty]
-    public bool IsHoverOverlayVisible => !_isEnabled;
 
     [DataSourceProperty]
     public bool IsSelected

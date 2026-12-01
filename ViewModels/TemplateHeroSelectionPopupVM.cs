@@ -277,7 +277,11 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             {
                 _hoveredHeroDetails = value;
                 OnPropertyChanged("HoveredHeroDetails");
+                OnPropertyChanged("IsDetailsVisible");
             }
         }
     }
+
+    [DataSourceProperty]
+    public bool IsDetailsVisible => _hoveredHeroDetails != null;
 }
