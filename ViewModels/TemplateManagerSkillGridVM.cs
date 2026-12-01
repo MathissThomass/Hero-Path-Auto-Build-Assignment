@@ -220,7 +220,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     [DataSourceProperty]
     public string ClearAllSkillPerkText { get; set; } =
-        new TextObject("{=clear_all_skill_perk_text}Clear all skill perks").ToString();
+        new TextObject("{=clear_all_skill_perk_text}Clear this skill perks").ToString();
 
     [DataSourceProperty]
     public string SetSkillPriorityText { get; set; } =
