@@ -35,13 +35,12 @@
                                                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="135">
                                                     <Children>
 
-                                                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="5" MarginRight="5" StackLayout.LayoutMethod="VerticalBottomToTop" HorizontalAlignment="Center" VerticalAlignment="Top">
+                                                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" MarginLeft="5" MarginRight="5" StackLayout.LayoutMethod="VerticalBottomToTop" HorizontalAlignment="Center" VerticalAlignment="Top" Command.HoverBegin="ExecuteHover" Command.HoverEnd="ExecuteEndHover">
                                                             <Children>
 
-                                                                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="83" MarginTop="3" MarginBottom="5" Brush="TownManagement.GovernorPopup.Governor.Background" Command.Click="ExecuteToggleHero" UpdateChildrenStates="true" IsEnabled="@IsEnabled" IsSelected="@IsSelected">
+                                                                <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="83" MarginTop="3" MarginBottom="5" Brush="TownManagement.GovernorPopup.Governor.Background" Command.Click="ExecuteToggleHero" Command.HoverBegin="ExecuteHover" Command.HoverEnd="ExecuteEndHover" UpdateChildrenStates="true" IsEnabled="@IsEnabled" IsSelected="@IsSelected">
                                                                     <Children>
                                                                         <ImageIdentifierWidget DataSource="{Visual}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" ImageId="@Id" TextureProviderName="@TextureProviderName" />
-                                                                        <HintWidget DataSource="{HeroHint}" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Command.HoverBegin="ExecuteBeginHint" Command.HoverEnd="ExecuteEndHint" IsDisabled="true" />
                                                                         <BrushWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="TownManagement.GovernorPopup.GoldFrame" />
                                                                     </Children>
                                                                 </ButtonWidget>
@@ -95,6 +94,40 @@
                     </Children>
                 </Widget>
 
+                <!-- Panel Details Hovered Hero -->
+                <Widget IsVisible="@IsDetailsVisible" DoNotAcceptEvents="true"
+                        WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                        HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="460">
+                    <Children>
+                        <Widget DataSource="{HoveredHeroDetails}" DoNotAcceptEvents="true"
+                                WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="330"
+                                Sprite="governor_popup_9" ExtendLeft="13" ExtendTop="5" ExtendRight="13" ExtendBottom="14">
+                            <Children>
+                                <ListPanel WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
+                                           StackLayout.LayoutMethod="VerticalBottomToTop"
+                                           MarginLeft="15" MarginRight="15" MarginTop="15" MarginBottom="15">
+                                    <Children>
+                                        <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="36"
+                                                    Brush="Recruitment.Popup.Title.Text" Brush.FontSize="24" Text="@Name"/>
+                                        <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="4"
+                                                MarginBottom="8" Sprite="Clan\divider_mid"/>
+                                        <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
+                                                        MarginBottom="6" Brush="TownManagement.GovernorPopup.Name.Text"
+                                                        Brush.FontSize="18" Text="@TemplateText"/>
+                                        <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
+                                                        MarginBottom="6" Brush="TownManagement.GovernorPopup.Name.Text"
+                                                        Brush.FontSize="18" Text="@ActionText"/>
+                                        <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
+                                                        MarginBottom="10" Brush="TownManagement.GovernorPopup.Name.Text"
+                                                        Brush.FontSize="16" Text="@InfoText"/>
+                                        <TemplateSkillGridOverview/>
+                                    </Children>
+                                </ListPanel>
+                            </Children>
+                        </Widget>
+                    </Children>
+                </Widget>
+                
             </Children>
         </Widget>
     </Window>

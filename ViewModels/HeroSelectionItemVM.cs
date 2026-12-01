@@ -14,8 +14,10 @@ public class HeroSelectionItemVM : ViewModel
     private CharacterImageIdentifierVM _visual;
     public readonly Hero Hero;
     private Action<bool, Hero> _onHeroSelected;
+    private Action<Hero?> _onHeroHovered;
 
-    public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected)
+    public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected,
+        Action<Hero?> onHeroHovered)
     {
         Hero = hero;
         _isEnabled = isEnabled;
@@ -23,6 +25,7 @@ public class HeroSelectionItemVM : ViewModel
         _nameText = hero?.Name?.ToString() ?? "Unknown";
         _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
+        _onHeroHovered = onHeroHovered;
     }
 
     private void ExecuteToggleHero()
@@ -30,12 +33,15 @@ public class HeroSelectionItemVM : ViewModel
         if (!IsEnabled)
         {
             return;
-        } 
+        }
 
         IsSelected = !IsSelected;
         _onHeroSelected(IsSelected, Hero);
     }
-    
+
+    private void ExecuteHover() => _onHeroHovered(Hero);
+
+    private void ExecuteEndHover() => _onHeroHovered(null);
 
     [DataSourceProperty]
     public bool IsEnabled
@@ -47,9 +53,13 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _isEnabled = value;
                 OnPropertyChanged("IsEnabled");
+                OnPropertyChanged("IsHoverOverlayVisible");
             }
         }
     }
+    
+    [DataSourceProperty]
+    public bool IsHoverOverlayVisible => !_isEnabled;
 
     [DataSourceProperty]
     public bool IsSelected

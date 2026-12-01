@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -25,6 +26,9 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private Hero? _selectedHero;
     private Action<Hero>? _onHeroConfirmed;
     public event Action? ModeChanged;
+    private HeroDetailsVM? _hoveredHeroDetails;
+    private readonly ITeleportationCampaignBehavior _teleportationBehavior;
+    private List<TemplateManagerCharacter>? _templateList;
     
     private bool _isConfirmEnabled;
     private bool _isConfirmButtonVisible;
@@ -41,6 +45,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _AssignToHeroTitle = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
         _ImportPerksTitle = new TextObject("{=import_perk_text}Import perks").ToString();
         _currentMode = HeroSelectionMode.Close;
+        _teleportationBehavior = Campaign.Current.GetCampaignBehavior<ITeleportationCampaignBehavior>();
     }
 
     public void OpenForTemplate(TemplateManagerCharacter template, List<TemplateManagerCharacter> templateList)
@@ -75,6 +80,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _onHeroConfirmed = null;
         IsConfirmEnabled = false;
         IsConfirmButtonVisible = false;
+        HoveredHeroDetails = null;
         HeroItemList.Clear();
         OnPropertyChanged("HeroItemList");
     }
@@ -91,13 +97,19 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         ModeChanged?.Invoke();
     }
     
+    public void SetTemplateList(List<TemplateManagerCharacter> templateList)
+    {
+        _templateList = templateList;
+    }
+    
     public void RefreshItemListForTemplate(List<TemplateManagerCharacter> templateList)
     {
         HeroItemList.Clear();
+        HoveredHeroDetails = null;
         var list = TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate);
         foreach (var heroSelectionItem in list)
         {
-            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected));
+            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected, OnHeroHovered));
         }
         OnPropertyChanged("HeroItemList");
     }
@@ -105,10 +117,11 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private void RefreshItemList()
     {
         HeroItemList.Clear();
+        HoveredHeroDetails = null;
         var list = TemplateHeroUtils.GetHeroSelectionEntries();
         foreach (var heroSelectionItem in list)
         {
-            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected));
+            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected, OnHeroHovered));
 
         }
         OnPropertyChanged("HeroItemList");
@@ -145,6 +158,21 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         }
 
         IsConfirmEnabled = _selectedHero != null;
+    }
+    
+    private void OnHeroHovered(Hero? hero)
+    {
+        if (hero == null)
+        {
+            HoveredHeroDetails = null;
+            return;
+        }
+
+        var assignedTemplate = _templateList != null
+            ? CharacterUtils.FindHeroAssignedTemplate(hero, _templateList)
+            : null;
+
+        HoveredHeroDetails = new HeroDetailsVM(hero, _teleportationBehavior, assignedTemplate);
     }
 
     private void ExecuteConfirmSelection()
@@ -235,6 +263,20 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             {
                 _isHeroListOpen = value;
                 OnPropertyChanged("IsHeroListOpen");
+            }
+        }
+    }
+    
+    [DataSourceProperty]
+    public HeroDetailsVM? HoveredHeroDetails
+    {
+        get => _hoveredHeroDetails;
+        set
+        {
+            if (value != _hoveredHeroDetails)
+            {
+                _hoveredHeroDetails = value;
+                OnPropertyChanged("HoveredHeroDetails");
             }
         }
     }

@@ -30,6 +30,7 @@ public class TemplateManagerVM : ViewModel
         _templateManagerCharacterList = new List<TemplateManagerCharacter>();
         _templateManagerCharacterList = TemplateSaveManager.LoadSavedTemplatesList();
         _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
+        _heroSelectionPopupVm.SetTemplateList(_templateManagerCharacterList);
         int selectedIndex = 0;
         if (_templateManagerCharacterList.Count > 0)
         {
