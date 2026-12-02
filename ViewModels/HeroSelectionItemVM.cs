@@ -1,6 +1,7 @@
 using System;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
+using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.ImageIdentifiers;
 using TaleWorlds.Library;
 
@@ -17,6 +18,7 @@ public class HeroSelectionItemVM : ViewModel
     private Action<Hero?> _onHeroHovered;
     private Action<Hero> _onHeroDetailsPinned;
     private bool _isHeroDetailsPinned;
+    private bool _isChild;
 
     public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected,
         Action<Hero?> onHeroHovered, Action<Hero> onHeroDetailsPinned)
@@ -29,6 +31,8 @@ public class HeroSelectionItemVM : ViewModel
         _onHeroSelected = onHeroSelected;
         _onHeroHovered = onHeroHovered;
         _onHeroDetailsPinned = onHeroDetailsPinned;
+        IsChild = (FaceGen.GetMaturityTypeWithAge(Hero.Age) <= BodyMeshMaturityType.Child);
+        
     }
 
     private void ExecuteToggleHero()
@@ -114,6 +118,23 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _isHeroDetailsPinned = value;
                 OnPropertyChanged("IsHeroDetailsPinned");
+            }
+        }
+    }
+    
+    [DataSourceProperty]
+    public bool IsChild
+    {
+        get
+        {
+            return _isChild;
+        }
+        set
+        {
+            if (value != _isChild)
+            {
+                _isChild = value;
+                OnPropertyChangedWithValue(value, "IsChild");
             }
         }
     }
