@@ -6,10 +6,10 @@
 
 
     <Window>
-        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent">
+        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
         <Children>
 
-        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent" IsVisible="@UseWarSailsSkillGrid">
+        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseWarSailsSkillGrid">
             <Children>
                 <GridWidget Id="SkillGrid" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
                             WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"
@@ -33,7 +33,7 @@
             </Children>
         </Widget>
 
-        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent" IsVisible="@UseVanillaSkillGrid">
+        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseVanillaSkillGrid">
             <Children>
                 <GridWidget Id="SkillGridVanilla" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
                             WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"

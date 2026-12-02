@@ -30,7 +30,11 @@
                                    StackLayout.LayoutMethod="HorizontalLeftToRight" UpdateChildrenStates="true">
                             <Children>
                                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Text="@TemplateName"/>
-                                <TemplateSkillGridOverview />
+                                <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent" VerticalAlignment="Center" >
+                                    <Children>
+                                        <TemplateSkillGridOverview VerticalAlignment="Center"/>
+                                    </Children>
+                                </Widget>
                             </Children>
                         </ListPanel>
                         
