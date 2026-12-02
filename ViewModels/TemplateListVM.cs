@@ -20,6 +20,7 @@ public class TemplateListVM : ViewModel
     private Action<TemplateManagerCharacter> _onCreateNewTemplate;
     private Action<TemplateManagerCharacter> _onDeleteTemplate;
     private Action<TemplateListItemVM> _onOpenHeroListToAssign;
+    private Action<int, int> _onTemplateMoved;
     private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
 
     public TemplateListVM(List<TemplateManagerCharacter> templateManagerCharacterList,
@@ -28,6 +29,7 @@ public class TemplateListVM : ViewModel
         Action<TemplateManagerCharacter> onDeleteTemplate,
         TemplateHeroSelectionPopupVM heroSelectionPopupVm,
         Action<TemplateListItemVM> onOpenHeroListToAssign,
+        Action<int, int> onTemplateMoved,
         int initialIndex = 0)
     {
         _templateManagerCharacterList = templateManagerCharacterList;
@@ -37,15 +39,17 @@ public class TemplateListVM : ViewModel
         _onDeleteTemplate = onDeleteTemplate;
         _onOpenHeroListToAssign = onOpenHeroListToAssign;
         _heroSelectionPopupVm = heroSelectionPopupVm;
+        _onTemplateMoved = onTemplateMoved;
         RefreshTemplateList(initialIndex);
     }
 
     public void RefreshTemplateList(int inspectedIndex)
     {
         ListItemVM.Clear();
-        foreach (var templateCharacter in _templateManagerCharacterList)
+        for (int i = 0; i < _templateManagerCharacterList.Count; i++)
         {
-            ListItemVM.Add(new TemplateListItemVM(templateCharacter, OnTemplateSelectedChanged));
+            ListItemVM.Add(new TemplateListItemVM(_templateManagerCharacterList[i], OnTemplateSelectedChanged,
+                OnMoveRequested, OnItemDropped, i, _templateManagerCharacterList.Count));
         }
 
         if (ListItemVM.Count > 0)
@@ -170,6 +174,7 @@ public class TemplateListVM : ViewModel
         var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
+        _templateManagerCharacterList[index].SetIsNameConfirmed(true);
         RefreshTemplateList(index);
     }
 
@@ -226,6 +231,35 @@ public class TemplateListVM : ViewModel
         } while (existingNames.Contains(candidate));
 
         return candidate;
+    }
+    
+    private void OnMoveRequested(TemplateListItemVM item, int delta)
+    {
+        int oldIndex = _listItemVm.IndexOf(item);
+        MoveTemplate(oldIndex, oldIndex + delta);
+    }
+
+    public void MoveTemplate(int oldIndex, int newIndex)
+    {
+        int count = _templateManagerCharacterList.Count;
+        if (oldIndex == newIndex || oldIndex < 0 || newIndex < 0 || oldIndex >= count || newIndex >= count)
+        {
+            return;
+        }
+
+        var template = _templateManagerCharacterList[oldIndex];
+        _templateManagerCharacterList.RemoveAt(oldIndex);
+        _templateManagerCharacterList.Insert(newIndex, template);
+
+        _onTemplateMoved(oldIndex, newIndex);
+        RefreshTemplateList(newIndex);
+    }
+    
+    private void OnItemDropped(TemplateListItemVM dragged, TemplateListItemVM target)
+    {
+        int oldIndex = _listItemVm.IndexOf(dragged);
+        int newIndex = _listItemVm.IndexOf(target);
+        MoveTemplate(oldIndex, newIndex);
     }
 
     [DataSourceProperty]

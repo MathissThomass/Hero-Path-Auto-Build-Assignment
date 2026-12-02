@@ -25,6 +25,7 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
     private SpriteCategory _clanCategory;
     private SpriteCategory? _navalCategory;
     private SpriteCategory _townManagementCategory;
+    private SpriteCategory _partyCategory;
     public TemplateStore TemplateStore { get; set; }
     private bool _wasInquiryActive;
 
@@ -85,8 +86,10 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
 
         _clanCategory = spriteData.SpriteCategories["ui_clan"];
         _townManagementCategory = spriteData.SpriteCategories["ui_town_management"];
+        _partyCategory = spriteData.SpriteCategories["ui_partyscreen"];
         _clanCategory.Load(resourceContext, uIResourceDepot);
         _townManagementCategory.Load(resourceContext, uIResourceDepot);
+        _partyCategory.Load(resourceContext, uIResourceDepot);
 
         if (spriteData.SpriteCategories.TryGetValue("ui_naval_character_developer", out var navalCategory))
         {

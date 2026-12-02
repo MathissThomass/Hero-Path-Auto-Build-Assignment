@@ -117,7 +117,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     public void ExecuteSaveTemplate()
     {
-        if (!TemplateCharacter.GetIsFromNewCreatedTemplate())
+        if (!TemplateCharacter.GetIsFromNewCreatedTemplate() || TemplateCharacter.GetIsNameConfirmed())
         {
             SaveTemplate();
         }
@@ -151,6 +151,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private void OnEnterNameAfter(string saveName)
     {
         TemplateCharacter.Name = saveName;
+        TemplateCharacter.SetIsNameConfirmed(true);
         SaveTemplate();
     }
 
@@ -219,7 +220,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     [DataSourceProperty]
     public string ClearAllSkillPerkText { get; set; } =
-        new TextObject("{=clear_all_skill_perk_text}Clear all skill perks").ToString();
+        new TextObject("{=clear_all_skill_perk_text}Clear this skill perks").ToString();
 
     [DataSourceProperty]
     public string SetSkillPriorityText { get; set; } =

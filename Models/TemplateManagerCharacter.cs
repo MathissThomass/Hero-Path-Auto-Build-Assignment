@@ -16,6 +16,8 @@ public class TemplateManagerCharacter
     public List<TemplateManagerCharacterPerk> PerkList { get; set; }
     public List<Hero> HeroList { get; set; }
     private bool _isFromNewCreatedTemplate;
+    private bool _isNameConfirmed;
+
     public TemplateCharacterDto SavedStateSnapshot { get; private set; }
 
 
@@ -154,6 +156,16 @@ public class TemplateManagerCharacter
     public void SetIsFromNewCreatedTemplate(bool newValue)
     {
         _isFromNewCreatedTemplate = newValue;
+    }
+
+    public bool GetIsNameConfirmed()
+    {
+        return _isNameConfirmed;
+    }
+
+    public void SetIsNameConfirmed(bool newValue)
+    {
+        _isNameConfirmed = newValue;
     }
 
     public void UpdateSavedStateSnapshot()

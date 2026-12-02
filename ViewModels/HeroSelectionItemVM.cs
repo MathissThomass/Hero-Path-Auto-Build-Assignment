@@ -1,6 +1,7 @@
 using System;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
+using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.ImageIdentifiers;
 using TaleWorlds.Library;
 
@@ -14,8 +15,13 @@ public class HeroSelectionItemVM : ViewModel
     private CharacterImageIdentifierVM _visual;
     public readonly Hero Hero;
     private Action<bool, Hero> _onHeroSelected;
+    private Action<Hero?> _onHeroHovered;
+    private Action<Hero> _onHeroDetailsPinned;
+    private bool _isHeroDetailsPinned;
+    private bool _isChild;
 
-    public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected)
+    public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected,
+        Action<Hero?> onHeroHovered, Action<Hero> onHeroDetailsPinned)
     {
         Hero = hero;
         _isEnabled = isEnabled;
@@ -23,6 +29,10 @@ public class HeroSelectionItemVM : ViewModel
         _nameText = hero?.Name?.ToString() ?? "Unknown";
         _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
+        _onHeroHovered = onHeroHovered;
+        _onHeroDetailsPinned = onHeroDetailsPinned;
+        IsChild = (FaceGen.GetMaturityTypeWithAge(Hero.Age) <= BodyMeshMaturityType.Child);
+        
     }
 
     private void ExecuteToggleHero()
@@ -30,12 +40,17 @@ public class HeroSelectionItemVM : ViewModel
         if (!IsEnabled)
         {
             return;
-        } 
+        }
 
         IsSelected = !IsSelected;
         _onHeroSelected(IsSelected, Hero);
     }
+
+    private void ExecuteHover() => _onHeroHovered(Hero);
+
+    private void ExecuteEndHover() => _onHeroHovered(null);
     
+    private void ExecutePinHeroDetails() => _onHeroDetailsPinned(Hero);
 
     [DataSourceProperty]
     public bool IsEnabled
@@ -89,6 +104,37 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _visual = value;
                 OnPropertyChanged("Visual");
+            }
+        }
+    }
+    
+    [DataSourceProperty]
+    public bool IsHeroDetailsPinned
+    {
+        get => _isHeroDetailsPinned;
+        set
+        {
+            if (value != _isHeroDetailsPinned)
+            {
+                _isHeroDetailsPinned = value;
+                OnPropertyChanged("IsHeroDetailsPinned");
+            }
+        }
+    }
+    
+    [DataSourceProperty]
+    public bool IsChild
+    {
+        get
+        {
+            return _isChild;
+        }
+        set
+        {
+            if (value != _isChild)
+            {
+                _isChild = value;
+                OnPropertyChangedWithValue(value, "IsChild");
             }
         }
     }

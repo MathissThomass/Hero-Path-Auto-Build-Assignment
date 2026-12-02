@@ -8,7 +8,7 @@
         <string id="set_skill_priority_text" text="Set the priority of this skill :" />
         <string id="import_perk_text" text="Import perks" />
         <string id="clear_all_perks_text" text="Clear all perks" />
-        <string id="clear_all_skill_perk_text" text="Clear all skill perks" />
+        <string id="clear_all_skill_perk_text" text="Clear this skill perks" />
         <string id="template_list_title" text="Template list" />
         <string id="delete_current_text" text="Delete current" />
         <string id="create_new_text" text="Create New" />
@@ -24,7 +24,8 @@
         <string id="unsaved_inquiry_text" text="Are you sure you want to continue?" />
         <string id="templates_force_apply" text="Apply Template" />
         <string id="templates_force_apply_hint" text="Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM." />
-        
+        <string id="hero_info_text" text="Level {LEVEL} - Age {AGE}" />
+
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Attributes automatic assignment" />
         <string id="focus_automatic_assignment_option_title" text="Focus automatic assignment" />

@@ -6,11 +6,11 @@
 
 
     <Window>
-        <Widget HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="670"
+        <Widget HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="700"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top">
             <Children>
-                <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="650" HorizontalAlignment="Left"
+                <ListPanel HeightSizePolicy="StretchToParent" WidthSizePolicy="Fixed" SuggestedWidth="645" HorizontalAlignment="Left"
                            VerticalAlignment="Top" UpdateChildrenStates="true" MarginLeft="15" MarginTop="125"
                            MarginBottom="50" StackLayout.LayoutMethod="VerticalTopToBottom">
                     <Children>
@@ -31,8 +31,8 @@
                                     <Children>
                                         <ButtonWidget Id="DeleteCurrent" DoNotPassEventsToChildren="true"
                                                       WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="ButtonBrush2" MarginRight="30"
+                                                      SuggestedWidth="200" SuggestedHeight="50"
+                                                      Brush="Popup.Delete.Button" MarginRight="30"
                                                       Command.Click="ExecuteDeleteCurrent">
                                             <Children>
                                                 <RichTextWidget WidthSizePolicy="StretchToParent"
@@ -108,7 +108,6 @@
                                 <ScrollablePanel Id="TemplateElementsScrollablePanel"
                                                  WidthSizePolicy="StretchToParent"
                                                  HeightSizePolicy="StretchToParent"
-                                                 MarginLeft="3"
                                                  AutoHideScrollBars="true"
                                                  ClipRect="TemplateElementsRect"
                                                  InnerPanel="TemplateElementsRect\TemplateElementsListPanel"

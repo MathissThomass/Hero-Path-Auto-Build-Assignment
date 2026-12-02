@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
@@ -17,6 +18,8 @@ public class TemplateSaveManager
     private const float LegacyImportantSkillPriority = 0.5f;
     private const string LegacyImportantSkillListProperty = "ImportantSkillIdList";
     private const string SkillPriorityProperty = "SkillPriorityById";
+    private const string OrderFileName = "TemplateOrder.json";
+
 
     private static string SanitizeFileName(string name)
     {
@@ -29,7 +32,8 @@ public class TemplateSaveManager
 
     private static string GetSavesFolder()
     {
-        var savesFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Mount and Blade II Bannerlord", "Configs", "Hero's Path", "SavedTemplates");
+        var savesFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            "Mount and Blade II Bannerlord", "Configs", "Hero's Path", "SavedTemplates");
         if (!Directory.Exists(savesFolder)) Directory.CreateDirectory(savesFolder);
         return savesFolder;
     }
@@ -50,7 +54,7 @@ public class TemplateSaveManager
             throw;
         }
     }
-    
+
     public static void SaveTemplate(TemplateManagerCharacter template)
     {
         var dto = TemplateCharacterDto.FromModel(template);
@@ -158,7 +162,7 @@ public class TemplateSaveManager
             template.UpdateSavedStateSnapshot();
         }
 
-        return templateManagerCharacterList;
+        return SortBySavedOrder(templateManagerCharacterList);;
     }
 
     public static void DeleteTemplate(string fileName)
@@ -174,6 +178,7 @@ public class TemplateSaveManager
             }
 
             File.Delete(path);
+            RemoveFromOrderFile(fileName);
         }
         catch (IOException e)
         {
@@ -189,6 +194,7 @@ public class TemplateSaveManager
         {
             return new Tuple<bool, string>(true, "");
         }
+
         return new Tuple<bool, string>(false, "Name already exists");
     }
 
@@ -218,7 +224,7 @@ public class TemplateSaveManager
             File.WriteAllText(newPath, newJson);
 
             File.Delete(oldPath);
-
+            RenameInOrderFile(oldFileName, newFileName);
         }
         catch (Exception e)
         {
@@ -252,7 +258,6 @@ public class TemplateSaveManager
             RemoveHeroFromLoadedStore(hero);
             return;
         }
-
     }
 
     private static void RemoveHeroFromLoadedStore(Hero hero)
@@ -271,4 +276,84 @@ public class TemplateSaveManager
         }
     }
 
+    private static string GetOrderFilePath()
+    {
+        var savesFolder = GetSavesFolder();
+        var parent = Directory.GetParent(savesFolder)?.FullName ?? savesFolder;
+        return Path.Combine(parent, OrderFileName);
+    }
+
+    public static List<string> LoadTemplateOrder()
+    {
+        try
+        {
+            var path = GetOrderFilePath();
+            if (!File.Exists(path))
+            {
+                return new List<string>();
+            }
+
+            return JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(path)) ?? new List<string>();
+        }
+        catch (Exception e)
+        {
+            TM_Log.Error($"Erreur lors de la lecture de l'ordre des templates : {e.Message}");
+            return new List<string>();
+        }
+    }
+
+    public static void SaveTemplateOrder(IEnumerable<string> templateNames)
+    {
+        try
+        {
+            var json = JsonConvert.SerializeObject(templateNames.ToList(), Formatting.Indented);
+            File.WriteAllText(GetOrderFilePath(), json);
+        }
+        catch (Exception e)
+        {
+            TM_Log.Error($"Erreur lors de l'écriture de l'ordre des templates : {e.Message}");
+        }
+    }
+    
+    private static void RenameInOrderFile(string oldName, string newName)
+    {
+        var order = LoadTemplateOrder();
+        var index = order.FindIndex(n => string.Equals(n, oldName, StringComparison.OrdinalIgnoreCase));
+        if (index < 0)
+        {
+            return;
+        }
+
+        order[index] = newName;
+        SaveTemplateOrder(order);
+    }
+    
+    private static void RemoveFromOrderFile(string name)
+    {
+        var order = LoadTemplateOrder();
+        if (order.RemoveAll(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)) > 0)
+        {
+            SaveTemplateOrder(order);
+        }
+    }
+    
+    private static List<TemplateManagerCharacter> SortBySavedOrder(List<TemplateManagerCharacter> templates)
+    {
+        var order = LoadTemplateOrder();
+        var positions = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < order.Count; i++)
+        {
+            if (!positions.ContainsKey(order[i]))
+            {
+                positions[order[i]] = i;
+            }
+        }
+
+        return templates
+            .OrderBy(t => positions.TryGetValue(t.Name ?? string.Empty, out var p) ? p : int.MaxValue)
+            .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+    
+    
 }

@@ -24,6 +24,7 @@
         <string id="unsaved_inquiry_text" text="Êtes-vous sûr de vouloir continuer?" />
         <string id="templates_force_apply" text="Appliquer le modèle" />
         <string id="templates_force_apply_hint" text="Applique le template assigné au héros en attribuant automatiquement les points d'attribut, de compétence et les atouts disponibles.{newline}Les affectations existantes ne seront pas modifiées, sauf si l'option de réinitialisation des atouts lors de l'utilisation de ce bouton est activée.{newline}Utilisez ce bouton si l'attribution automatique cesse de fonctionner ou après avoir réinitialisé des attributs, des points de compétence ou des atouts avec un autre mod ou pour réinitialiser les atouts avec l'option activée dans MCM." />
+        <string id="hero_info_text" text="Niveau {LEVEL} - Âge {AGE}" />
         
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Assignement automatic des Attributs" />
