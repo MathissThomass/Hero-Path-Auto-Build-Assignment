@@ -31,14 +31,14 @@
                                     <Children>
                                         <ButtonWidget Id="DeleteCurrent" DoNotPassEventsToChildren="true"
                                                       WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="ButtonBrush2" MarginRight="30"
+                                                      SuggestedWidth="200" SuggestedHeight="50"
+                                                      Brush="Popup.Delete.Button" MarginRight="30"
                                                       Command.Click="ExecuteDeleteCurrent">
                                             <Children>
                                                 <RichTextWidget WidthSizePolicy="StretchToParent"
                                                                 HeightSizePolicy="StretchToParent"
                                                                 Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Brush.FontColor="#E04040FF" Text="@DeleteCurrentText"/>
+                                                                Text="@DeleteCurrentText"/>
                                             </Children>
                                         </ButtonWidget>
 
