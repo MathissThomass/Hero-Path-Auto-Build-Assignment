@@ -24,6 +24,7 @@ public class AutoAssign
         {
             var weightList = new Dictionary<SkillObject, double>();
 
+            var unspentPointsBefore = target.UnspentFocusPoints;
             
             foreach (var templateSkill in template.SkillList)
             {
@@ -67,6 +68,12 @@ public class AutoAssign
             }
             
             target.AddFocus(pick, 1);
+            
+            if (target.UnspentFocusPoints >= unspentPointsBefore)
+            {
+                TM_Log.Error($"Focus not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
+                break;
+            }
         }
     }
     
@@ -78,7 +85,8 @@ public class AutoAssign
         {
             var weightList = new Dictionary<SkillObject, double>();
 
-            
+            var unspentPointsBefore = target.UnspentAttributePoints;
+
             foreach (var templateSkill in template.SkillList)
             {
                 var skill = templateSkill.Skill;
@@ -112,6 +120,12 @@ public class AutoAssign
             }
             
             target.AddAttribute(pick, 1);
+            
+            if (target.UnspentAttributePoints >= unspentPointsBefore)
+            {
+                TM_Log.Error($"Attribut not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
+                break;
+            }
         }
     }
 
