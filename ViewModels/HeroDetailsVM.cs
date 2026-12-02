@@ -1,4 +1,5 @@
-﻿using HeroPathAutoBuildAssignment.Models;
+﻿using System.Linq;
+using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
@@ -32,11 +33,27 @@ public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBeha
 
         UseWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
         UseVanillaSkillGrid = !UseWarSailsSkillGrid;
+        
+        var skills = CharacterUtils.GetSkillsWithWarSails();
+        AttributesVm = new MBBindingList<HeroAttributeHeaderVM>();
+        foreach (var skill in skills.Take(6))
+        {
+            var attribute = CharacterUtils.GetAttributeFromSkill(skill);
+            if (attribute != null)
+            {
+                AttributesVm.Add(new HeroAttributeHeaderVM(attribute, hero.GetAttributeValue(attribute)));
+            }
+        }
+
+        if (UseWarSailsSkillGrid)
+        {
+            AttributesVm.Add(new HeroAttributeHeaderVM());
+        }
 
         int maxFocus = Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
 
         SkillsVm = new MBBindingList<TemplateSkillOverviewVM>();
-        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
+        foreach (var skill in skills)
         {
             int level = hero.GetSkillValue(skill);
             int focus = hero.HeroDeveloper?.GetFocus(skill) ?? 0;
@@ -57,4 +74,5 @@ public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBeha
     [DataSourceProperty] public bool UseWarSailsSkillGrid { get; }
     [DataSourceProperty] public bool UseVanillaSkillGrid { get; }
     [DataSourceProperty] public MBBindingList<TemplateSkillOverviewVM> SkillsVm { get; }
+    [DataSourceProperty] public MBBindingList<HeroAttributeHeaderVM> AttributesVm { get; }
 }

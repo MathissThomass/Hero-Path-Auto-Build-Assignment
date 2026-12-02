@@ -39,13 +39,10 @@ public class TemplateSkillOverviewVM : ViewModel
     {
         base.RefreshValues();
         string name = _skill.Name.ToString();
-        string desc = _skill.Description.ToString();
         var extraProvider = _extraHintProvider;
         Hint = new BasicTooltipViewModel(delegate()
         {
-            GameTexts.SetVariable("STR1", name);
-            GameTexts.SetVariable("STR2", desc);
-            string text = GameTexts.FindText("str_string_newline_string", null).ToString();
+            string text = name;
             string? extra = extraProvider?.Invoke();
             return string.IsNullOrEmpty(extra) ? text : text + "\n" + extra;
         });

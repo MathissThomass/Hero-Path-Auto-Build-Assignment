@@ -15,9 +15,11 @@ public class HeroSelectionItemVM : ViewModel
     public readonly Hero Hero;
     private Action<bool, Hero> _onHeroSelected;
     private Action<Hero?> _onHeroHovered;
+    private Action<Hero> _onHeroDetailsPinned;
+    private bool _isHeroDetailsPinned;
 
     public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected,
-        Action<Hero?> onHeroHovered)
+        Action<Hero?> onHeroHovered, Action<Hero> onHeroDetailsPinned)
     {
         Hero = hero;
         _isEnabled = isEnabled;
@@ -26,6 +28,7 @@ public class HeroSelectionItemVM : ViewModel
         _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
         _onHeroHovered = onHeroHovered;
+        _onHeroDetailsPinned = onHeroDetailsPinned;
     }
 
     private void ExecuteToggleHero()
@@ -42,6 +45,8 @@ public class HeroSelectionItemVM : ViewModel
     private void ExecuteHover() => _onHeroHovered(Hero);
 
     private void ExecuteEndHover() => _onHeroHovered(null);
+    
+    private void ExecutePinHeroDetails() => _onHeroDetailsPinned(Hero);
 
     [DataSourceProperty]
     public bool IsEnabled
@@ -95,6 +100,20 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _visual = value;
                 OnPropertyChanged("Visual");
+            }
+        }
+    }
+    
+    [DataSourceProperty]
+    public bool IsHeroDetailsPinned
+    {
+        get => _isHeroDetailsPinned;
+        set
+        {
+            if (value != _isHeroDetailsPinned)
+            {
+                _isHeroDetailsPinned = value;
+                OnPropertyChanged("IsHeroDetailsPinned");
             }
         }
     }
