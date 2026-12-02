@@ -247,27 +247,21 @@ public class TemplateManagerSkillVM : ViewModel
 
         foreach (var perk in listPerks)
         {
-            if (perk.AlternativePerk != null)
+            TemplateManagerPerkVM.PerkAlternativeType altType;
+
+            if (perk.AlternativePerk == null)
             {
-                var altType = (perkAlternative == null)
-                    ? TemplateManagerPerkVM.PerkAlternativeType.FirstAlternative
-                    : TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative;
+                altType = TemplateManagerPerkVM.PerkAlternativeType.NoAlternative;
 
-                var vm = new TemplateManagerPerkVM(perk, altType, IsPerkSelected, OnPerkSelectedChange);
-                Perks.Add(vm);
-
-                if (altType == TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative)
-                    perkAlternative = null;
-                else
-                    perkAlternative = perk.AlternativePerk;
             }
             else
             {
-                var vm = new TemplateManagerPerkVM(perk,
-                    TemplateManagerPerkVM.PerkAlternativeType.NoAlternative, IsPerkSelected, OnPerkSelectedChange);
-                Perks.Add(vm);
-                perkAlternative = null;
+                altType = perk.StringId.CompareTo(perk.AlternativePerk.StringId) < 0
+                    ? TemplateManagerPerkVM.PerkAlternativeType.FirstAlternative
+                    : TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative;
             }
+            
+            Perks.Add(new TemplateManagerPerkVM(perk, altType, IsPerkSelected, OnPerkSelectedChange));
         }
     }
     
