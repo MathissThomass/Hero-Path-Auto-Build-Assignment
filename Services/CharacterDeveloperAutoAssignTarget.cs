@@ -9,21 +9,21 @@ namespace HeroPathAutoBuildAssignment.Services;
 public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
 {
     private readonly CharacterDeveloperHeroItemVM _vm;
-    
+
     public CharacterDeveloperAutoAssignTarget(CharacterDeveloperHeroItemVM vm)
     {
         _vm = vm;
     }
 
     public Hero Hero => _vm.Hero;
-    
+
     public int UnspentAttributePoints =>
         _vm.UnspentAttributePoints;
 
     public int UnspentFocusPoints =>
         _vm.UnspentCharacterPoints;
 
-    public int GetAttributeValue(CharacterAttribute attribute) => 
+    public int GetAttributeValue(CharacterAttribute attribute) =>
         GetAttributeVM(attribute)?.AttributeValue ?? 0;
 
     public int GetFocus(SkillObject skill) =>
@@ -51,7 +51,7 @@ public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
         return skillVM.CanAddFocus;
     }
 
-    public void AddAttribute(CharacterAttribute attribute, int amount)
+    public void AddAttributePoint(CharacterAttribute attribute)
     {
         var attributeVM = GetAttributeVM(attribute);
 
@@ -59,10 +59,11 @@ public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
         {
             return;
         }
+
         attributeVM.ExecuteAddAttributePoint();
     }
 
-    public void AddFocus(SkillObject skill, int amount)
+    public void AddFocusPoint(SkillObject skill)
     {
         var skillVM = GetSkillVM(skill);
 
@@ -70,7 +71,7 @@ public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
         {
             return;
         }
-        
+
         skillVM.ExecuteAddFocus();
     }
 
@@ -82,7 +83,7 @@ public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
         {
             return;
         }
-        
+
         perkVM.ExecuteStartSelection();
     }
 
@@ -90,7 +91,7 @@ public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
     {
         return _vm.Attributes.FirstOrDefault(x => x.AttributeType == attribute);
     }
-    
+
     private SkillVM GetSkillVM(SkillObject skill)
     {
         return _vm.Skills.FirstOrDefault(x => x.Skill == skill);

@@ -36,11 +36,11 @@ public class HeroAutoAssignTarget : IAutoAssignTarget
     public bool CanAddFocusToSkill(SkillObject skill) =>
         _hero.HeroDeveloper.CanAddFocusToSkill(skill);
 
-    public void AddAttribute(CharacterAttribute attribute, int amount) =>
-        _hero.HeroDeveloper.AddAttribute(attribute, amount);
+    public void AddAttributePoint(CharacterAttribute attribute) =>
+        _hero.HeroDeveloper.AddAttribute(attribute, 1);
 
-    public void AddFocus(SkillObject skill, int amount) =>
-        _hero.HeroDeveloper.AddFocus(skill, amount);
+    public void AddFocusPoint(SkillObject skill) =>
+        _hero.HeroDeveloper.AddFocus(skill, 1);
 
     public void AddPerk(PerkObject perk) =>
         _hero.HeroDeveloper.AddPerk(perk);

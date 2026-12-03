@@ -18,7 +18,7 @@ public interface IAutoAssignTarget
 
     bool CanAddFocusToSkill(SkillObject skill);
 
-    void AddAttribute(CharacterAttribute attribute, int amount);
-    void AddFocus(SkillObject skill, int amount);
+    void AddAttributePoint(CharacterAttribute attribute);
+    void AddFocusPoint(SkillObject skill);
     void AddPerk(PerkObject perk);
 }

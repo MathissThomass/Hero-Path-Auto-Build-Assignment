@@ -6,7 +6,6 @@ using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using MCM.Abstractions.Base.Global;
-using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
@@ -18,30 +17,29 @@ public static class AutoAssign
     private const double LearningRateCapMultiplier = 9.0;
     private const double MinimumLearningRate = 0.01;
 
-    
+
     public static void AutoAssignFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
-
         while (target.UnspentFocusPoints > 0)
         {
             var weightBySkill = new Dictionary<SkillObject, double>();
 
             var unspentPointsBefore = target.UnspentFocusPoints;
-            
+
             foreach (var templateSkill in template.SkillList)
             {
                 weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
             }
-            
+
             var pick = CharacterUtils.PickSkillByWeight(weightBySkill);
 
             if (pick == null)
             {
                 break;
             }
-            
-            target.AddFocus(pick, 1);
-            
+
+            target.AddFocusPoint(pick);
+
             if (target.UnspentFocusPoints >= unspentPointsBefore)
             {
                 TM_Log.Error($"Focus not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
@@ -49,12 +47,12 @@ public static class AutoAssign
             }
         }
     }
-    
+
     public static void AutoAssignAttributPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var attributesWithoutRoom = new HashSet<CharacterAttribute>();
 
-        while(target.UnspentAttributePoints > 0)
+        while (target.UnspentAttributePoints > 0)
         {
             var weightBySkill = new Dictionary<SkillObject, double>();
 
@@ -64,7 +62,7 @@ public static class AutoAssign
             {
                 weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
             }
-            
+
             var pick = CharacterUtils.PickAttributByWeight(weightBySkill, attributesWithoutRoom);
 
             if (pick == null)
@@ -77,9 +75,9 @@ public static class AutoAssign
                 attributesWithoutRoom.Add(pick);
                 continue;
             }
-            
-            target.AddAttribute(pick, 1);
-            
+
+            target.AddAttributePoint(pick);
+
             if (target.UnspentAttributePoints >= unspentPointsBefore)
             {
                 TM_Log.Error($"Attribut not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
@@ -91,7 +89,7 @@ public static class AutoAssign
     public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var settings = GlobalSettings<HeroPathSettings>.Instance;
-        
+
         if (target == null || template == null || settings == null)
         {
             return;
@@ -118,7 +116,8 @@ public static class AutoAssign
         }
     }
 
-    public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template, SkillObject skill,
+    public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
+        SkillObject skill,
         int initialLvl)
     {
         var unlockedPerks = CharacterUtils
@@ -162,7 +161,7 @@ public static class AutoAssign
             if (wanted.AlternativePerk != null) handled.Add(wanted.AlternativePerk);
         }
     }
-        
+
     private static double CalculateInverseLearningRate(IAutoAssignTarget target, SkillObject skill)
     {
         double learningRate = CharacterUtils.GetLearningRate(target, skill);
@@ -186,11 +185,11 @@ public static class AutoAssign
             : inverseLearningRate * (1.0 + templateSkill.SkillPriority);
     }
 
-    private static double CalculateAttributeWeight(IAutoAssignTarget target, TemplateManagerCharacterSkill templateSkill)
+    private static double CalculateAttributeWeight(IAutoAssignTarget target,
+        TemplateManagerCharacterSkill templateSkill)
     {
         return target.CanAddFocusToSkill(templateSkill.Skill)
             ? CalculateInverseLearningRate(target, templateSkill.Skill) * (1.0 + templateSkill.SkillPriority)
             : 0;
     }
-
 }
