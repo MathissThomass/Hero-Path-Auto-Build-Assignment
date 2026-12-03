@@ -14,6 +14,7 @@
         <string id="create_new_text" text="Create New" />
         <string id="duplicate_current_template_text" text="Duplicate current template" />
         <string id="rename_current_template_text" text="Rename current template" />
+        <string id="template_name_already_exists" text="Name already exists" />
         <string id="assign_to_hero_text" text="Assign to hero" />
         <string id="new_created_template_text" text="New created template" />
         <string id="new_template_inquiry_title" text="Enter the template name" />

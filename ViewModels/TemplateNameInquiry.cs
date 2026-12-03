@@ -19,7 +19,7 @@ internal static class TemplateNameInquiry
             negativeText: GameTexts.FindText("str_cancel", null).ToString(),
             affirmativeAction: onNameConfirmed,
             negativeAction: InformationManager.HideInquiry,
-            textCondition: TemplateSaveManager.CheckIfNameExists,
+            textCondition: TemplateSaveManager.ValidateNewTemplateName,
             defaultInputText: defaultName);
         InformationManager.ShowTextInquiry(textInquiry);
     }

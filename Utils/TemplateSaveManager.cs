@@ -9,6 +9,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.Localization;
 using Path = System.IO.Path;
 
 namespace HeroPathAutoBuildAssignment.Utils;
@@ -31,6 +32,11 @@ public static class TemplateSaveManager
         return cleaned;
     }
 
+    private static string GetTemplateFilePath(string templateName)
+    {
+        return Path.Combine(GetSavesFolder(), SanitizeFileName(templateName) + TemplateFileExtension);
+    }
+
     private static string GetSavesFolder()
     {
         var savesFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
@@ -39,15 +45,12 @@ public static class TemplateSaveManager
         return savesFolder;
     }
 
-    public static void SaveTemplate(TemplateCharacterDto data)
+    public static void SaveTemplate(TemplateCharacterDto templateDto)
     {
         try
         {
-            var saveFolder = GetSavesFolder();
-            string fileName = SanitizeFileName(data.Name) + TemplateFileExtension;
-            string path = Path.Combine(saveFolder, fileName);
-            string json = JsonConvert.SerializeObject(data, Formatting.Indented);
-            File.WriteAllText(path, json);
+            string json = JsonConvert.SerializeObject(templateDto, Formatting.Indented);
+            File.WriteAllText(GetTemplateFilePath(templateDto.Name), json);
         }
         catch (JsonException e)
         {
@@ -79,7 +82,7 @@ public static class TemplateSaveManager
         {
             return;
         }
-        
+
         foreach (var file in ListSavedTemplates())
         {
             try
@@ -163,20 +166,19 @@ public static class TemplateSaveManager
 
         return SortBySavedOrder(templateManagerCharacterList);
     }
-    public static void DeleteTemplate(string fileName)
+
+    public static void DeleteTemplate(string templateName)
     {
         try
         {
-            var folder = GetSavesFolder();
-            var path = Path.Combine(folder, SanitizeFileName(fileName) + TemplateFileExtension);
-
-            if (!File.Exists(path))
+            string filePath = GetTemplateFilePath(templateName);
+            if (!File.Exists(filePath))
             {
                 return;
             }
 
-            File.Delete(path);
-            RemoveFromOrderFile(fileName);
+            File.Delete(filePath);
+            RemoveFromOrderFile(templateName);
         }
         catch (IOException e)
         {
@@ -184,45 +186,41 @@ public static class TemplateSaveManager
         }
     }
 
-    public static Tuple<bool, string> CheckIfNameExists(string fileName)
+    public static Tuple<bool, string> ValidateNewTemplateName(string templateName)
     {
-        var folder = GetSavesFolder();
-        var path = Path.Combine(folder, fileName + TemplateFileExtension);
-        if (!File.Exists(path))
+        if (!File.Exists(GetTemplateFilePath(templateName)))
         {
-            return new Tuple<bool, string>(true, "");
+            return new Tuple<bool, string>(true, string.Empty);
         }
 
-        return new Tuple<bool, string>(false, "Name already exists");
+        return new Tuple<bool, string>(false,
+            new TextObject("{=template_name_already_exists}Name already exists").ToString());
     }
 
-    public static void RenameSaveFile(string newFileName, string oldFileName)
+    public static void RenameSaveFile(string newTemplateName, string oldTemplateName)
     {
-        var folder = GetSavesFolder();
+        string oldFilePath = GetTemplateFilePath(oldTemplateName);
+        string newFilePath = GetTemplateFilePath(newTemplateName);
 
-        string oldPath = Path.Combine(folder, SanitizeFileName(oldFileName) + TemplateFileExtension);
-        string newPath = Path.Combine(folder, SanitizeFileName(newFileName) + TemplateFileExtension);
-
-        if (!File.Exists(oldPath))
+        if (!File.Exists(oldFilePath))
         {
-            TM_Log.Error($"Template file to rename does not exist: {oldPath}");
+            TM_Log.Error($"Template file to rename does not exist: {oldFilePath}");
             return;
         }
 
         try
         {
-            string json = File.ReadAllText(oldPath);
+            var templateDto = JsonConvert.DeserializeObject<TemplateCharacterDto>(File.ReadAllText(oldFilePath));
+            templateDto?.Name = newTemplateName;
+            File.WriteAllText(newFilePath, JsonConvert.SerializeObject(templateDto, Formatting.Indented));
 
-            var data = JsonConvert.DeserializeObject<TemplateCharacterDto>(json);
+            // Two names can map to the same file name once sanitized: never delete the file just written.
+            if (!string.Equals(oldFilePath, newFilePath, StringComparison.OrdinalIgnoreCase))
+            {
+                File.Delete(oldFilePath);
+            }
 
-            data.Name = newFileName;
-
-            string newJson = JsonConvert.SerializeObject(data, Formatting.Indented);
-
-            File.WriteAllText(newPath, newJson);
-
-            File.Delete(oldPath);
-            RenameInOrderFile(oldFileName, newFileName);
+            RenameInOrderFile(oldTemplateName, newTemplateName);
         }
         catch (Exception e)
         {
@@ -312,7 +310,7 @@ public static class TemplateSaveManager
             TM_Log.Error($"Failed to write template order: {e.Message}");
         }
     }
-    
+
     private static void RenameInOrderFile(string oldName, string newName)
     {
         var order = LoadTemplateOrder();
@@ -325,7 +323,7 @@ public static class TemplateSaveManager
         order[index] = newName;
         SaveTemplateOrder(order);
     }
-    
+
     private static void RemoveFromOrderFile(string name)
     {
         var order = LoadTemplateOrder();
@@ -334,7 +332,7 @@ public static class TemplateSaveManager
             SaveTemplateOrder(order);
         }
     }
-    
+
     private static List<TemplateManagerCharacter> SortBySavedOrder(List<TemplateManagerCharacter> templates)
     {
         var order = LoadTemplateOrder();
@@ -352,6 +350,4 @@ public static class TemplateSaveManager
             .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
     }
-    
-    
 }
