@@ -1,5 +1,5 @@
-﻿using HeroPathAutoBuildAssignment.Data;
-using HeroPathAutoBuildAssignment.Services;
+﻿using HeroPathAutoBuildAssignment.AutoAssignment;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
@@ -60,7 +60,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
             {
                 return;
             }
-            
+
             if (settings.AttributAutomaticAssignment && hero.HeroDeveloper.UnspentAttributePoints > 0)
             {
                 AutoAssign.AutoAssignAttributePoint(target, heroTemplate);

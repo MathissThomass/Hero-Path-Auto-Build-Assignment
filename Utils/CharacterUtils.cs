@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Services;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;

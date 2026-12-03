@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Services;
+namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
 public class HeroAutoAssignTarget : IAutoAssignTarget
 {

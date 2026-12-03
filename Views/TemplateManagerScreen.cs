@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
-using HeroPathAutoBuildAssignment.Behaviors;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.HarmonyPatches;
-using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.ViewModels;
 using TaleWorlds.Core;

@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
-using HeroPathAutoBuildAssignment.Behaviors;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;

@@ -2,13 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Behaviors;
+namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
 public static class AutoAssign
 {

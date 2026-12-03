@@ -9,13 +9,6 @@ using TaleWorlds.Localization;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
 
-public enum HeroSelectionMode
-{
-    Multiple,
-    Single,
-    Close
-}
-
 public class TemplateHeroSelectionPopupVM : ViewModel
 {
     private MBBindingList<HeroSelectionItemVM> _heroItemList;

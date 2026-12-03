@@ -1,5 +1,5 @@
-﻿using Bannerlord.UIExtenderEx.Prefabs2;
-using Bannerlord.UIExtenderEx.Attributes;
+﻿using Bannerlord.UIExtenderEx.Attributes;
+using Bannerlord.UIExtenderEx.Prefabs2;
 
 namespace HeroPathAutoBuildAssignment.PrefabExtensionInsertPatch;
 
@@ -10,6 +10,5 @@ public class CharacterDeveloperPatchInsertTemplatesButton : Bannerlord.UIExtende
 
     public override int Index => int.MaxValue;
 
-    [PrefabExtensionFileName]
-    public string Content => "CharacterDeveloperTemplateControlsPatch";
+    [PrefabExtensionFileName] public string Content => "CharacterDeveloperTemplateControlsPatch";
 }

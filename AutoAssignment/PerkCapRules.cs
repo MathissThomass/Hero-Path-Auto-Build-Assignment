@@ -1,30 +1,30 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Services;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Behaviors;
+namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
 internal static class PerkCapRules
 {
-    
-    internal static bool HasRoomForFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template, SkillObject skill)
+    internal static bool HasRoomForFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
+        SkillObject skill)
     {
         var maxFocus = Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
         var currentFocus = target.GetFocus(skill);
         return currentFocus + 1 + CountPendingFocusBonuses(target, template, skill) <= maxFocus;
     }
 
-    internal static bool HasRoomForAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template, CharacterAttribute attribute)
+    internal static bool HasRoomForAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template,
+        CharacterAttribute attribute)
     {
         var maxAttribute = Campaign.Current.Models.CharacterDevelopmentModel.MaxAttribute;
         var currentAttribute = target.GetAttributeValue(attribute);
         return currentAttribute + 1 + CountPendingAttributeBonuses(target, template, attribute) <= maxAttribute;
     }
-    
+
     internal static PerkObject ChoosePerkRespectingCaps(IAutoAssignTarget target, PerkObject perk)
     {
         if (!GrantsBlockedBonus(target, perk))
@@ -40,8 +40,9 @@ internal static class PerkCapRules
 
         return alternative;
     }
-    
-    private static int CountPendingFocusBonuses(IAutoAssignTarget target, TemplateManagerCharacter template, SkillObject skill)
+
+    private static int CountPendingFocusBonuses(IAutoAssignTarget target, TemplateManagerCharacter template,
+        SkillObject skill)
     {
         if (skill != DefaultSkills.OneHanded && skill != DefaultSkills.TwoHanded)
         {
@@ -51,7 +52,8 @@ internal static class PerkCapRules
         return IsTemplatePerkStillPending(target, template, DefaultPerks.Crafting.WeaponMasterSmith) ? 1 : 0;
     }
 
-    private static int CountPendingAttributeBonuses(IAutoAssignTarget target, TemplateManagerCharacter template, CharacterAttribute attribute)
+    private static int CountPendingAttributeBonuses(IAutoAssignTarget target, TemplateManagerCharacter template,
+        CharacterAttribute attribute)
     {
         var count = 0;
         foreach (var perk in EnumerateAttributeGrantingPerks(attribute))
@@ -65,7 +67,8 @@ internal static class PerkCapRules
         return count;
     }
 
-    private static bool IsTemplatePerkStillPending(IAutoAssignTarget target, TemplateManagerCharacter template, PerkObject? perk)
+    private static bool IsTemplatePerkStillPending(IAutoAssignTarget target, TemplateManagerCharacter template,
+        PerkObject? perk)
     {
         if (perk == null || !template.GetPerkValue(perk) || target.GetPerkValue(perk))
         {
@@ -170,5 +173,4 @@ internal static class PerkCapRules
         public CharacterAttribute? Attribute { get; }
         public SkillObject? Skill { get; }
     }
-    
 }
