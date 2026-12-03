@@ -14,7 +14,9 @@ namespace HeroPathAutoBuildAssignment.Behaviors;
 public static class AutoAssign
 {
     private static readonly Random Rng = new();
-    private const double LearningRateCapMultiplier = 9.0;
+
+    // Above this learning rate, an additional focus point brings little benefit. Such skills are deprioritized (weight divided by the rate) and the template priority is ignored.
+    private const double MaxUsefulLearningRate = 9.0;
     private const double MinimumLearningRate = 0.01;
 
 
@@ -86,6 +88,10 @@ public static class AutoAssign
         }
     }
 
+    /// <summary>
+    /// Assigns pending perks, attribute points and focus points to the hero according to the template.
+    /// already selected perks are skipped.
+    /// </summary>
     public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var settings = GlobalSettings<HeroPathSettings>.Instance;
@@ -117,8 +123,7 @@ public static class AutoAssign
     }
 
     public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
-        SkillObject skill,
-        int initialLvl)
+        SkillObject skill, int initialLvl)
     {
         var unlockedPerks = CharacterUtils
             .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill))
@@ -173,7 +178,7 @@ public static class AutoAssign
         double inverseLearningRate = CalculateInverseLearningRate(target, skill);
         double learningRateAfterFocus = CharacterUtils.GetLearningRate(target, skill, 1);
 
-        return learningRateAfterFocus > LearningRateCapMultiplier
+        return learningRateAfterFocus > MaxUsefulLearningRate
             ? inverseLearningRate / learningRateAfterFocus
             : inverseLearningRate * (1.0 + templateSkill.SkillPriority);
     }
@@ -181,6 +186,7 @@ public static class AutoAssign
     private static double CalculateAttributeWeight(IAutoAssignTarget target,
         TemplateManagerCharacterSkill templateSkill)
     {
+        // A skill that cannot receive more focus gets no weight, so attributes that only benefit capped skills are not favored.
         return target.CanAddFocusToSkill(templateSkill.Skill)
             ? CalculateInverseLearningRate(target, templateSkill.Skill) * (1.0 + templateSkill.SkillPriority)
             : 0;
