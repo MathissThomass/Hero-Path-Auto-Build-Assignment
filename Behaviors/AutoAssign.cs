@@ -15,6 +15,7 @@ public class AutoAssign
 {
     private static readonly Random _rng = new Random();
     private const double LearningRateCapMultiplier = 9.0;
+    private const double MinimumLearningRate = 0.01;
 
     
     public static void AutoAssignFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
@@ -22,45 +23,16 @@ public class AutoAssign
 
         while (target.UnspentFocusPoints > 0)
         {
-            var weightList = new Dictionary<SkillObject, double>();
+            var weightBySkill = new Dictionary<SkillObject, double>();
 
             var unspentPointsBefore = target.UnspentFocusPoints;
             
             foreach (var templateSkill in template.SkillList)
             {
-                var skill = templateSkill.Skill;
-                if (!target.CanAddFocusToSkill(skill))
-                {
-                    weightList[skill] = 0;
-                    continue;
-                }
-
-                if (!HasRoomForFocusPoint(target, template, skill))
-                {
-                    weightList[skill] = 0;
-                    continue;
-                }
-
-                var skillPriority = templateSkill.SkillPriority;
-                var learningRate = CharacterUtils.GetLearningRate(target, skill);
-
-                var baseWeight = 1.0 / learningRate;
-                var mult = 1.0 + skillPriority;
-                double weight = baseWeight;
-                var learningRateAfterApplyFocus = CharacterUtils.GetLearningRate(target, skill, 1);
-                if ( learningRateAfterApplyFocus > LearningRateCapMultiplier)
-                {
-                    weight /= learningRateAfterApplyFocus;
-                }
-                else
-                {
-                    weight *= mult;
-                }
-
-                weightList[skill] = weight;
+                weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
             }
             
-            var pick = CharacterUtils.PickSkillByWeight(weightList);
+            var pick = CharacterUtils.PickSkillByWeight(weightBySkill);
 
             if (pick == null)
             {
@@ -83,30 +55,16 @@ public class AutoAssign
 
         while(target.UnspentAttributePoints > 0)
         {
-            var weightList = new Dictionary<SkillObject, double>();
+            var weightBySkill = new Dictionary<SkillObject, double>();
 
             var unspentPointsBefore = target.UnspentAttributePoints;
 
             foreach (var templateSkill in template.SkillList)
             {
-                var skill = templateSkill.Skill;
-                if (!target.CanAddFocusToSkill(skill))
-                {
-                    weightList[skill] = 0;
-                    continue;
-                }
-
-                var skillPriority = templateSkill.SkillPriority;
-                var learningRate = CharacterUtils.GetLearningRate(target, skill);
-
-                var baseWeight = 1.0 / learningRate;
-                var mult = 1.0 + skillPriority;
-                double weight = baseWeight * mult;
-
-                weightList[skill] = weight;
+                weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
             }
             
-            var pick = CharacterUtils.PickAttributByWeight(weightList, attributesWithoutRoom);
+            var pick = CharacterUtils.PickAttributByWeight(weightBySkill, attributesWithoutRoom);
 
             if (pick == null)
             {
@@ -202,6 +160,36 @@ public class AutoAssign
             handled.Add(wanted);
             if (wanted.AlternativePerk != null) handled.Add(wanted.AlternativePerk);
         }
+    }
+        
+    private static double CalculateInverseLearningRate(IAutoAssignTarget target, SkillObject skill)
+    {
+        double learningRate = CharacterUtils.GetLearningRate(target, skill);
+        return 1.0 / Math.Max(learningRate, MinimumLearningRate);
+    }
+
+    private static double CalculateFocusWeight(IAutoAssignTarget target,
+        TemplateManagerCharacter template, TemplateManagerCharacterSkill templateSkill)
+    {
+        SkillObject skill = templateSkill.Skill;
+        if (!target.CanAddFocusToSkill(skill) || !HasRoomForFocusPoint(target, template, skill))
+        {
+            return 0;
+        }
+
+        double inverseLearningRate = CalculateInverseLearningRate(target, skill);
+        double learningRateAfterFocus = CharacterUtils.GetLearningRate(target, skill, 1);
+
+        return learningRateAfterFocus > LearningRateCapMultiplier
+            ? inverseLearningRate / learningRateAfterFocus
+            : inverseLearningRate * (1.0 + templateSkill.SkillPriority);
+    }
+
+    private static double CalculateAttributeWeight(IAutoAssignTarget target, TemplateManagerCharacterSkill templateSkill)
+    {
+        return target.CanAddFocusToSkill(templateSkill.Skill)
+            ? CalculateInverseLearningRate(target, templateSkill.Skill) * (1.0 + templateSkill.SkillPriority)
+            : 0;
     }
 
     private static bool HasRoomForFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template, SkillObject skill)
