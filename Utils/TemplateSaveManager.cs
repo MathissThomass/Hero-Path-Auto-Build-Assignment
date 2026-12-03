@@ -13,7 +13,7 @@ using Path = System.IO.Path;
 
 namespace HeroPathAutoBuildAssignment.Utils;
 
-public class TemplateSaveManager
+public static class TemplateSaveManager
 {
     private const float LegacyImportantSkillPriority = 0.5f;
     private const string LegacyImportantSkillListProperty = "ImportantSkillIdList";

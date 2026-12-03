@@ -63,7 +63,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
             
             if (settings.AttributAutomaticAssignment && hero.HeroDeveloper.UnspentAttributePoints > 0)
             {
-                AutoAssign.AutoAssignAttributPoint(target, heroTemplate);
+                AutoAssign.AutoAssignAttributePoint(target, heroTemplate);
             }
 
             if (settings.FocusAutomaticAssignment && hero.HeroDeveloper.UnspentFocusPoints > 0)

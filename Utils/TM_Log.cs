@@ -1,11 +1,9 @@
-﻿using System;
-using System.IO;
-using TaleWorlds.Library;
+﻿using TaleWorlds.Library;
 using Debug = System.Diagnostics.Debug;
 
 namespace HeroPathAutoBuildAssignment.Utils;
 
-public class TM_Log
+public static class TM_Log
 {
     public static void Info(string msg)
     {

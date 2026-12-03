@@ -8,7 +8,7 @@ using TaleWorlds.Core;
 
 namespace HeroPathAutoBuildAssignment.Utils;
 
-public class CharacterUtils
+public static class CharacterUtils
 {
     private static readonly string[] WarSailsSkillIds = { "Mariner", "Boatswain", "Shipmaster" };
 
@@ -114,7 +114,7 @@ public class CharacterUtils
         return bestWeight <= 0 ? null : bestSkill;
     }
 
-    public static CharacterAttribute? PickAttributByWeight(Dictionary<SkillObject, double> weights,
+    public static CharacterAttribute? PickAttributeByWeight(Dictionary<SkillObject, double> weights,
         HashSet<CharacterAttribute>? excluded = null)
     {
         var sumByAttribute = new Dictionary<CharacterAttribute, double>();

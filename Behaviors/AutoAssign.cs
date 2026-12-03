@@ -25,7 +25,7 @@ public static class AutoAssign
         {
             var weightBySkill = new Dictionary<SkillObject, double>();
 
-            var unspentPointsBefore = target.UnspentFocusPoints;
+            var unspentFocusPointsBeforeAssignment = target.UnspentFocusPoints;
 
             foreach (var templateSkill in template.SkillList)
             {
@@ -41,7 +41,7 @@ public static class AutoAssign
 
             target.AddFocusPoint(pick);
 
-            if (target.UnspentFocusPoints >= unspentPointsBefore)
+            if (target.UnspentFocusPoints >= unspentFocusPointsBeforeAssignment)
             {
                 TM_Log.Error($"Focus point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
                 break;
@@ -49,7 +49,7 @@ public static class AutoAssign
         }
     }
 
-    public static void AutoAssignAttributPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
+    public static void AutoAssignAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var attributesWithoutRoom = new HashSet<CharacterAttribute>();
 
@@ -57,14 +57,14 @@ public static class AutoAssign
         {
             var weightBySkill = new Dictionary<SkillObject, double>();
 
-            var unspentPointsBefore = target.UnspentAttributePoints;
+            var unspentAttributePointsBeforeAssignment = target.UnspentAttributePoints;
 
             foreach (var templateSkill in template.SkillList)
             {
                 weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
             }
 
-            var pick = CharacterUtils.PickAttributByWeight(weightBySkill, attributesWithoutRoom);
+            var pick = CharacterUtils.PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
 
             if (pick == null)
             {
@@ -79,7 +79,7 @@ public static class AutoAssign
 
             target.AddAttributePoint(pick);
 
-            if (target.UnspentAttributePoints >= unspentPointsBefore)
+            if (target.UnspentAttributePoints >= unspentAttributePointsBeforeAssignment)
             {
                 TM_Log.Error(
                     $"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
@@ -113,7 +113,7 @@ public static class AutoAssign
 
         if (settings.AttributAutomaticAssignment && target.UnspentAttributePoints > 0)
         {
-            AutoAssignAttributPoint(target, template);
+            AutoAssignAttributePoint(target, template);
         }
 
         if (settings.FocusAutomaticAssignment && target.UnspentFocusPoints > 0)
