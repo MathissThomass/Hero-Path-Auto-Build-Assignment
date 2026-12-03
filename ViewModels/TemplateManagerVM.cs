@@ -24,6 +24,12 @@ public class TemplateManagerVM : ViewModel
     private HintViewModel _resetHint;
     private bool _hasOrderChanged;
 
+    /// <summary>
+    /// Ids of heroes that already had a template when the screen opened.
+    /// <see cref="TemplateManagerScreen"/> uses it on close to catch up only heroes newly assigned during the session.
+    /// </summary>
+    public HashSet<string> HeroesAssignedAtOpen { get; }
+
     public TemplateManagerVM(TemplateManagerState templateManagerState)
     {
         _templateManagerCharacterList = TemplateSaveManager.LoadSavedTemplatesList();
@@ -61,43 +67,13 @@ public class TemplateManagerVM : ViewModel
         RefreshValues();
     }
 
-    private static TemplateManagerCharacter CreateDefaultTemplate()
+    public override void RefreshValues()
     {
-        var defaultTemplate = new TemplateManagerCharacter
-        {
-            Name = new TextObject("{=new_created_template_text}New created template").ToString()
-        };
-        defaultTemplate.CreateNewTemplate();
-        defaultTemplate.UpdateSavedStateSnapshot();
-        return defaultTemplate;
-    }
-
-    /// <summary>
-    /// Ids of heroes that already had a template when the screen opened.
-    /// <see cref="TemplateManagerScreen"/> uses it on close to catch up only heroes newly assigned during the session.
-    /// </summary>
-    public HashSet<string> HeroesAssignedAtOpen { get; }
-
-    public static HashSet<string> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
-    {
-        var heroIds = new HashSet<string>();
-        foreach (var template in templates)
-        {
-            if (template?.HeroList == null)
-            {
-                continue;
-            }
-
-            foreach (var hero in template.HeroList)
-            {
-                if (hero != null && !string.IsNullOrEmpty(hero.StringId))
-                {
-                    heroIds.Add(hero.StringId);
-                }
-            }
-        }
-
-        return heroIds;
+        base.RefreshValues();
+        OnPropertyChanged(nameof(CancelLbl));
+        OnPropertyChanged(nameof(DoneLbl));
+        OnPropertyChanged(nameof(TemplateListVM));
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
     public void ExecuteCancel()
@@ -174,6 +150,17 @@ public class TemplateManagerVM : ViewModel
         GameStateManager.Current.PopState();
     }
 
+    private static TemplateManagerCharacter CreateDefaultTemplate()
+    {
+        var defaultTemplate = new TemplateManagerCharacter
+        {
+            Name = new TextObject("{=new_created_template_text}New created template").ToString()
+        };
+        defaultTemplate.CreateNewTemplate();
+        defaultTemplate.UpdateSavedStateSnapshot();
+        return defaultTemplate;
+    }
+
     private void RemoveNewlyCreatedTemplates()
     {
         var newlyCreatedTemplates = _templateManagerCharacterList
@@ -185,6 +172,28 @@ public class TemplateManagerVM : ViewModel
             _templateManagerCharacterList.Remove(newlyCreatedTemplate);
             _skillGridByTemplate.Remove(newlyCreatedTemplate);
         }
+    }
+
+    private static HashSet<string> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
+    {
+        var heroIds = new HashSet<string>();
+        foreach (var template in templates)
+        {
+            if (template?.HeroList == null)
+            {
+                continue;
+            }
+
+            foreach (var hero in template.HeroList)
+            {
+                if (hero != null && !string.IsNullOrEmpty(hero.StringId))
+                {
+                    heroIds.Add(hero.StringId);
+                }
+            }
+        }
+
+        return heroIds;
     }
 
     private void RestoreUnsavedTemplates()
@@ -279,15 +288,6 @@ public class TemplateManagerVM : ViewModel
     {
         _currentTemplate = _templateManagerCharacterList[newIndex];
         _hasOrderChanged = true;
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
-    }
-
-    public override void RefreshValues()
-    {
-        base.RefreshValues();
-        OnPropertyChanged(nameof(CancelLbl));
-        OnPropertyChanged(nameof(DoneLbl));
-        OnPropertyChanged(nameof(TemplateListVM));
         OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 

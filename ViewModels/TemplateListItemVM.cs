@@ -20,7 +20,7 @@ public class TemplateListItemVM : ViewModel
     private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
 
     public TemplateListItemVM(TemplateManagerCharacter templateManagerCharacter,
-        Action<TemplateListItemVM> onTemplateSelection, 
+        Action<TemplateListItemVM> onTemplateSelection,
         Action<TemplateListItemVM, int> onMoveRequested,
         Action<TemplateListItemVM, TemplateListItemVM> onDropped,
         int index, int totalCount)
@@ -39,30 +39,6 @@ public class TemplateListItemVM : ViewModel
         RefreshSkillsVm(templateManagerCharacter);
     }
 
-    [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
-
-    [DataSourceProperty] public bool UseVanillaSkillGrid => _useVanillaSkillGrid;
-
-    private void OnTemplateSelected()
-    {
-        IsInspected = true;
-        _onTemplateSelection(this);
-    }
-
-    public void RefreshSkillsVm(TemplateManagerCharacter templateManagerCharacter)
-    {
-        SkillsVm.Clear();
-
-        var skillList = CharacterUtils.GetSkillsWithWarSails();
-        foreach (var skill in skillList)
-        {
-            var skillPriority = templateManagerCharacter.GetSkillPriority(skill);
-            SkillsVm.Add(new TemplateSkillOverviewVM(skill, skillPriority));
-        }
-
-        OnPropertyChanged("SkillsVm");
-    }
-
     public void ExecuteMoveUp() => _onMoveRequested(this, 1);
 
     public void ExecuteMoveDown() => _onMoveRequested(this, -1);
@@ -76,6 +52,30 @@ public class TemplateListItemVM : ViewModel
 
         _onDropped(draggedItem, this);
     }
+
+    private void OnTemplateSelected()
+    {
+        IsInspected = true;
+        _onTemplateSelection(this);
+    }
+
+    private void RefreshSkillsVm(TemplateManagerCharacter templateManagerCharacter)
+    {
+        SkillsVm.Clear();
+
+        var skillList = CharacterUtils.GetSkillsWithWarSails();
+        foreach (var skill in skillList)
+        {
+            var skillPriority = templateManagerCharacter.GetSkillPriority(skill);
+            SkillsVm.Add(new TemplateSkillOverviewVM(skill, skillPriority));
+        }
+
+        OnPropertyChanged("SkillsVm");
+    }
+
+    [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
+
+    [DataSourceProperty] public bool UseVanillaSkillGrid => _useVanillaSkillGrid;
 
     [DataSourceProperty]
     public string TemplateName
