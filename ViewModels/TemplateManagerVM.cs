@@ -24,31 +24,18 @@ public class TemplateManagerVM : ViewModel
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
     {
-        templateManagerState.EditTemplate = new TemplateManagerCharacter();
-        templateManagerState.EditTemplate.CreateNewTemplate();
-        _templateManagerCharacterList = new List<TemplateManagerCharacter>();
         _templateManagerCharacterList = TemplateSaveManager.LoadSavedTemplatesList();
+        if (_templateManagerCharacterList.Count == 0)
+        {
+            _templateManagerCharacterList.Add(CreateDefaultTemplate());
+        }
+
         _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
         _heroSelectionPopupVm.SetTemplateList(_templateManagerCharacterList);
-        int selectedIndex = 0;
-        if (_templateManagerCharacterList.Count > 0)
-        {
-            selectedIndex =
-                TemplateHeroUtils.FindTemplateIndexForHero(_templateManagerCharacterList,
-                    templateManagerState.SelectedHero);
-            _currentTemplate = _templateManagerCharacterList[selectedIndex];
-        }
-        else
-        {
-            var newTemplate = new TemplateManagerCharacter
-            {
-                Name = "New created template"
-            };
-            newTemplate.CreateNewTemplate();
-            newTemplate.UpdateSavedStateSnapshot();
-            _templateManagerCharacterList.Add(newTemplate);
-            _currentTemplate = _templateManagerCharacterList[0];
-        }
+
+        int selectedIndex = TemplateHeroUtils.FindTemplateIndexForHero(_templateManagerCharacterList,
+            templateManagerState.SelectedHero);
+        _currentTemplate = _templateManagerCharacterList[selectedIndex];
 
 
         foreach (var template in _templateManagerCharacterList)
@@ -69,6 +56,17 @@ public class TemplateManagerVM : ViewModel
             TemplateSkillGridVM?.OnHeroSelectionModeChanged();
         };
         RefreshValues();
+    }
+    
+    private static TemplateManagerCharacter CreateDefaultTemplate()
+    {
+        var defaultTemplate = new TemplateManagerCharacter
+        {
+            Name = new TextObject("{=new_created_template_text}New created template").ToString()
+        };
+        defaultTemplate.CreateNewTemplate();
+        defaultTemplate.UpdateSavedStateSnapshot();
+        return defaultTemplate;
     }
 
     public HashSet<string> HeroesAssignedAtOpen { get; }
