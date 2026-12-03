@@ -19,6 +19,7 @@ public static class TemplateSaveManager
     private const string LegacyImportantSkillListProperty = "ImportantSkillIdList";
     private const string SkillPriorityProperty = "SkillPriorityById";
     private const string OrderFileName = "TemplateOrder.json";
+    private const string TemplateFileExtension = ".json";
 
 
     private static string SanitizeFileName(string name)
@@ -43,7 +44,7 @@ public static class TemplateSaveManager
         try
         {
             var saveFolder = GetSavesFolder();
-            string fileName = SanitizeFileName(data.Name) + ".json";
+            string fileName = SanitizeFileName(data.Name) + TemplateFileExtension;
             string path = Path.Combine(saveFolder, fileName);
             string json = JsonConvert.SerializeObject(data, Formatting.Indented);
             File.WriteAllText(path, json);
@@ -67,11 +68,9 @@ public static class TemplateSaveManager
         return JsonConvert.DeserializeObject<TemplateCharacterDto>(json);
     }
 
-    public static string[]? ListSavedTemplates()
+    internal static string[] ListSavedTemplates()
     {
-        var folder = GetSavesFolder();
-        if (!Directory.Exists(folder)) return null;
-        return Directory.GetFiles(folder, "*.json");
+        return Directory.GetFiles(GetSavesFolder(), "*" + TemplateFileExtension);
     }
 
     public static void ConvertLegacySkillPriorities()
@@ -80,14 +79,8 @@ public static class TemplateSaveManager
         {
             return;
         }
-
-        var files = ListSavedTemplates();
-        if (files == null)
-        {
-            return;
-        }
-
-        foreach (var file in files)
+        
+        foreach (var file in ListSavedTemplates())
         {
             try
             {
@@ -150,27 +143,32 @@ public static class TemplateSaveManager
     public static List<TemplateManagerCharacter> LoadSavedTemplatesList()
     {
         var templateManagerCharacterList = new List<TemplateManagerCharacter>();
-        var files = ListSavedTemplates();
-        if (files == null) return templateManagerCharacterList;
-        foreach (var file in files)
+        foreach (string filePath in ListSavedTemplates())
         {
-            var dto = LoadTemplateFromFile(file);
-            TemplateManagerCharacter template = new TemplateManagerCharacter();
-            template.CreateNewTemplate();
-            templateManagerCharacterList.Add(template);
-            dto.ApplyToModel(template);
-            template.UpdateSavedStateSnapshot();
+            try
+            {
+                var templateDto = LoadTemplateFromFile(filePath);
+                var template = new TemplateManagerCharacter();
+                template.CreateNewTemplate();
+                templateDto.ApplyToModel(template);
+                template.UpdateSavedStateSnapshot();
+                templateManagerCharacterList.Add(template);
+            }
+            catch (Exception exception)
+            {
+                // One faulty file must not prevent the other templates from loading.
+                TM_Log.Error($"Template file skipped, it could not be read: {filePath} ({exception.Message})");
+            }
         }
 
-        return SortBySavedOrder(templateManagerCharacterList);;
+        return SortBySavedOrder(templateManagerCharacterList);
     }
-
     public static void DeleteTemplate(string fileName)
     {
         try
         {
             var folder = GetSavesFolder();
-            var path = Path.Combine(folder, SanitizeFileName(fileName) + ".json");
+            var path = Path.Combine(folder, SanitizeFileName(fileName) + TemplateFileExtension);
 
             if (!File.Exists(path))
             {
@@ -189,7 +187,7 @@ public static class TemplateSaveManager
     public static Tuple<bool, string> CheckIfNameExists(string fileName)
     {
         var folder = GetSavesFolder();
-        var path = Path.Combine(folder, fileName + ".json");
+        var path = Path.Combine(folder, fileName + TemplateFileExtension);
         if (!File.Exists(path))
         {
             return new Tuple<bool, string>(true, "");
@@ -202,8 +200,8 @@ public static class TemplateSaveManager
     {
         var folder = GetSavesFolder();
 
-        string oldPath = Path.Combine(folder, SanitizeFileName(oldFileName) + ".json");
-        string newPath = Path.Combine(folder, SanitizeFileName(newFileName) + ".json");
+        string oldPath = Path.Combine(folder, SanitizeFileName(oldFileName) + TemplateFileExtension);
+        string newPath = Path.Combine(folder, SanitizeFileName(newFileName) + TemplateFileExtension);
 
         if (!File.Exists(oldPath))
         {

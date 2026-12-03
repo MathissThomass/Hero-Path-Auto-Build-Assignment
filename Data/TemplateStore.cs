@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
@@ -8,26 +7,22 @@ namespace HeroPathAutoBuildAssignment.Data;
 
 public sealed class TemplateStore
 {
-    private static readonly Lazy<TemplateStore> _lazy = new Lazy<TemplateStore>(() =>
-    {
-        var s = new TemplateStore();
-        s.LoadFromDisk();
-        return s;
-    });
+    private List<TemplateManagerCharacter>? _loadedTemplateList;
 
-    public static TemplateStore Instance => _lazy.Value;
-    public List<TemplateManagerCharacter> TemplateList { get; private set; }
+    public static TemplateStore Instance { get; } = new TemplateStore();
+
+    public List<TemplateManagerCharacter> TemplateList =>
+        _loadedTemplateList ??= TemplateSaveManager.LoadSavedTemplatesList();
 
     private TemplateStore()
     {
-        TemplateList = new List<TemplateManagerCharacter>();
     }
 
     public void LoadFromDisk()
     {
-        TemplateList = TemplateSaveManager.LoadSavedTemplatesList() ?? new List<TemplateManagerCharacter>();
+        _loadedTemplateList = TemplateSaveManager.LoadSavedTemplatesList();
     }
-    
+
     public void SaveTemplate(TemplateManagerCharacter template)
     {
         TemplateSaveManager.SaveTemplate(template);
@@ -38,7 +33,7 @@ public sealed class TemplateStore
     {
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
             return;
-        
+
         // Find the template currently assigned to this hero.
         TemplateManagerCharacter? heroAssignedTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
