@@ -13,7 +13,7 @@ namespace HeroPathAutoBuildAssignment.Behaviors;
 
 public static class AutoAssign
 {
-    private static readonly Random _rng = new Random();
+    private static readonly Random Rng = new();
     private const double LearningRateCapMultiplier = 9.0;
     private const double MinimumLearningRate = 0.01;
 
@@ -90,7 +90,7 @@ public static class AutoAssign
     {
         var settings = GlobalSettings<HeroPathSettings>.Instance;
 
-        if (target == null || template == null || settings == null)
+        if (settings == null)
         {
             return;
         }
@@ -144,7 +144,7 @@ public static class AutoAssign
             if (InTemplate(perk)) wanted = perk;
             else if (InTemplate(alt)) wanted = alt!;
             else if (!randomEnabled) continue;
-            else wanted = alt == null || _rng.Next(2) == 0 ? perk : alt;
+            else wanted = alt == null || Rng.Next(2) == 0 ? perk : alt;
 
             var chosen = PerkCapRules.ChoosePerkRespectingCaps(target, wanted);
             target.AddPerk(chosen);
