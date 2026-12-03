@@ -25,7 +25,8 @@ public class TemplateManagerSkillGridVM : ViewModel
     private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
 
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
-        Action<TemplateManagerCharacter> onSaveTemplate, Action onExecuteOpenHeroSelectionForImportPerks, TemplateHeroSelectionPopupVM heroSelectionPopupVm)
+        Action<TemplateManagerCharacter> onSaveTemplate, Action onExecuteOpenHeroSelectionForImportPerks,
+        TemplateHeroSelectionPopupVM heroSelectionPopupVm)
     {
         TemplateCharacter = templateCharacter;
         _skillsVM = new MBBindingList<TemplateManagerSkillVM>();
@@ -104,10 +105,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private void ExecuteClearAllPerks()
     {
         TemplateCharacter.ClearAllPerks();
-        foreach (var skillsVM in _skillsVM)
-        {
-            skillsVM.RefreshSkillPerksState();
-        }
+        RefreshAllSkillPerksState();
     }
 
     public void SaveUsingCurrentName()
@@ -179,6 +177,25 @@ public class TemplateManagerSkillGridVM : ViewModel
         SyncSliderWithCurrentSkill();
     }
 
+    public void RefreshAllSkillPerksState()
+    {
+        foreach (var skillVm in _skillsVM)
+        {
+            skillVm.RefreshSkillPerksState();
+        }
+    }
+
+    public void RefreshFromTemplate()
+    {
+        foreach (var skillVm in _skillsVM)
+        {
+            skillVm.SkillPriority = TemplateCharacter.GetSkillPriority(skillVm.Skill);
+        }
+
+        RefreshAllSkillPerksState();
+        SyncSliderWithCurrentSkill();
+    }
+
     public void OnSkillSelectedChange(TemplateManagerSkillVM templateManagerSkillVM)
     {
         if (templateManagerSkillVM != _currentSkillVM)
@@ -228,11 +245,10 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     [DataSourceProperty]
     public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perk").ToString();
-    
+
     [DataSourceProperty]
     public string ImportPerkButtonBrushStringId
     {
         get { return _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single ? "ButtonBrush1" : "ButtonBrush2"; }
     }
-
 }

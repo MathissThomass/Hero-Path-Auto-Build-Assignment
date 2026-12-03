@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
@@ -12,15 +13,13 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerVM : ViewModel
 {
+    private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
+    private readonly Dictionary<TemplateManagerCharacter, TemplateManagerSkillGridVM> _skillGridByTemplate = new();
+    private readonly TemplateListVM _templateListVM;
+    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private TemplateManagerCharacter _currentTemplate;
-    private int _currentTemplateIndex;
     private string _cancelLbl;
     private string _doneLbl;
-    private List<TemplateManagerCharacter> _templateManagerCharacterList;
-    TemplateManagerSkillGridVM _currentSkillGridVM;
-    private MBBindingList<TemplateManagerSkillGridVM> SkillGridListVm;
-    private TemplateListVM _templateListVM;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private bool _hasOrderChanged;
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
@@ -51,16 +50,12 @@ public class TemplateManagerVM : ViewModel
             _currentTemplate = _templateManagerCharacterList[0];
         }
 
-        SkillGridListVm = new MBBindingList<TemplateManagerSkillGridVM>();
 
-        foreach (var templateManagerCharacter in _templateManagerCharacterList)
+        foreach (var template in _templateManagerCharacterList)
         {
-            SkillGridListVm.Add(new TemplateManagerSkillGridVM(templateManagerCharacter, OnSaveTemplate,
-                OnExecuteOpenHeroSelectionForImportPerks, _heroSelectionPopupVm));
+            _skillGridByTemplate[template] = CreateSkillGridVm(template);
         }
 
-        _currentTemplateIndex = selectedIndex;
-        _currentSkillGridVM = SkillGridListVm[selectedIndex];
         _templateListVM = new TemplateListVM(_templateManagerCharacterList, OnTemplateCharacterSelectedChange,
             OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign, OnTemplateMoved,
             selectedIndex);
@@ -71,7 +66,7 @@ public class TemplateManagerVM : ViewModel
         _heroSelectionPopupVm.ModeChanged += () =>
         {
             _templateListVM.OnHeroSelectionModeChanged();
-            _currentSkillGridVM.OnHeroSelectionModeChanged();
+            TemplateSkillGridVM?.OnHeroSelectionModeChanged();
         };
         RefreshValues();
     }
@@ -102,21 +97,10 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteCancel()
     {
-        var index = 0;
-        bool unSavedTemplate = false;
-        foreach (var listItemVm in _templateListVM.ListItemVM)
-        {
-            if (listItemVm._templateManagerCharacter.GetIsFromNewCreatedTemplate() ||
-                SkillGridListVm[index].TemplateCharacter.HasUnsavedChanges())
-            {
-                unSavedTemplate = true;
-                break;
-            }
+        bool hasUnsavedTemplate = _templateManagerCharacterList.Any(template =>
+            template.GetIsFromNewCreatedTemplate() || template.HasUnsavedChanges());
 
-            index++;
-        }
-
-        if (unSavedTemplate || _hasOrderChanged)
+        if (hasUnsavedTemplate || _hasOrderChanged)
         {
             string unsavedInquiryTitle =
                 new TextObject("{=unsaved_inquiry_title}There is some unsaved template").ToString();
@@ -143,55 +127,41 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteDone()
     {
-        foreach (var skillGridVm in SkillGridListVm)
+        foreach (var template in _templateManagerCharacterList)
         {
-            bool stillInList = _templateManagerCharacterList.Contains(skillGridVm.TemplateCharacter);
-            if (stillInList)
-            {
-                skillGridVm.SaveUsingCurrentName();
-            }
+            _skillGridByTemplate[template].SaveUsingCurrentName();
         }
 
-        TemplateSaveManager.SaveTemplateOrder(_templateManagerCharacterList.Select(t=> t.Name));
+        TemplateSaveManager.SaveTemplateOrder(_templateManagerCharacterList.Select(template => template.Name));
         Close();
     }
 
     public void ExecuteReset()
     {
-        foreach (var skillGridVm in SkillGridListVm)
+        int previousIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
+
+        RemoveNewlyCreatedTemplates();
+        RestoreUnsavedTemplates();
+
+        int selectedIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
+        if (selectedIndex < 0)
         {
-            if (skillGridVm.TemplateCharacter.GetIsFromNewCreatedTemplate())
-            {
-                var result =
-                    _templateListVM._templateManagerCharacterList.Find(obj =>
-                        obj.Equals(skillGridVm.TemplateCharacter));
-                _templateListVM._templateManagerCharacterList.Remove(result);
-                continue;
-            }
-
-            if (skillGridVm.TemplateCharacter.HasUnsavedChanges())
-            {
-                var dto = skillGridVm.TemplateCharacter.SavedStateSnapshot;
-                foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
-                {
-                    skillGridVm.TemplateCharacter.SetSkillPriority(skill, 0f);
-                }
-
-                skillGridVm.TemplateCharacter.ClearAllPerks();
-                dto.ApplyToModel(skillGridVm.TemplateCharacter);
-                foreach (var skillsVM in skillGridVm.SkillsVM)
-                {
-                    skillsVM.SkillPriority = skillGridVm.TemplateCharacter.GetSkillPriority(skillsVM.Skill);
-                    skillsVM.RefreshSkillPerksState();
-                }
-
-                skillGridVm.SyncSliderWithCurrentSkill();
-            }
+            selectedIndex = Math.Max(0, Math.Min(previousIndex, _templateManagerCharacterList.Count - 1));
         }
 
-        _templateListVM.RefreshTemplateList(_currentTemplateIndex);
-        _currentSkillGridVM = SkillGridListVm[_currentTemplateIndex];
-        OnPropertyChanged("TemplateSkillGridVM");
+        _templateListVM.RefreshTemplateList(selectedIndex);
+        if (_templateManagerCharacterList.Count == 0)
+        {
+            return;
+        }
+
+        _currentTemplate = _templateManagerCharacterList[selectedIndex];
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
+    }
+
+    public void ExecuteDeleteSelectedTemplate()
+    {
+        _templateListVM.ExecuteDeleteCurrent();
     }
 
     private void Close()
@@ -199,65 +169,82 @@ public class TemplateManagerVM : ViewModel
         GameStateManager.Current.PopState();
     }
 
-    private void OnTemplateCharacterSelectedChange(TemplateManagerCharacter templateManagerCharacter, int index)
+    private void RemoveNewlyCreatedTemplates()
     {
-        _currentTemplate = templateManagerCharacter;
-        _currentSkillGridVM = SkillGridListVm[index];
-        _currentTemplateIndex = index;
-        OnPropertyChanged("TemplateSkillGridVM");
+        var newlyCreatedTemplates = _templateManagerCharacterList
+            .Where(template => template.GetIsFromNewCreatedTemplate())
+            .ToList();
+
+        foreach (var newlyCreatedTemplate in newlyCreatedTemplates)
+        {
+            _templateManagerCharacterList.Remove(newlyCreatedTemplate);
+            _skillGridByTemplate.Remove(newlyCreatedTemplate);
+        }
+    }
+
+    private void RestoreUnsavedTemplates()
+    {
+        foreach (var template in _templateManagerCharacterList)
+        {
+            if (!template.HasUnsavedChanges())
+            {
+                continue;
+            }
+
+            template.RestoreSavedState();
+            _skillGridByTemplate[template].RefreshFromTemplate();
+        }
+    }
+
+    private TemplateManagerSkillGridVM CreateSkillGridVm(TemplateManagerCharacter template)
+    {
+        return new TemplateManagerSkillGridVM(template, OnSaveTemplate,
+            OnExecuteOpenHeroSelectionForImportPerks, _heroSelectionPopupVm);
+    }
+
+    private void ImportAllPerksFromHeroToCurrentTemplate(Hero hero)
+    {
+        _currentTemplate.ClearAllPerks();
+        TemplateHeroUtils.CopyPerksFromHeroToTemplate(_currentTemplate, hero);
+        TemplateSkillGridVM?.RefreshAllSkillPerksState();
+    }
+
+    private void OnTemplateCharacterSelectedChange(TemplateManagerCharacter selectedTemplate, int index)
+    {
+        _currentTemplate = selectedTemplate;
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
     private void OnCreateNewTemplate(TemplateManagerCharacter newTemplate)
     {
         newTemplate.SetIsFromNewCreatedTemplate(true);
-        SkillGridListVm.Add(new TemplateManagerSkillGridVM(newTemplate, OnSaveTemplate,
-            OnExecuteOpenHeroSelectionForImportPerks, _heroSelectionPopupVm));
+        _skillGridByTemplate[newTemplate] = CreateSkillGridVm(newTemplate);
         _currentTemplate = newTemplate;
-        _currentSkillGridVM = SkillGridListVm[SkillGridListVm.Count - 1];
-        _currentTemplateIndex = _templateListVM.ListItemVM.Count - 1;
-        OnPropertyChanged("TemplateSkillGridVM");
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
     private void OnDeleteTemplate(TemplateManagerCharacter deletedTemplate)
     {
-        for (int i = 0; i < SkillGridListVm.Count; i++)
-        {
-            if (ReferenceEquals(SkillGridListVm[i].TemplateCharacter, deletedTemplate))
-            {
-                SkillGridListVm.RemoveAt(i);
-                break;
-            }
-        }
-
-        int lastIndex = _templateManagerCharacterList.Count - 1;
-        if (lastIndex < 0 || lastIndex >= SkillGridListVm.Count)
+        _skillGridByTemplate.Remove(deletedTemplate);
+        if (_templateManagerCharacterList.Count == 0)
         {
             return;
         }
 
-        _currentTemplate = _templateManagerCharacterList[lastIndex];
-        _currentSkillGridVM = SkillGridListVm[lastIndex];
-        _currentTemplateIndex = lastIndex;
-        OnPropertyChanged("TemplateSkillGridVM");
+        _currentTemplate = _templateManagerCharacterList[_templateManagerCharacterList.Count - 1];
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
-    private void OnSaveTemplate(TemplateManagerCharacter templateCharacter)
+    private void OnSaveTemplate(TemplateManagerCharacter savedTemplate)
     {
-        templateCharacter.SetIsFromNewCreatedTemplate(false);
-        int index = _templateManagerCharacterList.FindIndex(template => ReferenceEquals(template, templateCharacter));
-        if (index < 0)
+        savedTemplate.SetIsFromNewCreatedTemplate(false);
+        int savedTemplateIndex = _templateManagerCharacterList.IndexOf(savedTemplate);
+        if (savedTemplateIndex < 0)
         {
             return;
         }
 
-        _currentTemplate = templateCharacter;
-        _currentTemplateIndex = index;
-        _templateListVM.RefreshTemplateList(index);
-    }
-
-    public void ExecuteDeleteSelectedTemplate()
-    {
-        _templateListVM.ExecuteDeleteCurrent();
+        _templateListVM.RefreshTemplateList(savedTemplateIndex);
     }
 
     private void OnOpenHeroListToAssign(TemplateListItemVM currentTemplateListItemVm)
@@ -287,33 +274,11 @@ public class TemplateManagerVM : ViewModel
         OnPropertyChanged("IsHeroListOpen");
     }
 
-    private void ImportAllPerksFromHeroToCurrentTemplate(Hero hero)
-    {
-        _currentTemplate.ClearAllPerks();
-        TemplateHeroUtils.CopyPerksFromHeroToTemplate(_currentTemplate, hero);
-
-        foreach (var skillGridVm in SkillGridListVm)
-        {
-            foreach (var skillsVM in skillGridVm.SkillsVM)
-            {
-                skillsVM.RefreshSkillPerksState();
-            }
-        }
-
-        _currentSkillGridVM.CurrentSkill.RefreshSkillPerksState();
-    }
-    
     private void OnTemplateMoved(int oldIndex, int newIndex)
     {
-        var grid = SkillGridListVm[oldIndex];
-        SkillGridListVm.RemoveAt(oldIndex);
-        SkillGridListVm.Insert(newIndex, grid);
-
-        _currentTemplateIndex = newIndex;
         _currentTemplate = _templateManagerCharacterList[newIndex];
-        _currentSkillGridVM = SkillGridListVm[newIndex];
         _hasOrderChanged = true;
-        OnPropertyChanged("TemplateSkillGridVM");
+        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
     private void RefreshValues()
@@ -353,18 +318,8 @@ public class TemplateManagerVM : ViewModel
     }
 
     [DataSourceProperty]
-    public TemplateManagerSkillGridVM TemplateSkillGridVM
-    {
-        get { return _currentSkillGridVM; }
-        set
-        {
-            if (_currentSkillGridVM != value)
-            {
-                _currentSkillGridVM = value;
-                OnPropertyChangedWithValue(value, "TemplateSkillGridVM");
-            }
-        }
-    }
+    public TemplateManagerSkillGridVM? TemplateSkillGridVM =>
+        _skillGridByTemplate.TryGetValue(_currentTemplate, out var skillGridVm) ? skillGridVm : null;
 
     [DataSourceProperty]
     public TemplateListVM TemplateListVM

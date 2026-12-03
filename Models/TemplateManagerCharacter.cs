@@ -5,6 +5,7 @@ using Newtonsoft.Json;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 
 namespace HeroPathAutoBuildAssignment.Models;
 
@@ -58,7 +59,7 @@ public class TemplateManagerCharacter
 
     public static float ClampSkillPriority(float skillPriority)
     {
-        var rounded = TaleWorlds.Library.MathF.Round(skillPriority, 1);
+        var rounded = MathF.Round(skillPriority, 1);
         if (rounded < -1f)
         {
             return -1f;
@@ -147,7 +148,7 @@ public class TemplateManagerCharacter
             SkillList.Add(skillEntry);
         }
     }
-    
+
     public bool GetIsFromNewCreatedTemplate()
     {
         return _isFromNewCreatedTemplate;
@@ -172,17 +173,34 @@ public class TemplateManagerCharacter
     {
         SavedStateSnapshot = TemplateCharacterDto.FromModel(this);
     }
-    
+
     public bool HasUnsavedChanges()
     {
         if (SavedStateSnapshot == null)
             return true;
 
         var currentDto = TemplateCharacterDto.FromModel(this);
-        
+
         string savedJson = JsonConvert.SerializeObject(SavedStateSnapshot);
         string currentJson = JsonConvert.SerializeObject(currentDto);
 
         return savedJson != currentJson;
+    }
+
+    public void RestoreSavedState()
+    {
+        if (SavedStateSnapshot == null)
+        {
+            return;
+        }
+
+        foreach (var templateSkill in SkillList)
+        {
+            templateSkill.SkillPriority = 0f;
+        }
+
+        ClearAllPerks();
+        HeroList.Clear();
+        SavedStateSnapshot.ApplyToModel(this);
     }
 }
