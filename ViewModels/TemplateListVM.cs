@@ -110,25 +110,22 @@ public class TemplateListVM : ViewModel
     {
         var original = _currentTemplateListItemVM.TemplateCharacter;
 
-        var originalHeroList = original.HeroList;
-        string json;
+        var duplicateDto = TemplateCharacterDto.FromModel(original);
+        duplicateDto.Name = GenerateUniqueName(
+            new TextObject("{=duplicate_template_name}Duplicate {TEMPLATE_NAME}")
+                .SetTextVariable("TEMPLATE_NAME", original.Name)
+                .ToString());
+        // A hero can only be assigned to one template, so the duplicate starts without heroes.
+        duplicateDto.HeroIdList = new List<string>();
 
-        try
-        {
-            original.HeroList = new List<Hero>();
-            json = JsonConvert.SerializeObject(original);
-        }
-        finally
-        {
-            original.HeroList = originalHeroList;
-        }
-
-        var newTemplate = JsonConvert.DeserializeObject<TemplateManagerCharacter>(json);
-        newTemplate.Name = GenerateUniqueName("Duplicate " + newTemplate.Name);
+        var newTemplate = new TemplateManagerCharacter();
+        newTemplate.CreateNewTemplate();
+        duplicateDto.ApplyToModel(newTemplate);
         newTemplate.UpdateSavedStateSnapshot();
+
         _templateManagerCharacterList.Add(newTemplate);
-        var index = _templateManagerCharacterList.Count - 1;
-        RefreshTemplateList(index);
+        int newTemplateIndex = _templateManagerCharacterList.Count - 1;
+        RefreshTemplateList(newTemplateIndex);
         _onCreateNewTemplate(newTemplate);
     }
 
