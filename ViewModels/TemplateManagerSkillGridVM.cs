@@ -9,20 +9,16 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
-    MBBindingList<TemplateManagerSkillVM> _skillsVM;
-
-    public TemplateManagerCharacter TemplateCharacter;
-
-    private TemplateManagerSkillVM _currentSkillVM;
-
+    public TemplateManagerCharacter TemplateCharacter { get; }
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
+    private readonly Action<TemplateManagerCharacter> _onSaveTemplate;
+    private readonly Action _onExecuteOpenHeroSelectionForImportPerks;
+    private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private MBBindingList<TemplateManagerSkillVM> _skillsVM;
+    private TemplateManagerSkillVM _currentSkillVM;
     private float _skillPriorityValue = 0f;
     private bool _suppressPriorityApply;
-
-    Action<TemplateManagerCharacter> _onSaveTemplate;
-    private Action _onExecuteOpenHeroSelectionForImportPerks;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
 
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
         Action<TemplateManagerCharacter> onSaveTemplate, Action onExecuteOpenHeroSelectionForImportPerks,

@@ -9,11 +9,11 @@ public class TemplateListItemVM : ViewModel
 {
     private bool _isInspected;
     private string _templateName;
-    Action<TemplateListItemVM> _onTemplateSelection;
+    private readonly Action<TemplateListItemVM> _onTemplateSelection;
     private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
-    public TemplateManagerCharacter _templateManagerCharacter;
+    public TemplateManagerCharacter TemplateCharacter { get; }
     private readonly Action<TemplateListItemVM, int> _onMoveRequested;
     private readonly bool _canMoveUp;
     private readonly bool _canMoveDown;
@@ -27,7 +27,7 @@ public class TemplateListItemVM : ViewModel
     {
         _isInspected = false;
         _templateName = templateManagerCharacter.Name;
-        _templateManagerCharacter = templateManagerCharacter;
+        TemplateCharacter = templateManagerCharacter;
         _onTemplateSelection = onTemplateSelection;
         _onMoveRequested = onMoveRequested;
         _canMoveUp = index < totalCount - 1;

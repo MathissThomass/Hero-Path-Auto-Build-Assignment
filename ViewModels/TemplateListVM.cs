@@ -13,15 +13,15 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListVM : ViewModel
 {
-    public List<TemplateManagerCharacter> _templateManagerCharacterList;
-    MBBindingList<TemplateListItemVM> _listItemVm;
-    TemplateListItemVM _currentTemplateListItemVM;
-    Action<TemplateManagerCharacter, int> _onTemplateSelectedChanged;
-    private Action<TemplateManagerCharacter> _onCreateNewTemplate;
-    private Action<TemplateManagerCharacter> _onDeleteTemplate;
-    private Action<TemplateListItemVM> _onOpenHeroListToAssign;
-    private Action<int, int> _onTemplateMoved;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
+    private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private readonly Action<TemplateManagerCharacter, int> _onTemplateSelectedChanged;
+    private readonly Action<TemplateManagerCharacter> _onCreateNewTemplate;
+    private readonly Action<TemplateManagerCharacter> _onDeleteTemplate;
+    private readonly Action<TemplateListItemVM> _onOpenHeroListToAssign;
+    private readonly Action<int, int> _onTemplateMoved;
+    private MBBindingList<TemplateListItemVM> _listItemVm;
+    private TemplateListItemVM _currentTemplateListItemVM;
 
     public TemplateListVM(List<TemplateManagerCharacter> templateManagerCharacterList,
         Action<TemplateManagerCharacter, int> onTemplateSelectedChanged,
@@ -108,7 +108,7 @@ public class TemplateListVM : ViewModel
 
     private void ExecuteDuplicateCurrentTemplate()
     {
-        var original = _currentTemplateListItemVM._templateManagerCharacter;
+        var original = _currentTemplateListItemVM.TemplateCharacter;
 
         var originalHeroList = original.HeroList;
         string json;
@@ -166,7 +166,7 @@ public class TemplateListVM : ViewModel
 
     private void OnEnterNameAfter(string newName)
     {
-        if (!_currentTemplateListItemVM._templateManagerCharacter.GetIsFromNewCreatedTemplate())
+        if (!_currentTemplateListItemVM.TemplateCharacter.GetIsFromNewCreatedTemplate())
         {
             TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
         }
@@ -189,11 +189,11 @@ public class TemplateListVM : ViewModel
 
             CurrentTemplateItemVM = templateListItemVm;
             int index = _listItemVm.IndexOf(templateListItemVm);
-            _onTemplateSelectedChanged(CurrentTemplateItemVM._templateManagerCharacter, index);
+            _onTemplateSelectedChanged(CurrentTemplateItemVM.TemplateCharacter, index);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {
-                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm._templateManagerCharacter,
+                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.TemplateCharacter,
                     _templateManagerCharacterList);
             }
         }
@@ -201,7 +201,7 @@ public class TemplateListVM : ViewModel
 
     private void OnDeleteCurrentTemplate()
     {
-        var deletedTemplate = _currentTemplateListItemVM._templateManagerCharacter;
+        var deletedTemplate = _currentTemplateListItemVM.TemplateCharacter;
         TemplateSaveManager.DeleteTemplate(deletedTemplate.Name);
 
         _templateManagerCharacterList.Remove(deletedTemplate);

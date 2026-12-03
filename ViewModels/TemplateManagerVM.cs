@@ -256,7 +256,7 @@ public class TemplateManagerVM : ViewModel
             return;
         }
 
-        var currentTemplate = currentTemplateListItemVm._templateManagerCharacter;
+        var currentTemplate = currentTemplateListItemVm.TemplateCharacter;
         _heroSelectionPopupVm.OpenForTemplate(currentTemplate, _templateManagerCharacterList);
     }
 
