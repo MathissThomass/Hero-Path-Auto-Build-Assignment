@@ -44,7 +44,7 @@ public static class AutoAssign
 
             if (target.UnspentFocusPoints >= unspentPointsBefore)
             {
-                TM_Log.Error($"Focus not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
+                TM_Log.Error($"Focus point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
                 break;
             }
         }
@@ -82,7 +82,7 @@ public static class AutoAssign
 
             if (target.UnspentAttributePoints >= unspentPointsBefore)
             {
-                TM_Log.Error($"Attribut not applied for {target.Hero.Name} ({pick.StringId}), stop assignation.");
+                TM_Log.Error($"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
                 break;
             }
         }

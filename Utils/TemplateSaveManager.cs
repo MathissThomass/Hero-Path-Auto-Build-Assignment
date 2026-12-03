@@ -95,7 +95,7 @@ public class TemplateSaveManager
             }
             catch (Exception e)
             {
-                TM_Log.Error($"Erreur lors de la conversion de {file} : {e.Message}");
+                TM_Log.Error($"Failed to convert legacy skill priorities in {file}: {e.Message}");
             }
         }
     }
@@ -207,7 +207,7 @@ public class TemplateSaveManager
 
         if (!File.Exists(oldPath))
         {
-            TM_Log.Error($"Le fichier à renommer n'existe pas : {oldPath}");
+            TM_Log.Error($"Template file to rename does not exist: {oldPath}");
             return;
         }
 
@@ -228,7 +228,7 @@ public class TemplateSaveManager
         }
         catch (Exception e)
         {
-            TM_Log.Error($"Erreur lors du renommage : {e.Message}");
+            TM_Log.Error($"Failed to rename template: {e.Message}");
         }
     }
 
@@ -297,7 +297,7 @@ public class TemplateSaveManager
         }
         catch (Exception e)
         {
-            TM_Log.Error($"Erreur lors de la lecture de l'ordre des templates : {e.Message}");
+            TM_Log.Error($"Failed to read template order: {e.Message}");
             return new List<string>();
         }
     }
@@ -311,7 +311,7 @@ public class TemplateSaveManager
         }
         catch (Exception e)
         {
-            TM_Log.Error($"Erreur lors de l'écriture de l'ordre des templates : {e.Message}");
+            TM_Log.Error($"Failed to write template order: {e.Message}");
         }
     }
     

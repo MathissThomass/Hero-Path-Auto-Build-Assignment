@@ -10,7 +10,7 @@ public class HeroAttributeHeaderVM : ViewModel
         AttributeText = $"{attribute.Abbreviation} {value}";
     }
 
-    // Cellule vide (colonne des skills War Sails)
+    // Empty cell: fills the extra War Sails column so vanilla skills keep their grid columns.
     public HeroAttributeHeaderVM()
     {
         AttributeText = string.Empty;

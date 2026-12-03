@@ -11,18 +11,18 @@
         <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DataSource="*PopupDataSource" IsVisible="@IsHeroListOpen">
             <Children>
 
-                <!-- Navigation scope pour le popup -->
+                <!-- Popup navigation scope -->
                 <NavigationForcedScopeCollectionTargeter CollectionParent="..\." />
                 <NavigationScopeTargeter ScopeID="TemplateHeroSelectionScope" ScopeParent="..\Background" ScopeMovements="Horizontal" AlternateScopeMovements="Vertical" AlternateMovementStepSize="7" />
 
-                <!-- Fond du popup -->
+                <!-- Popup background -->
                 <Widget Id="Background" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="450" MaxHeight="500" HorizontalAlignment="Left" VerticalAlignment="Top" Sprite="governor_popup_9" ExtendLeft="13" ExtendTop="5" ExtendRight="13" ExtendBottom="14">
                     <Children>
 
-                        <!-- Titre -->
+                        <!-- Title -->
                         <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="40" HorizontalAlignment="Center" VerticalAlignment="Top" Brush="Recruitment.Popup.Title.Text" Brush.FontSize="28" Text="@HeroSelectionTitle" MarginTop="10" />
 
-                        <!-- Scrollable grid 3 colonnes -->
+                        <!-- Scrollable 3-column hero grid -->
                         <ScrollablePanel Id="Scroll" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" SuggestedHeight="420" MarginLeft="12" MarginRight="12" MarginTop="50" AutoHideScrollBars="true" ClipRect="ClipRect" InnerPanel="ClipRect\InnerList" VerticalScrollbar="..\ScrollbarParent\VerticalScrollbar">
                             <Children>
 
