@@ -113,8 +113,8 @@ public class TemplateManagerVM : ViewModel
                 text: unsavedInquiryText,
                 isAffirmativeOptionShown: true,
                 isNegativeOptionShown: true,
-                affirmativeText: "Continue",
-                negativeText: "Cancel",
+                affirmativeText: new TextObject("{=unsaved_inquiry_continue_text}Continue").ToString(),
+                negativeText: new TextObject("{=3CpNUnVl}Cancel").ToString(),
                 affirmativeAction: Close,
                 negativeAction: InformationManager.HideInquiry
             );

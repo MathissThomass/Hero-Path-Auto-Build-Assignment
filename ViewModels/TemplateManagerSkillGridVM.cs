@@ -117,18 +117,7 @@ public class TemplateManagerSkillGridVM : ViewModel
         }
         else
         {
-            var textInquiry = new TextInquiryData(
-                titleText: "Enter the template name",
-                text: "Template name :",
-                isAffirmativeOptionShown: true,
-                isNegativeOptionShown: true,
-                affirmativeText: GameTexts.FindText("str_done", null).ToString(),
-                negativeText: GameTexts.FindText("str_cancel", null).ToString(),
-                affirmativeAction: OnEnterNameAfter,
-                negativeAction: InformationManager.HideInquiry,
-                textCondition: TemplateSaveManager.CheckIfNameExists
-            );
-            InformationManager.ShowTextInquiry(textInquiry);
+            TemplateNameInquiry.Show(OnEnterNameAfter);
         }
     }
 

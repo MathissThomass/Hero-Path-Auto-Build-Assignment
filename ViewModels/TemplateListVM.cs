@@ -134,23 +134,7 @@ public class TemplateListVM : ViewModel
 
     private void ExecuteRenameCurrentTemplate()
     {
-        string newTemplateInquiryTitle =
-            new TextObject("{=new_template_inquiry_title}Enter the template name").ToString();
-        string newTemplateInquiryText = new TextObject("{=new_template_inquiry_text}New template name :").ToString();
-
-        var textInquiry = new TextInquiryData(
-            titleText: newTemplateInquiryTitle,
-            text: newTemplateInquiryText,
-            isAffirmativeOptionShown: true,
-            isNegativeOptionShown: true,
-            affirmativeText: GameTexts.FindText("str_done", null).ToString(),
-            negativeText: GameTexts.FindText("str_cancel", null).ToString(),
-            affirmativeAction: OnEnterNameAfter,
-            negativeAction: InformationManager.HideInquiry,
-            textCondition: TemplateSaveManager.CheckIfNameExists,
-            defaultInputText: _currentTemplateListItemVM.TemplateName
-        );
-        InformationManager.ShowTextInquiry(textInquiry);
+        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateName);
     }
 
     private void ExecuteOpenHeroListToAssign()
