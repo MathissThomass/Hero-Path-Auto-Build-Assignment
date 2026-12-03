@@ -4,6 +4,7 @@ using Bannerlord.UIExtenderEx.ViewModels;
 using HeroPathAutoBuildAssignment.Behaviors;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;

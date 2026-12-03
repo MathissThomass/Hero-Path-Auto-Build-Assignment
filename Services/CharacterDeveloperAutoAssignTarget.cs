@@ -4,7 +4,7 @@ using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Models;
+namespace HeroPathAutoBuildAssignment.Services;
 
 public class CharacterDeveloperAutoAssignTarget : IAutoAssignTarget
 {

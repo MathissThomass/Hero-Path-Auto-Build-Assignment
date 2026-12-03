@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Models;
+namespace HeroPathAutoBuildAssignment.Services;
 
 public interface IAutoAssignTarget
 {
