@@ -5,7 +5,6 @@ using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
-using MCM.Abstractions.Base.Global;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
@@ -82,7 +81,8 @@ public static class AutoAssign
 
             if (target.UnspentAttributePoints >= unspentPointsBefore)
             {
-                TM_Log.Error($"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
+                TM_Log.Error(
+                    $"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
                 break;
             }
         }
@@ -94,12 +94,7 @@ public static class AutoAssign
     /// </summary>
     public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
-        var settings = GlobalSettings<HeroPathSettings>.Instance;
-
-        if (settings == null)
-        {
-            return;
-        }
+        var settings = HeroPathSettings.Instance;
 
         foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
         {
@@ -109,6 +104,11 @@ public static class AutoAssign
             }
 
             AutoAssignPerkPoint(target, template, skill, 0);
+        }
+        
+        if (settings == null)
+        {
+            return;
         }
 
         if (settings.AttributAutomaticAssignment && target.UnspentAttributePoints > 0)
@@ -132,7 +132,7 @@ public static class AutoAssign
             .FindAll(perk => perk.Enable)
             .Select(perk => perk.StringId)
             .ToHashSet();
-        var settings = GlobalSettings<HeroPathSettings>.Instance;
+        var settings = HeroPathSettings.Instance;
         bool randomEnabled = settings == null || settings.UnSelectedPerkRandomAssignment;
 
         var handled = new HashSet<PerkObject>();

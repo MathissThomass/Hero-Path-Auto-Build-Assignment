@@ -1,9 +1,7 @@
 ﻿using HeroPathAutoBuildAssignment.Data;
-using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Services;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
-using MCM.Abstractions.Base.Global;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.Core;
@@ -55,7 +53,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         {
             var templateList = TemplateStore.Instance.TemplateList;
             var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, templateList);
-            var settings = GlobalSettings<HeroPathSettings>.Instance;
+            var settings = HeroPathSettings.Instance;
             var target = new HeroAutoAssignTarget(hero);
 
             if (heroTemplate == null || settings == null)
