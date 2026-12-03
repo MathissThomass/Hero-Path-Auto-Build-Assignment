@@ -18,6 +18,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private MBBindingList<TemplateManagerSkillVM> _skillsVM;
     private TemplateManagerSkillVM _currentSkillVM;
     private float _skillPriorityValue = 0f;
+    // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
 
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,

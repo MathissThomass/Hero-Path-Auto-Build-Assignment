@@ -72,6 +72,10 @@ public class TemplateManagerVM : ViewModel
         return defaultTemplate;
     }
 
+    /// <summary>
+    /// Ids of heroes that already had a template when the screen opened.
+    /// <see cref="TemplateManagerScreen"/> uses it on close to catch up only heroes newly assigned during the session.
+    /// </summary>
     public HashSet<string> HeroesAssignedAtOpen { get; }
 
     public static HashSet<string> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)

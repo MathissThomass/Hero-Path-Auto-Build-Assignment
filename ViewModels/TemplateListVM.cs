@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
-using Newtonsoft.Json;
-using TaleWorlds.CampaignSystem;
-using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -213,7 +210,7 @@ public class TemplateListVM : ViewModel
 
         return candidate;
     }
-    
+
     private void OnMoveRequested(TemplateListItemVM item, int delta)
     {
         int oldIndex = _listItemVm.IndexOf(item);
@@ -235,7 +232,7 @@ public class TemplateListVM : ViewModel
         _onTemplateMoved(oldIndex, newIndex);
         RefreshTemplateList(newIndex);
     }
-    
+
     private void OnItemDropped(TemplateListItemVM dragged, TemplateListItemVM target)
     {
         int oldIndex = _listItemVm.IndexOf(dragged);
