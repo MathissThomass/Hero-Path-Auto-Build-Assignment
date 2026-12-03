@@ -6,6 +6,7 @@ using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.Core.ViewModelCollection.Information;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -20,6 +21,7 @@ public class TemplateManagerVM : ViewModel
     private TemplateManagerCharacter _currentTemplate;
     private string _cancelLbl;
     private string _doneLbl;
+    private HintViewModel _resetHint;
     private bool _hasOrderChanged;
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
@@ -49,6 +51,7 @@ public class TemplateManagerVM : ViewModel
 
         _cancelLbl = new TextObject("{=3CpNUnVl}Cancel").ToString();
         _doneLbl = new TextObject("{=WiNRdfsm}Done").ToString();
+        _resetHint = new HintViewModel(GameTexts.FindText("str_reset", null), null);
         HeroesAssignedAtOpen = CollectAssignedHeroIds(_templateManagerCharacterList);
         _heroSelectionPopupVm.ModeChanged += () =>
         {
@@ -57,7 +60,7 @@ public class TemplateManagerVM : ViewModel
         };
         RefreshValues();
     }
-    
+
     private static TemplateManagerCharacter CreateDefaultTemplate()
     {
         var defaultTemplate = new TemplateManagerCharacter
@@ -255,8 +258,6 @@ public class TemplateManagerVM : ViewModel
 
         var currentTemplate = currentTemplateListItemVm._templateManagerCharacter;
         _heroSelectionPopupVm.OpenForTemplate(currentTemplate, _templateManagerCharacterList);
-
-        OnPropertyChanged("IsHeroListOpen");
     }
 
     private void OnExecuteOpenHeroSelectionForImportPerks()
@@ -268,8 +269,6 @@ public class TemplateManagerVM : ViewModel
         }
 
         _heroSelectionPopupVm.OpenForSingleHeroSelection(ImportAllPerksFromHeroToCurrentTemplate);
-
-        OnPropertyChanged("IsHeroListOpen");
     }
 
     private void OnTemplateMoved(int oldIndex, int newIndex)
@@ -279,8 +278,9 @@ public class TemplateManagerVM : ViewModel
         OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
-    private void RefreshValues()
+    public override void RefreshValues()
     {
+        base.RefreshValues();
         OnPropertyChanged(nameof(CancelLbl));
         OnPropertyChanged(nameof(DoneLbl));
         OnPropertyChanged(nameof(TemplateListVM));
@@ -311,6 +311,20 @@ public class TemplateManagerVM : ViewModel
             {
                 _doneLbl = value;
                 OnPropertyChanged(nameof(DoneLbl));
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public HintViewModel ResetHint
+    {
+        get => _resetHint;
+        set
+        {
+            if (value != _resetHint)
+            {
+                _resetHint = value;
+                OnPropertyChangedWithValue(value, nameof(ResetHint));
             }
         }
     }
