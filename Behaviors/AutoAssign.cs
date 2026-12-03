@@ -122,18 +122,11 @@ public static class AutoAssign
     {
         var unlockedPerks = CharacterUtils
             .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill))
-            .OrderBy(p => p.RequiredSkillValue)
-            .ToList();
+            .OrderBy(p => p.RequiredSkillValue);
         var templatePerkIds = template.PerkList
             .FindAll(perk => perk.Enable)
             .Select(perk => perk.StringId)
             .ToHashSet();
-        var unlockedPerkIdInTemplate = unlockedPerks
-            .Select(perkObject => perkObject.StringId)
-            .Intersect(templatePerkIds);
-        var perkInTemplateToAdd = PerkObject.All
-            .Where(perkObject => unlockedPerkIdInTemplate.Contains(perkObject.StringId))
-            .ToList();
         var settings = GlobalSettings<HeroPathSettings>.Instance;
         bool randomEnabled = settings == null || settings.UnSelectedPerkRandomAssignment;
 
