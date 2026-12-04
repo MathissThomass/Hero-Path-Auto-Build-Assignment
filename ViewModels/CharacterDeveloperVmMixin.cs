@@ -20,7 +20,7 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloperVM>
 {
     private readonly CharacterDeveloperVM _vm;
-    private bool _canApplyTemplate = false;
+    private bool _canApplyTemplate;
 
     private SelectorVM<SelectorItemVM> _templateSelector;
     private readonly List<TemplateManagerCharacter?> _selectorTemplates;
@@ -68,7 +68,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         _selectorTemplates.Clear();
         _selectorTemplates.Add(null);
 
-        var items = new List<TextObject> { new TextObject("{=koX9okuG}None") };
+        var items = new List<TextObject> { new("{=koX9okuG}None") };
 
         foreach (var template in templates)
         {
@@ -107,12 +107,42 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             ? null
             : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
     }
+    
+    [DataSourceMethod]
+    public void ExecuteOpenTemplateManager()
+    {
+        _vm.ExecuteReset();
+        var templateManagerState = GameStateManager.Current.CreateState<TemplateManagerState>();
+        templateManagerState.SelectedHero = _vm.CurrentCharacter?.Hero;
+        GameStateManager.Current.PushState(templateManagerState);
+    }
 
     [DataSourceMethod]
-    public void ExecuteOpenTemplateManager() => OpenTemplate();
+    public void ExecuteForceApplyTemplate()
+    {
+        var currentHero = _vm.CurrentCharacter?.Hero;
+        var heroTemplate = FindCurrentHeroTemplate();
 
-    [DataSourceMethod]
-    public void ExecuteForceApplyTemplate() => ForceApplyTemplate();
+        if (currentHero == null || heroTemplate == null)
+        {
+            return;
+        }
+
+        var settings = HeroPathSettings.Instance;
+        if (settings is { ResetAllPerksOnForceApplyTemplate: true })
+        {
+            PerkSnapshot.TakeAndClear(currentHero);
+            _vm.RefreshValues();
+        }
+
+        if (_vm.CurrentCharacter != null)
+        {
+            var autoAssignTarget = new CharacterDeveloperAutoAssignTarget(_vm.CurrentCharacter);
+            AutoAssign.CatchUpAssignedHero(autoAssignTarget, heroTemplate);
+        }
+
+        _vm.RefreshValues();
+    }
 
     [DataSourceProperty]
     public SelectorVM<SelectorItemVM> TemplateSelector
@@ -123,7 +153,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             if (value != _templateSelector)
             {
                 _templateSelector = value;
-                OnPropertyChanged(nameof(TemplateSelector));
+                OnPropertyChanged();
             }
         }
     }
@@ -137,59 +167,21 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             if (value != _canSelectTemplate)
             {
                 _canSelectTemplate = value;
-                OnPropertyChangedWithValue(value, nameof(CanSelectTemplate));
+                OnPropertyChangedWithValue(value);
             }
         }
-    }
-
-    private void OpenTemplate()
-    {
-        _vm.ExecuteReset();
-        var gameState = GameStateManager.Current.CreateState<TemplateManagerState>();
-        gameState.SelectedHero = _vm.CurrentCharacter?.Hero;
-        GameStateManager.Current.PushState(gameState, 0);
-    }
-
-    private void ForceApplyTemplate()
-    {
-        var currentHero = _vm.CurrentCharacter?.Hero;
-        var templateList = TemplateStore.Instance.TemplateList;
-
-        if (currentHero == null)
-        {
-            return;
-        }
-
-        var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(currentHero, templateList);
-
-        if (heroTemplate == null)
-        {
-            return;
-        }
-
-        var settings = HeroPathSettings.Instance;
-        if (settings is { ResetAllPerksOnForceApplyTemplate: true })
-        {
-            PerkSnapshot.TakeAndClear(currentHero);
-            _vm.RefreshValues();
-        }
-
-        var target = new CharacterDeveloperAutoAssignTarget(_vm.CurrentCharacter);
-
-        AutoAssign.CatchUpAssignedHero(target, heroTemplate);
-        _vm.RefreshValues();
     }
 
     [DataSourceProperty]
     public bool CanApplyTemplate
     {
-        get { return _canApplyTemplate; }
+        get => _canApplyTemplate;
         set
         {
             if (value != _canApplyTemplate)
             {
                 _canApplyTemplate = value;
-                OnPropertyChangedWithValue(value, "CanApplyTemplate");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
