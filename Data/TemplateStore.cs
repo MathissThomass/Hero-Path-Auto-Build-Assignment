@@ -5,6 +5,11 @@ using TaleWorlds.CampaignSystem;
 
 namespace HeroPathAutoBuildAssignment.Data;
 
+/// <summary>
+/// In-memory copy of the saved templates used by automatic assignment. It is separate from the instances
+/// edited in the Template Manager screen: call <see cref="LoadFromDisk"/> after a save game is loaded
+/// or the screen is closed so that hero references stay valid.
+/// </summary>
 public sealed class TemplateStore
 {
     private List<TemplateManagerCharacter>? _loadedTemplateList;
@@ -29,19 +34,20 @@ public sealed class TemplateStore
         template.UpdateSavedStateSnapshot();
     }
 
+    /// <summary>
+    /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
+    /// A hero belongs to at most one template.
+    /// </summary>
     public void AssignHeroToTemplate(Hero hero, TemplateManagerCharacter? targetTemplate)
     {
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
             return;
 
-        // Find the template currently assigned to this hero.
         TemplateManagerCharacter? heroAssignedTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
-        // Nothing to change.
         if (heroAssignedTemplate == targetTemplate)
             return;
 
-        // Remove the hero from the previous template and save it.
         if (heroAssignedTemplate != null)
         {
             heroAssignedTemplate.HeroList.RemoveAll(assigned =>
@@ -50,7 +56,6 @@ public sealed class TemplateStore
             SaveTemplate(heroAssignedTemplate);
         }
 
-        // Assign the hero to the new template, if one was selected.
         if (targetTemplate != null)
         {
             if (!targetTemplate.HeroList.Exists(assigned =>

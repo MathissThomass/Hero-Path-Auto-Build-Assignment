@@ -19,6 +19,7 @@ public class TemplateManagerCharacter
     public bool IsFromNewCreatedTemplate { get; set; }
     public bool IsNameConfirmed { get; set; }
 
+    // State at the last load or save. Used to detect unsaved changes and to restore them on reset.
     public TemplateCharacterDto SavedStateSnapshot { get; private set; }
 
 
@@ -55,6 +56,7 @@ public class TemplateManagerCharacter
         return 0f;
     }
 
+    // Priority range: -1 excludes the skill from focus and attribute assignment, 0 is neutral, 1 doubles its weight (weight is multiplied by 1 + priority).
     public static float ClampSkillPriority(float skillPriority)
     {
         var rounded = MathF.Round(skillPriority, 1);
@@ -93,6 +95,7 @@ public class TemplateManagerCharacter
         }
     }
 
+    // Unknown ids are ignored on purpose (hypothesis to confirm): a saved template may reference a perk from a mod that is no longer loaded.
     public void SetPerkValue(PerkObject perk, bool enable)
     {
         TemplateManagerCharacterPerk? result = PerkList.FirstOrDefault(cp => cp.StringId.Equals(perk.StringId));

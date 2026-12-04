@@ -30,6 +30,7 @@ public class TemplateCharacterDto
         };
     }
 
+    // Heroes that are no longer in the player clan are dropped; the file is cleaned the next time the template is saved.
     public void ApplyToModel(TemplateManagerCharacter model)
     {
         model.Name = Name;

@@ -11,6 +11,7 @@ internal static class TemplateOrderStore
 {
     private const string OrderFileName = "TemplateOrder.json";
 
+    // Stored next to the SavedTemplates folder, not inside it, so it is never listed as a template file.
     private static string GetOrderFilePath()
     {
         var savesFolder = TemplateStoragePaths.GetSavesFolder();
