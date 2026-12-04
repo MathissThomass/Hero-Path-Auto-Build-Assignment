@@ -39,6 +39,10 @@
                                                                 <Widget DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
                                                                         SuggestedWidth="125" SuggestedHeight="4" HorizontalAlignment="Center"
                                                                         MarginTop="8" MarginBottom="2" Sprite="Clan\divider_mid"/>
+                                                                
+                                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="21"
+                                                                            HorizontalAlignment="Center" Text="@NameText" Brush="TownManagement.GovernorPopup.Name.Text"/>
+                                                                
                                                                 <!-- Portrait -->
                                                                 <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="83" MarginTop="3" MarginBottom="5" Brush="TownManagement.GovernorPopup.Governor.Background" Command.Click="ExecuteToggleHero" Command.HoverBegin="ExecuteHover" Command.HoverEnd="ExecuteEndHover" UpdateChildrenStates="true" IsEnabled="@IsEnabled" IsSelected="@IsSelected">
                                                                     <Children>
@@ -53,9 +57,7 @@
                                                                               Brush="HeroPath.TemplateManager.PinButton" IsSelected="@IsHeroDetailsPinned"
                                                                               Command.Click="ExecutePinHeroDetails" 
                                                                               Command.HoverBegin="ExecuteHover" Command.HoverEnd="ExecuteEndHover"/>
-
-                                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="117" SuggestedHeight="21"
-                                                                            HorizontalAlignment="Center" Text="@NameText" Brush="TownManagement.GovernorPopup.Name.Text"/>
+                                                                
                                                             </Children>
                                                         </ListPanel>
                                                     </Children>
