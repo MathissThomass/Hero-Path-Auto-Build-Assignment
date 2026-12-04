@@ -16,6 +16,9 @@ using TaleWorlds.Localization;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
 
+/// <summary>
+/// Adds the template controls (Templates button, Apply Template button, template dropdown) to the vanilla Character Developer screen.
+/// </summary>
 [ViewModelMixin("RefreshValues")]
 internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloperVM>
 {

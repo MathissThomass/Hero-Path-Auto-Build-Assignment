@@ -1,14 +1,17 @@
-﻿using HarmonyLib;
+﻿using System.Diagnostics.CodeAnalysis;
+using HarmonyLib;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 
 // ReSharper disable UnusedMember.Local
 
 namespace HeroPathAutoBuildAssignment.HarmonyPatches;
-
-#pragma warning disable BHA0001
+/// <summary>
+/// Keeps <see cref="PerkSnapshot"/> in sync with the vanilla Character Developer buttons:
+/// Reset and Cancel give back the perks cleared by Apply Template, Done keeps the new perks.
+/// </summary>
 [HarmonyPatch(typeof(CharacterDeveloperVM))]
-#pragma warning restore BHA0001
+[SuppressMessage("Usage", "BHA0001:Member does not exist in Type")]
 internal static class CharacterDeveloperPatches
 {
     [HarmonyPostfix]

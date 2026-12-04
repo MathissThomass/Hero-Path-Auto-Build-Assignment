@@ -7,6 +7,10 @@ using TaleWorlds.ScreenSystem;
 
 namespace HeroPathAutoBuildAssignment.HarmonyPatches;
 
+/// <summary>
+/// Compatibility with the ShowSkillLimit mod: its postfix on <see cref="PerkSelectionBarWidget"/> is removed while the
+/// Template Manager screen is on top, and restored afterward.
+/// </summary>
 [HarmonyPatch]
 internal static class ShowSkillLimitCompatibilityPatch
 {
