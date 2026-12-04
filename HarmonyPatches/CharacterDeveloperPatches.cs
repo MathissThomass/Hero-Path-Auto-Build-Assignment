@@ -2,17 +2,23 @@
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 
+// ReSharper disable UnusedMember.Local
+
 namespace HeroPathAutoBuildAssignment.HarmonyPatches;
 
+#pragma warning disable BHA0001
 [HarmonyPatch(typeof(CharacterDeveloperVM))]
+#pragma warning restore BHA0001
 internal static class CharacterDeveloperPatches
 {
     [HarmonyPostfix]
     [HarmonyPatch(nameof(CharacterDeveloperVM.ExecuteReset))]
-    private static void AfterReset(CharacterDeveloperVM __instance)
+    private static void AfterReset(CharacterDeveloperVM instance)
     {
-        PerkSnapshot.Restore();
-        __instance.RefreshValues();
+        if (PerkSnapshot.Restore())
+        {
+            instance.RefreshValues();
+        }
     }
 
     [HarmonyPostfix]

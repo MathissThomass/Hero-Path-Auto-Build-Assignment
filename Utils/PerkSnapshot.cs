@@ -8,44 +8,41 @@ namespace HeroPathAutoBuildAssignment.Utils;
 
 internal static class PerkSnapshot
 {
-    private static Hero? _hero;
-    private static List<PerkObject>? _perks;
+    private static Hero? _snapshotHero;
+    private static List<PerkObject>? _snapshotPerks;
 
     public static void TakeAndClear(Hero hero)
     {
-        if (_hero != hero)
+        if (_snapshotHero != hero)
         {
             Restore();
-        }
-        
-        if (_hero != hero || _perks == null)
-        {
-            _hero = hero;
-            _perks = MBObjectManager.Instance.GetObjectTypeList<PerkObject>()
-                .Where(p => hero.GetPerkValue(p))
+            _snapshotHero = hero;
+            _snapshotPerks = MBObjectManager.Instance.GetObjectTypeList<PerkObject>()
+                .Where(hero.GetPerkValue)
                 .ToList();
         }
 
         hero.ClearPerks();
     }
 
-    public static void Restore()
+    public static bool Restore()
     {
-        if (_hero == null || _perks == null)
-            return;
+        if (_snapshotHero == null || _snapshotPerks == null)
+            return false;
 
-        foreach (var perk in _perks)
+        foreach (var perk in _snapshotPerks)
         {
-            if (!_hero.GetPerkValue(perk))
-                _hero.HeroDeveloper.AddPerk(perk);
+            if (!_snapshotHero.GetPerkValue(perk))
+                _snapshotHero.HeroDeveloper.AddPerk(perk);
         }
 
         Discard();
+        return true;
     }
 
     public static void Discard()
     {
-        _hero = null;
-        _perks = null;
+        _snapshotHero = null;
+        _snapshotPerks = null;
     }
 }
