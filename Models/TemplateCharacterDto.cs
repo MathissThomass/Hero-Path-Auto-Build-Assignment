@@ -11,72 +11,45 @@ public class TemplateCharacterDto
     public List<string> EnabledPerkIdList { get; set; }
     public List<string> HeroIdList { get; set; }
 
+    private TemplateCharacterDto()
+    {
+        Name = string.Empty;
+        SkillPriorityById = new Dictionary<string, float>();
+        EnabledPerkIdList = new List<string>();
+        HeroIdList = new List<string>();
+    }
+
     public static TemplateCharacterDto FromModel(TemplateManagerCharacter model)
     {
         return new TemplateCharacterDto
         {
             Name = model.Name,
-            SkillPriorityById = GetSkillPrioritiesFromList(model.SkillList),
-            EnabledPerkIdList = GetEnabledPerkIdsFromList(model.PerkList),
-            HeroIdList = GetHeroIdsFromList(model.HeroList),
+            SkillPriorityById = model.SkillList.ToDictionary(skill => skill.StringId, skill => skill.SkillPriority),
+            EnabledPerkIdList = model.PerkList.Where(perk => perk.Enable).Select(perk => perk.StringId).ToList(),
+            HeroIdList = model.HeroList.Select(hero => hero.StringId).ToList(),
         };
-    }
-
-    private static Dictionary<string, float> GetSkillPrioritiesFromList(List<TemplateManagerCharacterSkill> skillList)
-    {
-        var result = new Dictionary<string, float>();
-        foreach (var skill in skillList)
-        {
-            result[skill.StringId] = skill.SkillPriority;
-        }
-        return result;
-    }
-    
-    private static List<string> GetEnabledPerkIdsFromList(List<TemplateManagerCharacterPerk> perkList)
-    {
-        var result = new List<string>();
-        foreach (var perk in perkList)
-        {
-            if (perk.Enable)
-            {
-                result.Add(perk.StringId);
-            }
-        }
-        return result;
-    }
-    
-    private static List<string> GetHeroIdsFromList(List<Hero> heroList)
-    {
-        var result = new List<string>();
-        foreach (var hero in heroList)
-        {
-            result.Add(hero.StringId);
-        }
-        return result;
     }
 
     public void ApplyToModel(TemplateManagerCharacter model)
     {
         model.Name = Name;
-        if (SkillPriorityById != null)
+
+        foreach (var skillPriority in SkillPriorityById)
         {
-            foreach (var skillPriority in SkillPriorityById)
-            {
-                model.SetSkillPriority(skillPriority.Key, skillPriority.Value);
-            }
+            model.SetSkillPriority(skillPriority.Key, skillPriority.Value);
         }
 
-        foreach (var perkId in EnabledPerkIdList)
+        foreach (string perkId in EnabledPerkIdList)
         {
             model.SetPerkValue(perkId, true);
         }
 
-        foreach (var heroId in HeroIdList)
+        foreach (string heroId in HeroIdList)
         {
-            Hero? result = Hero.MainHero.Clan.Heroes.Find(x => x.StringId == heroId);
-            if (result != null)
+            Hero? assignedHero = Hero.MainHero.Clan.Heroes.Find(clanHero => clanHero.StringId == heroId);
+            if (assignedHero != null)
             {
-                model.HeroList.Add(result);
+                model.HeroList.Add(assignedHero);
             }
         }
     }
