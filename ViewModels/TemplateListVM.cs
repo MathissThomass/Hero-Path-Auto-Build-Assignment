@@ -142,7 +142,7 @@ public class TemplateListVM : ViewModel
 
     private void OnEnterNameAfter(string newName)
     {
-        if (!_currentTemplateListItemVM.TemplateCharacter.GetIsFromNewCreatedTemplate())
+        if (!_currentTemplateListItemVM.TemplateCharacter.IsFromNewCreatedTemplate)
         {
             TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
         }
@@ -150,7 +150,7 @@ public class TemplateListVM : ViewModel
         var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
-        _templateManagerCharacterList[index].SetIsNameConfirmed(true);
+        _templateManagerCharacterList[index].IsNameConfirmed = true;
         RefreshTemplateList(index);
     }
 

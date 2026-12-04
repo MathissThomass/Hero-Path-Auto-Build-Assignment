@@ -13,11 +13,11 @@ public class TemplateManagerCharacter
 {
     public string Name { get; set; }
 
-    public List<TemplateManagerCharacterSkill> SkillList { get; set; }
-    public List<TemplateManagerCharacterPerk> PerkList { get; set; }
-    public List<Hero> HeroList { get; set; }
-    private bool _isFromNewCreatedTemplate;
-    private bool _isNameConfirmed;
+    public List<TemplateManagerCharacterSkill> SkillList { get; }
+    public List<TemplateManagerCharacterPerk> PerkList { get; }
+    public List<Hero> HeroList { get; }
+    public bool IsFromNewCreatedTemplate { get; set; }
+    public bool IsNameConfirmed { get; set; }
 
     public TemplateCharacterDto SavedStateSnapshot { get; private set; }
 
@@ -29,7 +29,6 @@ public class TemplateManagerCharacter
         PerkList = CreatePerkEntries();
         HeroList = new List<Hero>();
     }
-
 
     public void SetSkillPriority(SkillObject skill, float skillPriority)
     {
@@ -137,31 +136,12 @@ public class TemplateManagerCharacter
         {
             if (addedPerkIds.Add(perk.StringId))
             {
-                perkEntries.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill?.StringId ?? string.Empty, false));
+                perkEntries.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill?.StringId ?? string.Empty,
+                    false));
             }
         }
 
         return perkEntries;
-    }
-
-    public bool GetIsFromNewCreatedTemplate()
-    {
-        return _isFromNewCreatedTemplate;
-    }
-
-    public void SetIsFromNewCreatedTemplate(bool newValue)
-    {
-        _isFromNewCreatedTemplate = newValue;
-    }
-
-    public bool GetIsNameConfirmed()
-    {
-        return _isNameConfirmed;
-    }
-
-    public void SetIsNameConfirmed(bool newValue)
-    {
-        _isNameConfirmed = newValue;
     }
 
     public void UpdateSavedStateSnapshot()

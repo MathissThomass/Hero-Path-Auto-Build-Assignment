@@ -63,7 +63,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     public void ExecuteSaveTemplate()
     {
-        if (!TemplateCharacter.GetIsFromNewCreatedTemplate() || TemplateCharacter.GetIsNameConfirmed())
+        if (!TemplateCharacter.IsFromNewCreatedTemplate || TemplateCharacter.IsNameConfirmed)
         {
             SaveTemplate();
         }
@@ -98,7 +98,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private void OnEnterNameAfter(string saveName)
     {
         TemplateCharacter.Name = saveName;
-        TemplateCharacter.SetIsNameConfirmed(true);
+        TemplateCharacter.IsNameConfirmed = true;
         SaveTemplate();
     }
 

@@ -79,7 +79,7 @@ public class TemplateManagerVM : ViewModel
     public void ExecuteCancel()
     {
         bool hasUnsavedTemplate = _templateManagerCharacterList.Any(template =>
-            template.GetIsFromNewCreatedTemplate() || template.HasUnsavedChanges());
+            template.IsFromNewCreatedTemplate || template.HasUnsavedChanges());
 
         if (hasUnsavedTemplate || _hasOrderChanged)
         {
@@ -163,7 +163,7 @@ public class TemplateManagerVM : ViewModel
     private void RemoveNewlyCreatedTemplates()
     {
         var newlyCreatedTemplates = _templateManagerCharacterList
-            .Where(template => template.GetIsFromNewCreatedTemplate())
+            .Where(template => template.IsFromNewCreatedTemplate)
             .ToList();
 
         foreach (var newlyCreatedTemplate in newlyCreatedTemplates)
@@ -230,7 +230,7 @@ public class TemplateManagerVM : ViewModel
 
     private void OnCreateNewTemplate(TemplateManagerCharacter newTemplate)
     {
-        newTemplate.SetIsFromNewCreatedTemplate(true);
+        newTemplate.IsFromNewCreatedTemplate = true;
         _skillGridByTemplate[newTemplate] = CreateSkillGridVm(newTemplate);
         _currentTemplate = newTemplate;
         OnPropertyChanged(nameof(TemplateSkillGridVM));
@@ -250,7 +250,7 @@ public class TemplateManagerVM : ViewModel
 
     private void OnSaveTemplate(TemplateManagerCharacter savedTemplate)
     {
-        savedTemplate.SetIsFromNewCreatedTemplate(false);
+        savedTemplate.IsFromNewCreatedTemplate = false;
         int savedTemplateIndex = _templateManagerCharacterList.IndexOf(savedTemplate);
         if (savedTemplateIndex < 0)
         {
