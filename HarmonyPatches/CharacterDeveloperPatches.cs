@@ -13,11 +13,12 @@ internal static class CharacterDeveloperPatches
 {
     [HarmonyPostfix]
     [HarmonyPatch(nameof(CharacterDeveloperVM.ExecuteReset))]
-    private static void AfterReset(CharacterDeveloperVM instance)
+    // ReSharper disable once InconsistentNaming
+    private static void AfterReset(CharacterDeveloperVM __instance)
     {
         if (PerkSnapshot.Restore())
         {
-            instance.RefreshValues();
+            __instance.RefreshValues();
         }
     }
 
