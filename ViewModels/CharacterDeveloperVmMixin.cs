@@ -23,12 +23,20 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     private bool _canApplyTemplate = false;
 
     private SelectorVM<SelectorItemVM> _templateSelector;
-    private List<TemplateManagerCharacter?> _selectorTemplates = new();
+    private readonly List<TemplateManagerCharacter?> _selectorTemplates;
     private bool _canSelectTemplate;
 
     public CharacterDeveloperVmMixin(CharacterDeveloperVM vm) : base(vm)
     {
         _vm = vm;
+        _selectorTemplates = new();
+    }
+
+    public override void OnRefresh()
+    {
+        base.OnRefresh();
+        UpdateCanApplyTemplate();
+        UpdateTemplateSelector();
     }
 
     protected override void OnViewModelPropertyChanged(string propertyName)
@@ -44,21 +52,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     private void UpdateCanApplyTemplate()
     {
-        var currentHero = _vm.CurrentCharacter?.Hero;
-        bool canApply = false;
-
-        if (currentHero != null)
-        {
-            var templateList = TemplateStore.Instance.TemplateList;
-            var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(currentHero, templateList);
-            canApply = heroTemplate != null;
-        }
-
-        if (_canApplyTemplate != canApply)
-        {
-            _canApplyTemplate = canApply;
-            OnPropertyChangedWithValue(canApply, nameof(CanApplyTemplate));
-        }
+        CanApplyTemplate = FindCurrentHeroTemplate() != null;
     }
 
     private void UpdateTemplateSelector()
@@ -82,7 +76,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             items.Add(new TextObject(template.Name));
         }
 
-        var assignedTemplate = CharacterUtils.FindHeroAssignedTemplate(currentHero, templates);
+        var assignedTemplate = FindCurrentHeroTemplate();
         int selectedIndex = assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
 
         TemplateSelector = new SelectorVM<SelectorItemVM>(items, selectedIndex, OnTemplateSelectionChanged);
@@ -106,11 +100,12 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         UpdateCanApplyTemplate();
     }
 
-    public override void OnRefresh()
+    private TemplateManagerCharacter? FindCurrentHeroTemplate()
     {
-        base.OnRefresh();
-        UpdateCanApplyTemplate();
-        UpdateTemplateSelector();
+        var currentHero = _vm.CurrentCharacter?.Hero;
+        return currentHero == null
+            ? null
+            : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
     }
 
     [DataSourceMethod]
