@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using HeroPathAutoBuildAssignment.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -21,13 +20,10 @@ public static class TemplateSaveManager
     private const string TemplateFileExtension = ".json";
 
 
-    private static string SanitizeFileName(string name)
+    private static string SanitizeFileName(string templateName)
     {
-        var invalid = new string(Path.GetInvalidFileNameChars());
-        var regex = new Regex($"[{Regex.Escape(invalid)}]");
-        var cleaned = regex.Replace(name, "_").Trim();
-        if (string.IsNullOrEmpty(cleaned)) cleaned = "template";
-        return cleaned;
+        string sanitizedName = string.Join("_", templateName.Split(Path.GetInvalidFileNameChars())).Trim();
+        return string.IsNullOrEmpty(sanitizedName) ? "template" : sanitizedName;
     }
 
     private static string GetTemplateFilePath(string templateName)
@@ -39,7 +35,7 @@ public static class TemplateSaveManager
     {
         var savesFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             "Mount and Blade II Bannerlord", "Configs", "Hero's Path", "SavedTemplates");
-        if (!Directory.Exists(savesFolder)) Directory.CreateDirectory(savesFolder);
+        Directory.CreateDirectory(savesFolder);
         return savesFolder;
     }
 
@@ -63,7 +59,7 @@ public static class TemplateSaveManager
         SaveTemplate(dto);
     }
 
-    public static TemplateCharacterDto LoadTemplateFromFile(string filePath)
+    private static TemplateCharacterDto LoadTemplateFromFile(string filePath)
     {
         var json = File.ReadAllText(filePath);
         return JsonConvert.DeserializeObject<TemplateCharacterDto>(json);

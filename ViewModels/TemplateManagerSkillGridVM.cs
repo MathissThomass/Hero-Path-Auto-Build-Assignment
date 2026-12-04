@@ -104,8 +104,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void SaveTemplate()
     {
-        var data = TemplateCharacterDto.FromModel(TemplateCharacter);
-        TemplateSaveManager.SaveTemplate(data);
+        TemplateSaveManager.SaveTemplate(TemplateCharacter);
         TemplateCharacter.UpdateSavedStateSnapshot();
         _onSaveTemplate(TemplateCharacter);
     }
