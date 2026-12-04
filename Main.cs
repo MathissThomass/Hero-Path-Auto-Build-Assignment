@@ -5,21 +5,22 @@ using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 
-
 namespace HeroPathAutoBuildAssignment
 {
     public class Main : MBSubModuleBase
     {
+        private const string ModuleId = "HeroPathAutoBuildAssignment";
         private Harmony? _harmony;
         private UIExtender? _uiExtender;
+
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
-            
-            _harmony = new Harmony("HeroPathAutoBuildAssignment");
+
+            _harmony = new Harmony(ModuleId);
             _harmony.PatchAll();
-            
-            _uiExtender = new UIExtender("HeroPathAutoBuildAssignment");
+
+            _uiExtender = UIExtender.Create(ModuleId);
             _uiExtender.Register(typeof(Main).Assembly);
             _uiExtender.Enable();
         }
@@ -27,33 +28,25 @@ namespace HeroPathAutoBuildAssignment
         protected override void OnSubModuleUnloaded()
         {
             _uiExtender?.Disable();
-            
-            _harmony?.UnpatchAll("HeroPathAutoBuildAssignment");
-            _harmony = null;
-            
+            _harmony?.UnpatchAll(ModuleId);
+
             base.OnSubModuleUnloaded();
         }
 
+        // ReSharper disable once RedundantOverriddenMember
         protected override void OnBeforeInitialModuleScreenSetAsRoot()
         {
             base.OnBeforeInitialModuleScreenSetAsRoot();
-
         }
-        
+
         protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
         {
             base.OnGameStart(game, gameStarterObject);
 
-            if (game.GameType is Campaign)
+            if (game.GameType is Campaign && gameStarterObject is CampaignGameStarter campaignGameStarter)
             {
-                var starter = (CampaignGameStarter)gameStarterObject;
-                AddBehaviors(starter);
+                campaignGameStarter.AddBehavior(new AutoAssignBehavior());
             }
-        }
-
-        private static void AddBehaviors(CampaignGameStarter starter)
-        {
-            starter.AddBehavior(new AutoAssignBehavior());
         }
     }
 }

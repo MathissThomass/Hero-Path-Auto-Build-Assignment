@@ -10,7 +10,7 @@ namespace HeroPathAutoBuildAssignment.Utils;
 
 public static class CharacterUtils
 {
-    private static readonly string[] WarSailsSkillIds = { "Mariner", "Boatswain", "Shipmaster" };
+    private static readonly string[] WarSailsSkillIds = ["Mariner", "Boatswain", "Shipmaster"];
 
     public static bool IsWarSailsActive()
     {
@@ -91,7 +91,7 @@ public static class CharacterUtils
 
         var skillLvl = target.Hero.GetSkillValue(skill);
         var learningRate = Campaign.Current.Models.CharacterDevelopmentModel
-            .CalculateLearningRate(characterAttributes, currentFocusLevel + additionalFocus, skillLvl, skill, false)
+            .CalculateLearningRate(characterAttributes, currentFocusLevel + additionalFocus, skillLvl, skill)
             .ResultNumber;
 
         return learningRate;
@@ -152,7 +152,7 @@ public static class CharacterUtils
 
     public static CharacterAttribute? GetAttributeFromSkill(SkillObject skill)
     {
-        return skill != null && SkillToAttribute.TryGetValue(skill, out var attribute)
+        return SkillToAttribute.TryGetValue(skill, out var attribute)
             ? attribute
             : null;
     }
@@ -185,7 +185,7 @@ public static class CharacterUtils
             { DefaultSkills.Engineering, DefaultCharacterAttributes.Intelligence },
         };
 
-    public static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
+    private static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
     {
         switch (skill.StringId)
         {
@@ -209,5 +209,4 @@ public static class CharacterUtils
         if (attr != null)
             yield return attr;
     }
-
 }
