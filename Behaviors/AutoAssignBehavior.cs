@@ -87,6 +87,6 @@ public class AutoAssignBehavior : CampaignBehaviorBase
             return;
         }
 
-        TemplateSaveManager.RemoveHeroFromTemplate(victim);
+        TemplateStore.Instance.UnassignHero(victim);
     }
 }

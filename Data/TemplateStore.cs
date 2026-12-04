@@ -62,4 +62,9 @@ public sealed class TemplateStore
             SaveTemplate(targetTemplate);
         }
     }
+    
+    public void UnassignHero(Hero hero)
+    {
+        AssignHeroToTemplate(hero, null);
+    }
 }

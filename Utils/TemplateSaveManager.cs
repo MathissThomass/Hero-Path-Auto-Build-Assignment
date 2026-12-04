@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Localization;
 using Path = System.IO.Path;
@@ -225,50 +223,6 @@ public static class TemplateSaveManager
         catch (Exception e)
         {
             TM_Log.Error($"Failed to rename template: {e.Message}");
-        }
-    }
-
-    public static void RemoveHeroFromTemplate(Hero hero)
-    {
-        if (string.IsNullOrEmpty(hero.StringId))
-        {
-            return;
-        }
-
-        var files = ListSavedTemplates();
-        if (files == null)
-        {
-            return;
-        }
-
-        foreach (var file in files)
-        {
-            var dto = LoadTemplateFromFile(file);
-            if (!dto.HeroIdList.Contains(hero.StringId))
-            {
-                continue;
-            }
-
-            dto.HeroIdList.Remove(hero.StringId);
-            SaveTemplate(dto);
-            RemoveHeroFromLoadedStore(hero);
-            return;
-        }
-    }
-
-    private static void RemoveHeroFromLoadedStore(Hero hero)
-    {
-        foreach (var template in TemplateStore.Instance.TemplateList)
-        {
-            int removed = template.HeroList.RemoveAll(assigned =>
-                assigned != null && assigned.StringId == hero.StringId);
-            if (removed <= 0)
-            {
-                continue;
-            }
-
-            template.UpdateSavedStateSnapshot();
-            return;
         }
     }
 
