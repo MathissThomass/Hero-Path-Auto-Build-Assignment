@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using TaleWorlds.Core;
 using TaleWorlds.Localization;
 using Path = System.IO.Path;
 
@@ -13,12 +10,7 @@ namespace HeroPathAutoBuildAssignment.Utils;
 
 public static class TemplateSaveManager
 {
-    private const float LegacyImportantSkillPriority = 0.5f;
-    private const string LegacyImportantSkillListProperty = "ImportantSkillIdList";
-    private const string SkillPriorityProperty = "SkillPriorityById";
-    private const string OrderFileName = "TemplateOrder.json";
     private const string TemplateFileExtension = ".json";
-
 
     private static string SanitizeFileName(string templateName)
     {
@@ -28,18 +20,11 @@ public static class TemplateSaveManager
 
     private static string GetTemplateFilePath(string templateName)
     {
-        return Path.Combine(GetSavesFolder(), SanitizeFileName(templateName) + TemplateFileExtension);
+        return Path.Combine(TemplateStoragePaths.GetSavesFolder(),
+            SanitizeFileName(templateName) + TemplateFileExtension);
     }
 
-    private static string GetSavesFolder()
-    {
-        var savesFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "Mount and Blade II Bannerlord", "Configs", "Hero's Path", "SavedTemplates");
-        Directory.CreateDirectory(savesFolder);
-        return savesFolder;
-    }
-
-    public static void SaveTemplate(TemplateCharacterDto templateDto)
+    private static void SaveTemplate(TemplateCharacterDto templateDto)
     {
         try
         {
@@ -67,74 +52,7 @@ public static class TemplateSaveManager
 
     internal static string[] ListSavedTemplates()
     {
-        return Directory.GetFiles(GetSavesFolder(), "*" + TemplateFileExtension);
-    }
-
-    public static void ConvertLegacySkillPriorities()
-    {
-        if (Game.Current?.ObjectManager == null)
-        {
-            return;
-        }
-
-        foreach (var file in ListSavedTemplates())
-        {
-            try
-            {
-                ConvertLegacySkillPriorityFile(file);
-            }
-            catch (Exception e)
-            {
-                TM_Log.Error($"Failed to convert legacy skill priorities in {file}: {e.Message}");
-            }
-        }
-    }
-
-    private static void ConvertLegacySkillPriorityFile(string filePath)
-    {
-        var json = File.ReadAllText(filePath);
-        var data = JObject.Parse(json);
-        if (data[SkillPriorityProperty] != null)
-        {
-            return;
-        }
-
-        var importantSkillIds = new HashSet<string>(StringComparer.Ordinal);
-        if (data[LegacyImportantSkillListProperty] is JArray importantSkills)
-        {
-            foreach (var skillId in importantSkills)
-            {
-                var id = skillId?.ToString();
-                if (!string.IsNullOrEmpty(id))
-                {
-                    importantSkillIds.Add(id);
-                }
-            }
-        }
-
-        var priorities = new JObject();
-        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
-        {
-            if (skill == null || string.IsNullOrEmpty(skill.StringId))
-            {
-                continue;
-            }
-
-            var priority = importantSkillIds.Contains(skill.StringId) ? LegacyImportantSkillPriority : 0f;
-            priorities[skill.StringId] = priority;
-        }
-
-        foreach (var skillId in importantSkillIds)
-        {
-            if (priorities[skillId] == null)
-            {
-                priorities[skillId] = LegacyImportantSkillPriority;
-            }
-        }
-
-        data.Remove(LegacyImportantSkillListProperty);
-        data[SkillPriorityProperty] = priorities;
-        File.WriteAllText(filePath, data.ToString(Formatting.Indented));
+        return Directory.GetFiles(TemplateStoragePaths.GetSavesFolder(), "*" + TemplateFileExtension);
     }
 
     public static List<TemplateManagerCharacter> LoadSavedTemplatesList()
@@ -157,7 +75,7 @@ public static class TemplateSaveManager
             }
         }
 
-        return SortBySavedOrder(templateManagerCharacterList);
+        return TemplateOrderStore.SortBySavedOrder(templateManagerCharacterList);
     }
 
     public static void DeleteTemplate(string templateName)
@@ -171,7 +89,7 @@ public static class TemplateSaveManager
             }
 
             File.Delete(filePath);
-            RemoveFromOrderFile(templateName);
+            TemplateOrderStore.Remove(templateName);
         }
         catch (IOException e)
         {
@@ -213,90 +131,11 @@ public static class TemplateSaveManager
                 File.Delete(oldFilePath);
             }
 
-            RenameInOrderFile(oldTemplateName, newTemplateName);
+            TemplateOrderStore.Rename(oldTemplateName, newTemplateName);
         }
         catch (Exception e)
         {
             TM_Log.Error($"Failed to rename template: {e.Message}");
         }
-    }
-
-    private static string GetOrderFilePath()
-    {
-        var savesFolder = GetSavesFolder();
-        var parent = Directory.GetParent(savesFolder)?.FullName ?? savesFolder;
-        return Path.Combine(parent, OrderFileName);
-    }
-
-    public static List<string> LoadTemplateOrder()
-    {
-        try
-        {
-            var path = GetOrderFilePath();
-            if (!File.Exists(path))
-            {
-                return new List<string>();
-            }
-
-            return JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(path)) ?? new List<string>();
-        }
-        catch (Exception e)
-        {
-            TM_Log.Error($"Failed to read template order: {e.Message}");
-            return new List<string>();
-        }
-    }
-
-    public static void SaveTemplateOrder(IEnumerable<string> templateNames)
-    {
-        try
-        {
-            var json = JsonConvert.SerializeObject(templateNames.ToList(), Formatting.Indented);
-            File.WriteAllText(GetOrderFilePath(), json);
-        }
-        catch (Exception e)
-        {
-            TM_Log.Error($"Failed to write template order: {e.Message}");
-        }
-    }
-
-    private static void RenameInOrderFile(string oldName, string newName)
-    {
-        var order = LoadTemplateOrder();
-        var index = order.FindIndex(n => string.Equals(n, oldName, StringComparison.OrdinalIgnoreCase));
-        if (index < 0)
-        {
-            return;
-        }
-
-        order[index] = newName;
-        SaveTemplateOrder(order);
-    }
-
-    private static void RemoveFromOrderFile(string name)
-    {
-        var order = LoadTemplateOrder();
-        if (order.RemoveAll(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)) > 0)
-        {
-            SaveTemplateOrder(order);
-        }
-    }
-
-    private static List<TemplateManagerCharacter> SortBySavedOrder(List<TemplateManagerCharacter> templates)
-    {
-        var order = LoadTemplateOrder();
-        var positions = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        for (int i = 0; i < order.Count; i++)
-        {
-            if (!positions.ContainsKey(order[i]))
-            {
-                positions[order[i]] = i;
-            }
-        }
-
-        return templates
-            .OrderBy(t => positions.TryGetValue(t.Name ?? string.Empty, out var p) ? p : int.MaxValue)
-            .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
-            .ToList();
     }
 }

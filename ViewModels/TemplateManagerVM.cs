@@ -113,7 +113,7 @@ public class TemplateManagerVM : ViewModel
             _skillGridByTemplate[template].SaveUsingCurrentName();
         }
 
-        TemplateSaveManager.SaveTemplateOrder(_templateManagerCharacterList.Select(template => template.Name));
+        TemplateOrderStore.Save(_templateManagerCharacterList.Select(template => template.Name));
         Close();
     }
 

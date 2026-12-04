@@ -75,7 +75,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnGameLoadFinished()
     {
-        TemplateSaveManager.ConvertLegacySkillPriorities();
+        LegacyTemplateMigration.ConvertSkillPriorities();
         TemplateStore.Instance.LoadFromDisk();
     }
 
