@@ -96,7 +96,6 @@ public class TemplateListVM : ViewModel
         {
             Name = GenerateUniqueName(newCreatedTemplateText)
         };
-        newTemplate.CreateNewTemplate();
         _templateManagerCharacterList.Add(newTemplate);
         var index = _templateManagerCharacterList.Count - 1;
         RefreshTemplateList(index);
@@ -116,7 +115,6 @@ public class TemplateListVM : ViewModel
         duplicateDto.HeroIdList = new List<string>();
 
         var newTemplate = new TemplateManagerCharacter();
-        newTemplate.CreateNewTemplate();
         duplicateDto.ApplyToModel(newTemplate);
         newTemplate.UpdateSavedStateSnapshot();
 

@@ -150,7 +150,6 @@ public static class TemplateSaveManager
             {
                 var templateDto = LoadTemplateFromFile(filePath);
                 var template = new TemplateManagerCharacter();
-                template.CreateNewTemplate();
                 templateDto.ApplyToModel(template);
                 template.UpdateSavedStateSnapshot();
                 templateManagerCharacterList.Add(template);

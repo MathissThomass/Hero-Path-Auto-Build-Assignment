@@ -156,7 +156,6 @@ public class TemplateManagerVM : ViewModel
         {
             Name = new TextObject("{=new_created_template_text}New created template").ToString()
         };
-        defaultTemplate.CreateNewTemplate();
         defaultTemplate.UpdateSavedStateSnapshot();
         return defaultTemplate;
     }

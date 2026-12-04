@@ -25,10 +25,9 @@ public class TemplateManagerCharacter
     public TemplateManagerCharacter()
     {
         Name = string.Empty;
-        SkillList = new List<TemplateManagerCharacterSkill>();
-        PerkList = new List<TemplateManagerCharacterPerk>();
+        SkillList = CreateSkillEntries();
+        PerkList = CreatePerkEntries();
         HeroList = new List<Hero>();
-        _isFromNewCreatedTemplate = false;
     }
 
 
@@ -122,31 +121,27 @@ public class TemplateManagerCharacter
         return PerkList.Any(cp => cp.StringId.Equals(perk.StringId) && cp.Enable);
     }
 
-    public void CreateNewTemplate()
+    private static List<TemplateManagerCharacterSkill> CreateSkillEntries()
     {
-        var listPerks = PerkObject.All.OrderBy(p => p.RequiredSkillValue);
-        var seenPerks = new HashSet<string>();
-        foreach (var perk in listPerks)
+        return CharacterUtils.GetSkillsWithWarSails()
+            .Select(skill => new TemplateManagerCharacterSkill(skill, skill.StringId, 0f))
+            .ToList();
+    }
+
+    private static List<TemplateManagerCharacterPerk> CreatePerkEntries()
+    {
+        var perkEntries = new List<TemplateManagerCharacterPerk>();
+        var addedPerkIds = new HashSet<string>();
+
+        foreach (var perk in PerkObject.All.OrderBy(perk => perk.RequiredSkillValue))
         {
-            if (perk == null)
+            if (addedPerkIds.Add(perk.StringId))
             {
-                continue;
+                perkEntries.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill?.StringId ?? string.Empty, false));
             }
-
-            var pid = perk.StringId ?? perk.GetType().Name;
-            if (!seenPerks.Add(pid)) continue;
-            var belongSkillId = perk.Skill?.StringId ?? string.Empty;
-            var perkEntry = new TemplateManagerCharacterPerk(pid, belongSkillId, false);
-            PerkList.Add(perkEntry);
         }
 
-        var listSkills = CharacterUtils.GetSkillsWithWarSails();
-        foreach (var skill in listSkills)
-        {
-            var pid = skill.StringId ?? skill.GetType().Name;
-            var skillEntry = new TemplateManagerCharacterSkill(skill, pid, 0f);
-            SkillList.Add(skillEntry);
-        }
+        return perkEntries;
     }
 
     public bool GetIsFromNewCreatedTemplate()
