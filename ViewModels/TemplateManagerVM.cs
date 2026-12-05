@@ -23,6 +23,7 @@ public class TemplateManagerVM : ViewModel
     private string _doneLbl;
     private HintViewModel _resetHint;
     private bool _hasOrderChanged;
+    private readonly List<TemplateManagerCharacter> _templateOrderAtOpen;
 
     /// <summary>
     /// Ids of heroes that already had a template when the screen opened.
@@ -37,6 +38,8 @@ public class TemplateManagerVM : ViewModel
         {
             _templateManagerCharacterList.Add(CreateDefaultTemplate());
         }
+        
+        _templateOrderAtOpen = new List<TemplateManagerCharacter>(_templateManagerCharacterList);
 
         _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
         _heroSelectionPopupVm.SetTemplateList(_templateManagerCharacterList);
@@ -122,6 +125,7 @@ public class TemplateManagerVM : ViewModel
         int previousIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
 
         RemoveNewlyCreatedTemplates();
+        RestoreOriginalOrder();
         RestoreUnsavedTemplates();
 
         int selectedIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
@@ -171,6 +175,14 @@ public class TemplateManagerVM : ViewModel
             _templateManagerCharacterList.Remove(newlyCreatedTemplate);
             _skillGridByTemplate.Remove(newlyCreatedTemplate);
         }
+    }
+    
+    private void RestoreOriginalOrder()
+    {
+        var restoredOrder = _templateOrderAtOpen.Where(_templateManagerCharacterList.Contains).ToList();
+        _templateManagerCharacterList.Clear();
+        _templateManagerCharacterList.AddRange(restoredOrder);
+        _hasOrderChanged = false;
     }
 
     private static HashSet<Hero> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
