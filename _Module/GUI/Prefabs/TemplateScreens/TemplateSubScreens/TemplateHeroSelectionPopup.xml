@@ -127,17 +127,45 @@
                                         <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="CoverChildren"
                                                         MarginBottom="10" Brush="TownManagement.GovernorPopup.Name.Text"
                                                         Brush.FontSize="16" Text="@InfoText"/>
+                                        
+                                        <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                                   HorizontalAlignment="Center" StackLayout.LayoutMethod="VerticalBottomToTop">
+                                            <Children>
 
-                                        <GridWidget DataSource="{AttributesVm}" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
-                                                    DefaultCellWidth="42" DefaultCellHeight="22" ColumnCount="7">
-                                            <ItemTemplate>
-                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="42" SuggestedHeight="22"
-                                                            Brush="TownManagement.GovernorPopup.Name.Text" Brush.FontSize="14"
-                                                            Text="@AttributeText"/>
-                                            </ItemTemplate>
-                                        </GridWidget>
 
-                                        <TemplateSkillGridOverview/>
+                                                <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                                        HorizontalAlignment="Left" IsVisible="@UseWarSailsSkillGrid">
+                                                    <Children>
+                                                        <GridWidget DataSource="{AttributesVm}"
+                                                                    WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                                                    DefaultCellWidth="42" DefaultCellHeight="22" ColumnCount="7">
+                                                            <ItemTemplate>
+                                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="42" SuggestedHeight="22"
+                                                                            Brush="TownManagement.GovernorPopup.Name.Text" Brush.FontSize="14"
+                                                                            Text="@AttributeText"/>
+                                                            </ItemTemplate>
+                                                        </GridWidget>
+                                                    </Children>
+                                                </Widget>
+
+                                                <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                                        HorizontalAlignment="Left" IsVisible="@UseVanillaSkillGrid">
+                                                    <Children>
+                                                        <GridWidget DataSource="{AttributesVm}"
+                                                                    WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
+                                                                    DefaultCellWidth="42" DefaultCellHeight="22" ColumnCount="6">
+                                                            <ItemTemplate>
+                                                                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="42" SuggestedHeight="22"
+                                                                            Brush="TownManagement.GovernorPopup.Name.Text" Brush.FontSize="14"
+                                                                            Text="@AttributeText"/>
+                                                            </ItemTemplate>
+                                                        </GridWidget>
+                                                    </Children>
+                                                </Widget>
+
+                                                <TemplateSkillGridOverview HorizontalAlignment="Left"/>
+                                            </Children>
+                                        </ListPanel>
                                     </Children>
                                 </ListPanel>
                             </Children>
