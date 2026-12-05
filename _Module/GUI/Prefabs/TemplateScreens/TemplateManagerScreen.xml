@@ -31,7 +31,7 @@
                               MarginBottom="30"/>
 
                 <!-- MarginLeft 730: places the popup to the right of TemplateList (SuggestedWidth 700) -->
-                <TemplateHeroSelectionPopup Parameter.PopupDataSource="{HeroSelectionPopupVm}" HorizontalAlignment="Left" VerticalAlignment="Center" MarginLeft="730" />
+                <TemplateHeroSelectionPopup Parameter.PopupDataSource="{HeroSelectionPopupVm}" HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="730" MarginTop="150" />
 
                 <Standard.TripleDialogCloseButtons VisualDefinition="BottomMenu" HorizontalAlignment="Center"
                                                    VerticalAlignment="Bottom" PositionYOffset="100"
