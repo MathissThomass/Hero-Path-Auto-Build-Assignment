@@ -125,8 +125,13 @@ public static class AutoAssign
         SkillObject skill, int initialLvl)
     {
         var unlockedPerks = CharacterUtils
-            .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill))
-            .OrderBy(p => p.RequiredSkillValue);
+            .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill));
+        if (unlockedPerks.Count == 0)
+        {
+            return;
+        }
+        var unlockedPerksOrdered = unlockedPerks.OrderBy(p => p.RequiredSkillValue);
+        
         var templatePerkIds = template.PerkList
             .FindAll(perk => perk.Enable)
             .Select(perk => perk.StringId)
@@ -139,7 +144,7 @@ public static class AutoAssign
         bool IsTaken(PerkObject? p) => p != null && (handled.Contains(p) || target.GetPerkValue(p));
         bool InTemplate(PerkObject? p) => p != null && templatePerkIds.Contains(p.StringId);
 
-        foreach (var perk in unlockedPerks)
+        foreach (var perk in unlockedPerksOrdered)
         {
             var alt = perk.AlternativePerk;
             if (IsTaken(perk) || IsTaken(alt)) continue;

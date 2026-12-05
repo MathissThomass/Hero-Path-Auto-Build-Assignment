@@ -1,5 +1,6 @@
 ﻿using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
+using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
@@ -24,27 +25,15 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change = 1, bool shouldNotify = true)
     {
-        if (hero.Clan == Clan.PlayerClan)
+        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        if (heroTemplate == null)
         {
-            var templateList = TemplateStore.Instance.TemplateList;
-            var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, templateList);
-
-            if (heroTemplate == null)
-            {
-                return;
-            }
-
-            var skillLvl = hero.GetSkillValue(skill);
-
-            var remainder = skillLvl % 25;
-            bool isPerkGained = remainder <= change || remainder == 0;
-            if (isPerkGained)
-            {
-                var initialLvl = skillLvl - change;
-                var target = new HeroAutoAssignTarget(hero);
-                AutoAssign.AutoAssignPerkPoint(target, heroTemplate, skill, initialLvl);
-            }
+            return;
         }
+        
+        var skillLevelAfterGain = hero.GetSkillValue(skill);
+        var skillLevelBeforeGain = skillLevelAfterGain - change;
+        AutoAssign.AutoAssignPerkPoint(new HeroAutoAssignTarget(hero), heroTemplate, skill, skillLevelBeforeGain);
     }
 
     private static void OnHeroLevelledUp(Hero hero, bool shouldNotify = true)
@@ -88,5 +77,13 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         }
 
         TemplateStore.Instance.UnassignHero(victim);
+    }
+    
+    private static TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
+    {
+        // The clan is checked first because these events are raised for any hero of the game.
+        return hero.Clan == Clan.PlayerClan
+            ? CharacterUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
+            : null;
     }
 }
