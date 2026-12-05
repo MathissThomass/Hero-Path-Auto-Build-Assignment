@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.Core;
@@ -9,6 +10,8 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
+    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
+    
     private TemplateManagerCharacter TemplateCharacter { get; }
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
@@ -17,9 +20,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private MBBindingList<TemplateManagerSkillVM> _skillsVM;
     private TemplateManagerSkillVM _currentSkillVM;
-
     private float _skillPriorityValue = 0f;
-
     // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
 
@@ -53,6 +54,20 @@ public class TemplateManagerSkillGridVM : ViewModel
         }
 
         RefreshAllSkillPerksState();
+        SyncSliderWithCurrentSkill();
+    }
+    
+    public void SelectSkill(SkillObject skill)
+    {
+        var skillVm = SkillsVM.FirstOrDefault(skillItem => skillItem.Skill == skill);
+        if (skillVm == null || skillVm == _currentSkillVM)
+        {
+            return;
+        }
+
+        _currentSkillVM.IsInspected = false;
+        skillVm.IsInspected = true;
+        CurrentSkill = skillVm;
         SyncSliderWithCurrentSkill();
     }
 

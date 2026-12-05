@@ -12,7 +12,7 @@ public class TemplateListVM : ViewModel
 {
     private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
-    private readonly Action<TemplateManagerCharacter, int> _onTemplateSelectedChanged;
+    private readonly Action<TemplateManagerCharacter> _onTemplateSelectedChanged;
     private readonly Action<TemplateManagerCharacter> _onCreateNewTemplate;
     private readonly Action<TemplateManagerCharacter> _onDeleteTemplate;
     private readonly Action<TemplateListItemVM> _onOpenHeroListToAssign;
@@ -21,7 +21,7 @@ public class TemplateListVM : ViewModel
     private TemplateListItemVM _currentTemplateListItemVM;
 
     public TemplateListVM(List<TemplateManagerCharacter> templateManagerCharacterList,
-        Action<TemplateManagerCharacter, int> onTemplateSelectedChanged,
+        Action<TemplateManagerCharacter> onTemplateSelectedChanged,
         Action<TemplateManagerCharacter> onCreateNewTemplate,
         Action<TemplateManagerCharacter> onDeleteTemplate,
         TemplateHeroSelectionPopupVM heroSelectionPopupVm,
@@ -161,8 +161,7 @@ public class TemplateListVM : ViewModel
             _currentTemplateListItemVM.IsInspected = false;
 
             CurrentTemplateItemVM = templateListItemVm;
-            int index = _listItemVm.IndexOf(templateListItemVm);
-            _onTemplateSelectedChanged(CurrentTemplateItemVM.TemplateCharacter, index);
+            _onTemplateSelectedChanged(CurrentTemplateItemVM.TemplateCharacter);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {

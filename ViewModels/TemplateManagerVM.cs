@@ -23,6 +23,7 @@ public class TemplateManagerVM : ViewModel
     private string _doneLbl;
     private HintViewModel _resetHint;
     private bool _hasOrderChanged;
+    private SkillObject? _lastSelectedSkill;
     private readonly List<TemplateManagerCharacter> _templateOrderAtOpen;
 
     /// <summary>
@@ -54,7 +55,7 @@ public class TemplateManagerVM : ViewModel
             _skillGridByTemplate[template] = CreateSkillGridVm(template);
         }
 
-        _templateListVM = new TemplateListVM(_templateManagerCharacterList, OnTemplateCharacterSelectedChange,
+        _templateListVM = new TemplateListVM(_templateManagerCharacterList, SetCurrentTemplate,
             OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign, OnTemplateMoved,
             selectedIndex);
 
@@ -122,6 +123,7 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteReset()
     {
+        RememberSelectedSkill();
         int previousIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
 
         RemoveNewlyCreatedTemplates();
@@ -140,12 +142,12 @@ public class TemplateManagerVM : ViewModel
             return;
         }
 
-        _currentTemplate = _templateManagerCharacterList[selectedIndex];
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
+        SetCurrentTemplate(_templateManagerCharacterList[selectedIndex]);
     }
 
     public void ExecuteDeleteSelectedTemplate()
     {
+        RememberSelectedSkill();
         _templateListVM.ExecuteDeleteCurrent();
     }
 
@@ -216,10 +218,24 @@ public class TemplateManagerVM : ViewModel
         TemplateHeroUtils.CopyPerksFromHeroToTemplate(_currentTemplate, hero);
         TemplateSkillGridVM?.RefreshAllSkillPerksState();
     }
-
-    private void OnTemplateCharacterSelectedChange(TemplateManagerCharacter selectedTemplate, int index)
+    
+    // The grid of the previous template may already be removed (delete, reset), so the last known skill is kept as fallback.
+    private void RememberSelectedSkill()
     {
-        _currentTemplate = selectedTemplate;
+        _lastSelectedSkill = TemplateSkillGridVM?.CurrentSkillObject ?? _lastSelectedSkill;
+    }
+
+    // Keeps the selected skill across templates so perks can be compared.
+    private void SetCurrentTemplate(TemplateManagerCharacter template)
+    {
+        RememberSelectedSkill();
+        _currentTemplate = template;
+
+        if (_lastSelectedSkill != null)
+        {
+            TemplateSkillGridVM?.SelectSkill(_lastSelectedSkill);
+        }
+
         OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
@@ -227,8 +243,7 @@ public class TemplateManagerVM : ViewModel
     {
         newTemplate.IsFromNewCreatedTemplate = true;
         _skillGridByTemplate[newTemplate] = CreateSkillGridVm(newTemplate);
-        _currentTemplate = newTemplate;
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
+        SetCurrentTemplate(newTemplate);
     }
 
     private void OnDeleteTemplate(TemplateManagerCharacter deletedTemplate)
@@ -239,8 +254,7 @@ public class TemplateManagerVM : ViewModel
             return;
         }
 
-        _currentTemplate = _templateManagerCharacterList[_templateManagerCharacterList.Count - 1];
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
+        SetCurrentTemplate(_templateManagerCharacterList[_templateManagerCharacterList.Count - 1]);
     }
 
     private void OnSaveTemplate(TemplateManagerCharacter savedTemplate)
@@ -280,9 +294,8 @@ public class TemplateManagerVM : ViewModel
 
     private void OnTemplateMoved(int oldIndex, int newIndex)
     {
-        _currentTemplate = _templateManagerCharacterList[newIndex];
         _hasOrderChanged = true;
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
+        SetCurrentTemplate(_templateManagerCharacterList[newIndex]);
     }
 
     [DataSourceProperty]
