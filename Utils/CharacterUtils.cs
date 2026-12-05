@@ -157,6 +157,57 @@ public static class CharacterUtils
             : null;
     }
 
+    public static int GetMaxSkillLevel(SkillObject skillObject)
+    {
+        var model = Campaign.Current.Models.CharacterDevelopmentModel;
+        var maxAttributes = new MaxAttributePropertyOwner(model.MaxAttribute);
+        var maxFocus = model.MaxFocusPerSkill;
+
+        // Same criterion as the vanilla SkillVM.CanLearnSkill.
+        bool CanLearnAt(int level) =>
+            System.Math.Round(
+                model.CalculateLearningRate(maxAttributes, maxFocus, level, skillObject).ResultNumber,
+                2) > 0.0;
+
+        var lastLearnable = GetLearningLimit(skillObject);
+        if (!CanLearnAt(lastLearnable))
+        {
+            return lastLearnable;
+        }
+
+        // Doubling phase: find a first level where the skill can no longer be learned.
+        var step = 1;
+        var firstNotLearnable = lastLearnable + step;
+        while (CanLearnAt(firstNotLearnable))
+        {
+            if (firstNotLearnable >= int.MaxValue / 2)
+            {
+                TM_Log.Error($"Max level not found for skill {skillObject.StringId}.");
+                return firstNotLearnable;
+            }
+
+            lastLearnable = firstNotLearnable;
+            step *= 2;
+            firstNotLearnable += step;
+        }
+
+        // Binary search:  level where the skill can no longer be learned.
+        while (firstNotLearnable - lastLearnable > 1)
+        {
+            var middle = lastLearnable + (firstNotLearnable - lastLearnable) / 2;
+            if (CanLearnAt(middle))
+            {
+                lastLearnable = middle;
+            }
+            else
+            {
+                firstNotLearnable = middle;
+            }
+        }
+
+        return firstNotLearnable;
+    }
+
     private static readonly Dictionary<SkillObject, CharacterAttribute> SkillToAttribute =
         new Dictionary<SkillObject, CharacterAttribute>
         {
@@ -208,5 +259,14 @@ public static class CharacterUtils
         var attr = GetAttributeFromSkill(skill);
         if (attr != null)
             yield return attr;
+    }
+    
+    private static int GetLearningLimit(SkillObject skill)
+    {
+        var model = Campaign.Current.Models.CharacterDevelopmentModel;
+        var maxAttributes = new MaxAttributePropertyOwner(model.MaxAttribute);
+
+        return TaleWorlds.Library.MathF.Round(
+            model.CalculateLearningLimit(maxAttributes, model.MaxFocusPerSkill, skill).ResultNumber);
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -33,7 +34,7 @@ public class TemplateManagerSkillVM : ViewModel
         _skillPriority = TemplateManagerCharacter.ClampSkillPriority(skillPriority);
         SkillId = skillObject.StringId;
         NameText = skillObject.Name.ToString();
-        FillHeroData(template);
+        InitializeFromTemplate(template);
         _onSkillSelection = onSkillSelection;
         RefreshNumOfUnopenedPerks();
     }
@@ -47,14 +48,15 @@ public class TemplateManagerSkillVM : ViewModel
         RefreshNumOfUnopenedPerks();
     }
 
-    private void FillHeroData(TemplateManagerCharacter template)
+    private void InitializeFromTemplate(TemplateManagerCharacter template)
     {
+        var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
         _template = template;
         LearningRate = 0;
         CanLearnSkill = true;
-        _fullLearningRateLevel = 330;
-        Level = 330;
-        MaxLevel = 330;
+        _fullLearningRateLevel = maxSkillLevel;
+        Level = maxSkillLevel;
+        MaxLevel = maxSkillLevel;
         SkillPriority = _skillPriority;
 
         RefreshPerks();
