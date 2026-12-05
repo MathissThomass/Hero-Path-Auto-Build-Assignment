@@ -156,56 +156,53 @@ public static class CharacterUtils
             ? attribute
             : null;
     }
-
-    public static int GetMaxSkillLevel(SkillObject skillObject)
+    
+    public static int GetMaxSkillLevel(SkillObject skill)
     {
         var model = Campaign.Current.Models.CharacterDevelopmentModel;
         var maxAttributes = new MaxAttributePropertyOwner(model.MaxAttribute);
         var maxFocus = model.MaxFocusPerSkill;
 
-        // Same criterion as the vanilla SkillVM.CanLearnSkill.
-        bool CanLearnAt(int level) =>
-            System.Math.Round(
-                model.CalculateLearningRate(maxAttributes, maxFocus, level, skillObject).ResultNumber,
-                2) > 0.0;
+        float RateAt(int level) =>
+            model.CalculateLearningRate(maxAttributes, maxFocus, level, skill, false).ResultNumber;
 
-        var lastLearnable = GetLearningLimit(skillObject);
-        if (!CanLearnAt(lastLearnable))
+        bool HasReachedMinimumRate(int level) => RateAt(level + 1) >= RateAt(level);
+
+        var lastDecreasing = GetLearningLimit(skill);
+        if (HasReachedMinimumRate(lastDecreasing))
         {
-            return lastLearnable;
+            return lastDecreasing;
         }
 
-        // Doubling phase: find a first level where the skill can no longer be learned.
         var step = 1;
-        var firstNotLearnable = lastLearnable + step;
-        while (CanLearnAt(firstNotLearnable))
+        var firstAtMinimum = lastDecreasing + step;
+        while (!HasReachedMinimumRate(firstAtMinimum))
         {
-            if (firstNotLearnable >= int.MaxValue / 2)
+            if (firstAtMinimum >= int.MaxValue / 2)
             {
-                TM_Log.Error($"Max level not found for skill {skillObject.StringId}.");
-                return firstNotLearnable;
+                TM_Log.Error($"Max level not found for skill {skill.StringId}, falling back to the learning limit.");
+                return GetLearningLimit(skill);
             }
 
-            lastLearnable = firstNotLearnable;
+            lastDecreasing = firstAtMinimum;
             step *= 2;
-            firstNotLearnable += step;
+            firstAtMinimum += step;
         }
 
-        // Binary search:  level where the skill can no longer be learned.
-        while (firstNotLearnable - lastLearnable > 1)
+        while (firstAtMinimum - lastDecreasing > 1)
         {
-            var middle = lastLearnable + (firstNotLearnable - lastLearnable) / 2;
-            if (CanLearnAt(middle))
+            var middle = lastDecreasing + (firstAtMinimum - lastDecreasing) / 2;
+            if (HasReachedMinimumRate(middle))
             {
-                lastLearnable = middle;
+                firstAtMinimum = middle;
             }
             else
             {
-                firstNotLearnable = middle;
+                lastDecreasing = middle;
             }
         }
 
-        return firstNotLearnable;
+        return firstAtMinimum;
     }
 
     private static readonly Dictionary<SkillObject, CharacterAttribute> SkillToAttribute =
@@ -261,7 +258,7 @@ public static class CharacterUtils
             yield return attr;
     }
     
-    private static int GetLearningLimit(SkillObject skill)
+    public static int GetLearningLimit(SkillObject skill)
     {
         var model = Campaign.Current.Models.CharacterDevelopmentModel;
         var maxAttributes = new MaxAttributePropertyOwner(model.MaxAttribute);
