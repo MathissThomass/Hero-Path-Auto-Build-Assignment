@@ -106,7 +106,7 @@
                                             ColumnCount="6" MarginLeft="11.558">
                                     <ItemTemplate>
                                         <TemplateSkillGridItem VerticalAlignment="Top" HorizontalAlignment="Center"
-                                                               Parameter.HasExtraSkills="true"/>
+                                                               Parameter.HasExtraSkills="false"/>
                                     </ItemTemplate>
                                 </GridWidget>
                             </Children>
