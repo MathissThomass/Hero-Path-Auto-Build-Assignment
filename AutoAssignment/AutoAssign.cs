@@ -17,93 +17,9 @@ public static class AutoAssign
     private const double MaxUsefulLearningRate = 9.0;
     private const double MinimumLearningRate = 0.01;
 
-
-    public static void AutoAssignFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
-    {
-        while (target.UnspentFocusPoints > 0)
-        {
-            var weightBySkill = new Dictionary<SkillObject, double>();
-
-            var unspentFocusPointsBeforeAssignment = target.UnspentFocusPoints;
-
-            foreach (var templateSkill in template.SkillList)
-            {
-                weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
-            }
-
-            var pick = CharacterUtils.PickSkillByWeight(weightBySkill);
-
-            if (pick == null)
-            {
-                break;
-            }
-
-            target.AddFocusPoint(pick);
-
-            if (target.UnspentFocusPoints >= unspentFocusPointsBeforeAssignment)
-            {
-                TM_Log.Error($"Focus point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
-                break;
-            }
-        }
-    }
-
-    public static void AutoAssignAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template)
-    {
-        var attributesWithoutRoom = new HashSet<CharacterAttribute>();
-
-        while (target.UnspentAttributePoints > 0)
-        {
-            var weightBySkill = new Dictionary<SkillObject, double>();
-
-            var unspentAttributePointsBeforeAssignment = target.UnspentAttributePoints;
-
-            foreach (var templateSkill in template.SkillList)
-            {
-                weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
-            }
-
-            var pick = CharacterUtils.PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
-
-            if (pick == null)
-            {
-                break;
-            }
-
-            if (!PerkCapRules.HasRoomForAttributePoint(target, template, pick))
-            {
-                attributesWithoutRoom.Add(pick);
-                continue;
-            }
-
-            target.AddAttributePoint(pick);
-
-            if (target.UnspentAttributePoints >= unspentAttributePointsBeforeAssignment)
-            {
-                TM_Log.Error(
-                    $"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
-                break;
-            }
-        }
-    }
-
-    /// <summary>
-    /// Assigns pending perks, attribute points and focus points to the hero according to the template.
-    /// already selected perks are skipped.
-    /// </summary>
-    public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
+    public static void AssignAttributeAndFocusPoints(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var settings = HeroPathSettings.Instance;
-
-        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
-        {
-            if (skill == null)
-            {
-                continue;
-            }
-
-            AutoAssignPerkPoint(target, template, skill, 0);
-        }
         
         if (settings == null)
         {
@@ -119,6 +35,25 @@ public static class AutoAssign
         {
             AutoAssignFocusPoint(target, template);
         }
+    }
+    
+    /// <summary>
+    /// Assigns pending perks, attribute points and focus points to the hero according to the template.
+    /// already selected perks are skipped.
+    /// </summary>
+    public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
+    {
+        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
+        {
+            if (skill == null)
+            {
+                continue;
+            }
+
+            AutoAssignPerkPoint(target, template, skill, 0);
+        }
+
+        AssignAttributeAndFocusPoints(target, template);
     }
 
     public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
@@ -164,6 +99,75 @@ public static class AutoAssign
         }
     }
 
+    private static void AutoAssignFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template)
+    {
+        while (target.UnspentFocusPoints > 0)
+        {
+            var weightBySkill = new Dictionary<SkillObject, double>();
+
+            var unspentFocusPointsBeforeAssignment = target.UnspentFocusPoints;
+
+            foreach (var templateSkill in template.SkillList)
+            {
+                weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
+            }
+
+            var pick = CharacterUtils.PickSkillByWeight(weightBySkill);
+
+            if (pick == null)
+            {
+                break;
+            }
+
+            target.AddFocusPoint(pick);
+
+            if (target.UnspentFocusPoints >= unspentFocusPointsBeforeAssignment)
+            {
+                TM_Log.Error($"Focus point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
+                break;
+            }
+        }
+    }
+
+    private static void AutoAssignAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template)
+    {
+        var attributesWithoutRoom = new HashSet<CharacterAttribute>();
+
+        while (target.UnspentAttributePoints > 0)
+        {
+            var weightBySkill = new Dictionary<SkillObject, double>();
+
+            var unspentAttributePointsBeforeAssignment = target.UnspentAttributePoints;
+
+            foreach (var templateSkill in template.SkillList)
+            {
+                weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
+            }
+
+            var pick = CharacterUtils.PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
+
+            if (pick == null)
+            {
+                break;
+            }
+
+            if (!PerkCapRules.HasRoomForAttributePoint(target, template, pick))
+            {
+                attributesWithoutRoom.Add(pick);
+                continue;
+            }
+
+            target.AddAttributePoint(pick);
+
+            if (target.UnspentAttributePoints >= unspentAttributePointsBeforeAssignment)
+            {
+                TM_Log.Error(
+                    $"Attribute point not applied for {target.Hero.Name} ({pick.StringId}), stopping assignment.");
+                break;
+            }
+        }
+    }
+    
     private static double CalculateInverseLearningRate(IAutoAssignTarget target, SkillObject skill)
     {
         double learningRate = CharacterUtils.GetLearningRate(target, skill);

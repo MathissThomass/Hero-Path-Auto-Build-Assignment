@@ -1,7 +1,6 @@
 ﻿using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
@@ -38,28 +37,13 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnHeroLevelledUp(Hero hero, bool shouldNotify = true)
     {
-        if (hero.Clan == Clan.PlayerClan)
+        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        if (heroTemplate == null)
         {
-            var templateList = TemplateStore.Instance.TemplateList;
-            var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, templateList);
-            var settings = HeroPathSettings.Instance;
-            var target = new HeroAutoAssignTarget(hero);
-
-            if (heroTemplate == null || settings == null)
-            {
-                return;
-            }
-
-            if (settings.AttributAutomaticAssignment && hero.HeroDeveloper.UnspentAttributePoints > 0)
-            {
-                AutoAssign.AutoAssignAttributePoint(target, heroTemplate);
-            }
-
-            if (settings.FocusAutomaticAssignment && hero.HeroDeveloper.UnspentFocusPoints > 0)
-            {
-                AutoAssign.AutoAssignFocusPoint(target, heroTemplate);
-            }
+            return;
         }
+
+        AutoAssign.AssignAttributeAndFocusPoints(new HeroAutoAssignTarget(hero), heroTemplate);
     }
 
     private static void OnGameLoadFinished()
