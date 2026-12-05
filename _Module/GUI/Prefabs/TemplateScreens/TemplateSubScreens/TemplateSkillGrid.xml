@@ -19,7 +19,7 @@
                     </Children>
                 </Widget>
 
-                <!-- Button line to clear perks / chose important Skill / Save -->
+                <!-- Action button row, laid out right to left: Save, Import perks, Clear all perks, Clear this skill perks, skill priority slider -->
                 <ListPanel HeightSizePolicy="CoverChildren" WidthSizePolicy="CoverChildren" HorizontalAlignment="Right"
                            VerticalAlignment="Center" StackLayout.LayoutMethod="HorizontalRightToLeft"
                            UpdateChildrenStates="true" MarginRight="50">

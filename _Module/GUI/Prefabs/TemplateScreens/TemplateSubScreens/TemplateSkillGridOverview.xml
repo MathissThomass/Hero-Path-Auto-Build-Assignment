@@ -8,30 +8,30 @@
     <Window>
         <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren">
         <Children>
-
-        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseWarSailsSkillGrid">
-            <Children>
-                <GridWidget Id="SkillGrid" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                            WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"
-                            DefaultCellHeight="42" ColumnCount="7">
-                    <ItemTemplate>
-                        <TemplateSkillOverviewItem />
-                    </ItemTemplate>
-                </GridWidget>
-            </Children>
-        </Widget>
-
-        <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseVanillaSkillGrid">
-            <Children>
-                <GridWidget Id="SkillGridVanilla" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                            WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"
-                            DefaultCellHeight="42" ColumnCount="6">
-                    <ItemTemplate>
-                        <TemplateSkillOverviewItem />
-                    </ItemTemplate>
-                </GridWidget>
-            </Children>
-        </Widget>
+            <!-- Only one of the two grids is visible: 7 columns with War Sails (the 3 naval skills fill the extra column), 6 columns without -->
+            <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseWarSailsSkillGrid">
+                <Children>
+                    <GridWidget Id="SkillGrid" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"
+                                DefaultCellHeight="42" ColumnCount="7">
+                        <ItemTemplate>
+                            <TemplateSkillOverviewItem />
+                        </ItemTemplate>
+                    </GridWidget>
+                </Children>
+            </Widget>
+    
+            <Widget WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" IsVisible="@UseVanillaSkillGrid">
+                <Children>
+                    <GridWidget Id="SkillGridVanilla" DataSource="{SkillsVm}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" DefaultCellWidth="42"
+                                DefaultCellHeight="42" ColumnCount="6">
+                        <ItemTemplate>
+                            <TemplateSkillOverviewItem />
+                        </ItemTemplate>
+                    </GridWidget>
+                </Children>
+            </Widget>
 
         </Children>
         </Widget>

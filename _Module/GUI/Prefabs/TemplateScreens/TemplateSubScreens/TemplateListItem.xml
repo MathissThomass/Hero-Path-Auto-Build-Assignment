@@ -38,6 +38,7 @@
                             </Children>
                         </ListPanel>
                         
+                        <!-- Drag and drop reorders the template list (ExecuteDrop). DragGhost is the widget displayed under the cursor while dragging -->
                         <BrushWidget Id="DragGhost" IsVisible="false" IsDisabled="true" DoNotPassEventsToChildren="true"
                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
                                      SuggestedWidth="560" SuggestedHeight="140"

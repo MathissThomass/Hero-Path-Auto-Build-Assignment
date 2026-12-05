@@ -101,8 +101,7 @@
 
                     </Children>
                 </Widget>
-
-                <!-- Panel Details Hovered Hero -->
+                <!-- Panel Details Hovered Hero or pinned hero details. MarginLeft 460: right of the 450 px wide Background -->
                 <Widget IsVisible="@IsDetailsVisible"
                         WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren"
                         HorizontalAlignment="Left" VerticalAlignment="Top" MarginLeft="460">

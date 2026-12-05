@@ -12,6 +12,7 @@
             <Children>
 
                 <!-- Perk Selection Bar -->
+                <!-- Vanilla perk widgets bound to the selected TemplateManagerSkillVM. The width 1000 is repeated on the bar, ProgressClip and FullLearningRateClipInnerContent: change them together -->
                 <PerkSelectionBarWidget Id="PerkSelectionBarWidget" DataSource="{CurrentSkill}" WidthSizePolicy="Fixed"
                                         HeightSizePolicy="Fixed" SuggestedWidth="1000" SuggestedHeight="185"
                                         FullLearningRateClip="FullLearningRateClipParent"
