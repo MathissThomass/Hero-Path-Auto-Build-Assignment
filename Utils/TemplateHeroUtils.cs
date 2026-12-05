@@ -47,7 +47,7 @@ public static class TemplateHeroUtils
 
         return result;
     }
-    
+
     public static List<HeroSelectionItem> GetHeroSelectionEntries()
     {
         var result = new List<HeroSelectionItem>();
@@ -87,29 +87,13 @@ public static class TemplateHeroUtils
 
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)
     {
-        if (hero == null || string.IsNullOrEmpty(hero.StringId))
+        if (hero == null)
         {
             return 0;
         }
 
-        for (int i = 0; i < templates.Count; i++)
-        {
-            var heroList = templates[i].HeroList;
-            if (heroList == null)
-            {
-                continue;
-            }
-
-            foreach (var assignedHero in heroList)
-            {
-                if (assignedHero != null && assignedHero.StringId == hero.StringId)
-                {
-                    return i;
-                }
-            }
-        }
-
-        return 0;
+        int templateIndex = templates.FindIndex(template => template.HeroList.Contains(hero));
+        return templateIndex < 0 ? 0 : templateIndex;
     }
 
     public static void CopyPerksFromHeroToTemplate(TemplateManagerCharacter template, Hero hero)

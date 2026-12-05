@@ -4,6 +4,7 @@ using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.HarmonyPatches;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.ViewModels;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Engine.GauntletUI;
 using TaleWorlds.InputSystem;
@@ -16,7 +17,7 @@ namespace HeroPathAutoBuildAssignment.Views;
 
 [GameStateScreen(typeof(TemplateManagerState))]
 public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGameStateListener
-{    
+{
     private static readonly string[] SpriteCategoryNames =
         ["ui_clan", "ui_town_management", "ui_partyscreen", "ui_naval_character_developer"];
 
@@ -75,7 +76,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         ScreenManager.TrySetFocus(_layer);
         AddLayer(_layer);
     }
-    
+
     void IGameStateListener.OnDeactivate()
     {
         var heroesAssignedAtOpen = _dataSource?.HeroesAssignedAtOpen;
@@ -100,7 +101,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         TemplateStore.Instance.LoadFromDisk();
         if (heroesAssignedAtOpen != null) CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
     }
-    
+
     private void LoadSpriteCategory(string categoryName)
     {
         if (!UIResourceManager.SpriteData.SpriteCategories.TryGetValue(categoryName, out var spriteCategory)
@@ -123,27 +124,20 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         _spriteCategoriesLoadedByScreen.Clear();
     }
 
-    private static void CatchUpHeroesSavedDuringSession(HashSet<string> heroesAssignedAtOpen)
+    private static void CatchUpHeroesSavedDuringSession(HashSet<Hero>? heroesAssignedAtOpen)
     {
-        var processedHeroIds = new HashSet<string>();
+        var alreadyAssignedHeroes = heroesAssignedAtOpen ?? new HashSet<Hero>();
+        var processedHeroes = new HashSet<Hero>();
         foreach (var template in TemplateStore.Instance.TemplateList)
         {
-            if (template?.HeroList == null)
-            {
-                continue;
-            }
-
             foreach (var hero in template.HeroList)
             {
-                if (hero == null || string.IsNullOrEmpty(hero.StringId) ||
-                    !processedHeroIds.Add(hero.StringId) ||
-                    heroesAssignedAtOpen.Contains(hero.StringId))
+                if (!processedHeroes.Add(hero) || alreadyAssignedHeroes.Contains(hero))
                 {
                     continue;
                 }
 
-                var target = new HeroAutoAssignTarget(hero);
-                AutoAssign.CatchUpAssignedHero(target, template);
+                AutoAssign.CatchUpAssignedHero(new HeroAutoAssignTarget(hero), template);
             }
         }
     }

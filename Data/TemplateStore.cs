@@ -43,23 +43,21 @@ public sealed class TemplateStore
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
             return;
 
-        TemplateManagerCharacter? heroAssignedTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
+        var previousTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
-        if (heroAssignedTemplate == targetTemplate)
+        if (previousTemplate == targetTemplate)
             return;
 
-        if (heroAssignedTemplate != null)
+        if (previousTemplate != null)
         {
-            heroAssignedTemplate.HeroList.RemoveAll(assigned =>
-                assigned != null && assigned.StringId == hero.StringId);
+            previousTemplate.HeroList.RemoveAll(assignedHero => assignedHero == hero);
 
-            SaveTemplate(heroAssignedTemplate);
+            SaveTemplate(previousTemplate);
         }
 
         if (targetTemplate != null)
         {
-            if (!targetTemplate.HeroList.Exists(assigned =>
-                    assigned != null && assigned.StringId == hero.StringId))
+            if (!targetTemplate.HeroList.Contains(hero))
             {
                 targetTemplate.HeroList.Add(hero);
             }
@@ -67,7 +65,7 @@ public sealed class TemplateStore
             SaveTemplate(targetTemplate);
         }
     }
-    
+
     public void UnassignHero(Hero hero)
     {
         AssignHeroToTemplate(hero, null);

@@ -28,7 +28,7 @@ public class TemplateManagerVM : ViewModel
     /// Ids of heroes that already had a template when the screen opened.
     /// <see cref="TemplateManagerScreen"/> uses it on close to catch up only heroes newly assigned during the session.
     /// </summary>
-    public HashSet<string> HeroesAssignedAtOpen { get; }
+    public HashSet<Hero> HeroesAssignedAtOpen { get; }
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
     {
@@ -173,26 +173,9 @@ public class TemplateManagerVM : ViewModel
         }
     }
 
-    private static HashSet<string> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
+    private static HashSet<Hero> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
     {
-        var heroIds = new HashSet<string>();
-        foreach (var template in templates)
-        {
-            if (template?.HeroList == null)
-            {
-                continue;
-            }
-
-            foreach (var hero in template.HeroList)
-            {
-                if (hero != null && !string.IsNullOrEmpty(hero.StringId))
-                {
-                    heroIds.Add(hero.StringId);
-                }
-            }
-        }
-
-        return heroIds;
+        return templates.SelectMany(template => template.HeroList).ToHashSet();
     }
 
     private void RestoreUnsavedTemplates()
