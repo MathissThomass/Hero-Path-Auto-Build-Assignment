@@ -29,74 +29,28 @@
                             <Children>
                                 <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" HorizontalAlignment="Center" MarginBottom="8">
                                     <Children>
-                                        <ButtonWidget Id="DeleteCurrent" DoNotPassEventsToChildren="true"
-                                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="200" SuggestedHeight="50"
-                                                      Brush="Popup.Delete.Button" MarginRight="30"
-                                                      Command.Click="ExecuteDeleteCurrent">
-                                            <Children>
-                                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                                HeightSizePolicy="StretchToParent"
-                                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@DeleteCurrentText"/>
-                                            </Children>
-                                        </ButtonWidget>
-
-                                        <ButtonWidget Id="CreateNew" DoNotPassEventsToChildren="true"
-                                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="ButtonBrush2" MarginRight="30"
-                                                      Command.Click="ExecuteCreateNew">
-                                            <Children>
-                                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                                HeightSizePolicy="StretchToParent"
-                                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@CreateNewText"/>
-                                            </Children>
-                                        </ButtonWidget>
-
-                                        <ButtonWidget Id="DuplicateCurrentTemplate" DoNotPassEventsToChildren="true"
-                                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="ButtonBrush2" MarginRight="30"
-                                                      Command.Click="ExecuteDuplicateCurrentTemplate">
-                                            <Children>
-                                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                                HeightSizePolicy="StretchToParent"
-                                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@DuplicateCurrentTemplateText"/>
-                                            </Children>
-                                        </ButtonWidget>
+                                        <TemplateActionButton Id="DeleteCurrent" SuggestedWidth="200" SuggestedHeight="50" MarginRight="30"
+                                                              Parameter.ButtonBrush="Popup.Delete.Button"
+                                                              Parameter.ButtonText="@DeleteCurrentText"
+                                                              Parameter.ButtonAction="ExecuteDeleteCurrent"/>
+                                        <TemplateActionButton Id="CreateNew" MarginRight="30"
+                                                              Parameter.ButtonText="@CreateNewText"
+                                                              Parameter.ButtonAction="ExecuteCreateNew"/>
+                                        <TemplateActionButton Id="DuplicateCurrentTemplate" MarginRight="30"
+                                                              Parameter.ButtonText="@DuplicateCurrentTemplateText"
+                                                              Parameter.ButtonAction="ExecuteDuplicateCurrentTemplate"/>
                                     </Children>
                                 </ListPanel>
 
                                 <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" HorizontalAlignment="Center">
                                     <Children>
-                                        <ButtonWidget Id="RenameCurrentTemplate" DoNotPassEventsToChildren="true"
-                                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="ButtonBrush2" MarginRight="30"
-                                                      Command.Click="ExecuteRenameCurrentTemplate">
-                                            <Children>
-                                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                                HeightSizePolicy="StretchToParent"
-                                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@RenameCurrentTemplateText"/>
-                                            </Children>
-                                        </ButtonWidget>
-
-                                        <ButtonWidget Id="AssignToHero" DoNotPassEventsToChildren="true"
-                                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                      SuggestedWidth="180" SuggestedHeight="40"
-                                                      Brush="@HeroListButtonBrushStringId" MarginRight="30"
-                                                      Command.Click="ExecuteOpenHeroListToAssign">
-                                            <Children>
-                                                <RichTextWidget WidthSizePolicy="StretchToParent"
-                                                                HeightSizePolicy="StretchToParent"
-                                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                                Text="@AssignToHeroText"/>
-                                            </Children>
-                                        </ButtonWidget>
+                                        <TemplateActionButton Id="RenameCurrentTemplate" MarginRight="30"
+                                                              Parameter.ButtonText="@RenameCurrentTemplateText"
+                                                              Parameter.ButtonAction="ExecuteRenameCurrentTemplate"/>
+                                        <TemplateActionButton Id="AssignToHero" MarginRight="30"
+                                                              Parameter.ButtonBrush="@HeroListButtonBrushStringId"
+                                                              Parameter.ButtonText="@AssignToHeroText"
+                                                              Parameter.ButtonAction="ExecuteOpenHeroListToAssign"/>
                                     </Children>
                                 </ListPanel>
                             </Children>
