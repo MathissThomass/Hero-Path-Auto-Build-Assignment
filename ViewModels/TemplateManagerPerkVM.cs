@@ -26,32 +26,21 @@ public class TemplateManagerPerkVM : ViewModel
         FirstAlternative,
         SecondAlternative
     }
-
-    public readonly PerkObject Perk;
-
-    private readonly Concept? _perkConceptObj;
-
-    private PerkStates _currentState = PerkStates.None;
-
-    private string _levelText;
-
-    private string _perkId;
-
-    private string _backgroundImage;
-
-    private BasicTooltipViewModel _hint;
-
-    private int _level;
-
-    private int _alternativeType;
-
-    private int _perkState = -1;
-
-    private bool _isTutorialHighlightEnabled;
-
-    Action<PerkObject, bool, TemplateManagerPerkVM> _onPerkSelectedChange;
     
+    public readonly PerkObject Perk;
+    private readonly Concept? _perkConceptObj;
+    private PerkStates _currentState = PerkStates.None;
+    private string _levelText;
+    private string _perkId;
+    private string _backgroundImage;
+    private BasicTooltipViewModel _hint;
+    private int _level;
+    private int _alternativeType;
+    private int _perkState = -1;
+    private bool _isTutorialHighlightEnabled;
+    readonly Action<PerkObject, bool, TemplateManagerPerkVM> _onPerkSelectedChange;
     private readonly Func<PerkObject, bool> _getIsPerkSelected;
+    private bool HasAlternativeAndSelected => AlternativeType != 0 && _getIsPerkSelected(Perk.AlternativePerk);
 
     public TemplateManagerPerkVM(PerkObject perk, PerkAlternativeType alternativeType, Func<PerkObject, bool> getIsPerkSelected,
         Action<PerkObject, bool, TemplateManagerPerkVM> onPerkSelectedChange)
@@ -86,7 +75,7 @@ public class TemplateManagerPerkVM : ViewModel
 
     public PerkStates CurrentState
     {
-        get { return _currentState; }
+        get => _currentState;
         private set
         {
             if (value != _currentState)
@@ -97,127 +86,6 @@ public class TemplateManagerPerkVM : ViewModel
         }
     }
     
-    private bool _hasAlternativeAndSelected
-    {
-        get
-        {
-            return AlternativeType != 0 && _getIsPerkSelected(Perk.AlternativePerk);
-        }
-    }
-
-    [DataSourceProperty]
-    public bool IsTutorialHighlightEnabled
-    {
-        get { return _isTutorialHighlightEnabled; }
-        set
-        {
-            if (value != _isTutorialHighlightEnabled)
-            {
-                _isTutorialHighlightEnabled = value;
-                OnPropertyChangedWithValue(value, "IsTutorialHighlightEnabled");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public BasicTooltipViewModel Hint
-    {
-        get { return _hint; }
-        set
-        {
-            if (value != _hint)
-            {
-                _hint = value;
-                OnPropertyChangedWithValue(value, "Hint");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int Level
-    {
-        get { return _level; }
-        set
-        {
-            if (value != _level)
-            {
-                _level = value;
-                OnPropertyChangedWithValue(value, "Level");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int PerkState
-    {
-        get { return _perkState; }
-        set
-        {
-            if (value != _perkState)
-            {
-                _perkState = value;
-                OnPropertyChangedWithValue(value, "PerkState");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int AlternativeType
-    {
-        get { return _alternativeType; }
-        set
-        {
-            if (value != _alternativeType)
-            {
-                _alternativeType = value;
-                OnPropertyChangedWithValue(value, "AlternativeType");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string LevelText
-    {
-        get { return _levelText; }
-        set
-        {
-            if (value != _levelText)
-            {
-                _levelText = value;
-                OnPropertyChangedWithValue(value, "LevelText");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string BackgroundImage
-    {
-        get { return _backgroundImage; }
-        set
-        {
-            if (value != _backgroundImage)
-            {
-                _backgroundImage = value;
-                OnPropertyChangedWithValue(value, "BackgroundImage");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string PerkId
-    {
-        get { return _perkId; }
-        set
-        {
-            if (value != _perkId)
-            {
-                _perkId = value;
-                OnPropertyChangedWithValue(value, "PerkId");
-            }
-        }
-    }
-
-
     private void ExecuteShowPerkConcept()
     {
         if (_perkConceptObj != null)
@@ -228,10 +96,122 @@ public class TemplateManagerPerkVM : ViewModel
 
     private void ExecuteStartSelection()
     {
-        if (_onPerkSelectedChange != null && !_hasAlternativeAndSelected)
+        if (!HasAlternativeAndSelected)
         {
             bool currentlySelected = _getIsPerkSelected(Perk);
             _onPerkSelectedChange(Perk, !currentlySelected, this);
+        }
+    }
+    
+    [DataSourceProperty]
+    public bool IsTutorialHighlightEnabled
+    {
+        get => _isTutorialHighlightEnabled;
+        set
+        {
+            if (value != _isTutorialHighlightEnabled)
+            {
+                _isTutorialHighlightEnabled = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public BasicTooltipViewModel Hint
+    {
+        get => _hint;
+        set
+        {
+            if (value != _hint)
+            {
+                _hint = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int Level
+    {
+        get => _level;
+        set
+        {
+            if (value != _level)
+            {
+                _level = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int PerkState
+    {
+        get => _perkState;
+        set
+        {
+            if (value != _perkState)
+            {
+                _perkState = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int AlternativeType
+    {
+        get => _alternativeType;
+        set
+        {
+            if (value != _alternativeType)
+            {
+                _alternativeType = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string LevelText
+    {
+        get => _levelText;
+        set
+        {
+            if (value != _levelText)
+            {
+                _levelText = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string BackgroundImage
+    {
+        get => _backgroundImage;
+        set
+        {
+            if (value != _backgroundImage)
+            {
+                _backgroundImage = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string PerkId
+    {
+        get => _perkId;
+        set
+        {
+            if (value != _perkId)
+            {
+                _perkId = value;
+                OnPropertyChangedWithValue(value);
+            }
         }
     }
 }

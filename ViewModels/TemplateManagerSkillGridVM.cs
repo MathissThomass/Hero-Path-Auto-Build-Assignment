@@ -9,7 +9,7 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
-    public TemplateManagerCharacter TemplateCharacter { get; }
+    private TemplateManagerCharacter TemplateCharacter { get; }
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
     private readonly Action<TemplateManagerCharacter> _onSaveTemplate;
@@ -80,7 +80,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     public void OnHeroSelectionModeChanged()
     {
-        OnPropertyChanged("ImportPerkButtonBrushStringId");
+        OnPropertyChanged(nameof(ImportPerkButtonBrushStringId));
     }
 
     private void ExecuteClearSkillPerks()
@@ -121,7 +121,7 @@ public class TemplateManagerSkillGridVM : ViewModel
 
         SkillsVM[0].IsInspected = true;
         _currentSkillVM = SkillsVM[0];
-        OnPropertyChanged("CurrentSkill");
+        OnPropertyChanged(nameof(CurrentSkill));
         SyncSliderWithCurrentSkill();
     }
 
@@ -138,11 +138,6 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void SyncSliderWithCurrentSkill()
     {
-        if (_currentSkillVM == null)
-        {
-            return;
-        }
-
         _suppressPriorityApply = true;
         SkillPriorityValue = _currentSkillVM.SkillPriority;
         _suppressPriorityApply = false;
@@ -150,11 +145,6 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void ApplyPriorityToCurrentSkill(float skillPriority)
     {
-        if (_currentSkillVM == null)
-        {
-            return;
-        }
-
         _currentSkillVM.SkillPriority = skillPriority;
         TemplateCharacter.SetSkillPriority(_currentSkillVM.Skill, skillPriority);
     }
@@ -166,13 +156,13 @@ public class TemplateManagerSkillGridVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateManagerSkillVM> SkillsVM
     {
-        get { return _skillsVM; }
+        get => _skillsVM;
         set
         {
             if (value != _skillsVM)
             {
                 _skillsVM = value;
-                OnPropertyChangedWithValue(value, "SkillsVM");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -180,13 +170,13 @@ public class TemplateManagerSkillGridVM : ViewModel
     [DataSourceProperty]
     public TemplateManagerSkillVM CurrentSkill
     {
-        get { return _currentSkillVM; }
+        get => _currentSkillVM;
         set
         {
             if (value != _currentSkillVM)
             {
                 _currentSkillVM = value;
-                OnPropertyChangedWithValue(value, "CurrentSkill");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -201,8 +191,8 @@ public class TemplateManagerSkillGridVM : ViewModel
             if (roundedValue != _skillPriorityValue)
             {
                 _skillPriorityValue = roundedValue;
-                OnPropertyChangedWithValue(roundedValue, "SkillPriorityValue");
-                OnPropertyChanged("SkillPriorityValueText");
+                OnPropertyChangedWithValue(roundedValue);
+                OnPropertyChanged(nameof(SkillPriorityValueText));
                 if (!_suppressPriorityApply)
                 {
                     ApplyPriorityToCurrentSkill(roundedValue);
@@ -212,10 +202,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     }
 
     [DataSourceProperty]
-    public string SkillPriorityValueText
-    {
-        get { return $"{_skillPriorityValue}"; }
-    }
+    public string SkillPriorityValueText => $"{_skillPriorityValue}";
 
     [DataSourceProperty] public string SaveText { get; set; } = new TextObject("{=bV75iwKa}Save").ToString();
 
@@ -234,8 +221,5 @@ public class TemplateManagerSkillGridVM : ViewModel
     public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perk").ToString();
 
     [DataSourceProperty]
-    public string ImportPerkButtonBrushStringId
-    {
-        get { return _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single ? "ButtonBrush1" : "ButtonBrush2"; }
-    }
+    public string ImportPerkButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single ? "ButtonBrush1" : "ButtonBrush2";
 }

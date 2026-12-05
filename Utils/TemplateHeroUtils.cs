@@ -74,12 +74,11 @@ public static class TemplateHeroUtils
     public static bool IsHeroInOtherTemplate(Hero hero, TemplateManagerCharacter currentTemplate,
         IEnumerable<TemplateManagerCharacter> allTemplates)
     {
-        if (hero == null) return false;
         foreach (var t in allTemplates)
         {
             if (t == null) continue;
             if (t == currentTemplate) continue;
-            if (t.HeroList != null && t.HeroList.Contains(hero)) return true;
+            if (t.HeroList.Contains(hero)) return true;
         }
 
         return false;

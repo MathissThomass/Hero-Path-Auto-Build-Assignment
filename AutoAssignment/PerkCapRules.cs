@@ -162,15 +162,9 @@ internal static class PerkCapRules
         }
     }
 
-    private readonly struct PerkBonus
+    private readonly struct PerkBonus(CharacterAttribute? attribute, SkillObject? skill)
     {
-        public PerkBonus(CharacterAttribute? attribute, SkillObject? skill)
-        {
-            Attribute = attribute;
-            Skill = skill;
-        }
-
-        public CharacterAttribute? Attribute { get; }
-        public SkillObject? Skill { get; }
+        public CharacterAttribute? Attribute { get; } = attribute;
+        public SkillObject? Skill { get; } = skill;
     }
 }

@@ -57,7 +57,7 @@ public class TemplateManagerVM : ViewModel
 
         _cancelLbl = new TextObject("{=3CpNUnVl}Cancel").ToString();
         _doneLbl = new TextObject("{=WiNRdfsm}Done").ToString();
-        _resetHint = new HintViewModel(GameTexts.FindText("str_reset", null), null);
+        _resetHint = new HintViewModel(GameTexts.FindText("str_reset"));
         HeroesAssignedAtOpen = CollectAssignedHeroIds(_templateManagerCharacterList);
         _heroSelectionPopupVm.ModeChanged += () =>
         {
@@ -282,7 +282,7 @@ public class TemplateManagerVM : ViewModel
             if (_cancelLbl != value)
             {
                 _cancelLbl = value;
-                OnPropertyChanged(nameof(CancelLbl));
+                OnPropertyChanged();
             }
         }
     }
@@ -296,7 +296,7 @@ public class TemplateManagerVM : ViewModel
             if (_doneLbl != value)
             {
                 _doneLbl = value;
-                OnPropertyChanged(nameof(DoneLbl));
+                OnPropertyChanged();
             }
         }
     }
@@ -310,7 +310,7 @@ public class TemplateManagerVM : ViewModel
             if (value != _resetHint)
             {
                 _resetHint = value;
-                OnPropertyChangedWithValue(value, nameof(ResetHint));
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -320,21 +320,18 @@ public class TemplateManagerVM : ViewModel
         _skillGridByTemplate.TryGetValue(_currentTemplate, out var skillGridVm) ? skillGridVm : null;
 
     [DataSourceProperty]
-    public TemplateListVM TemplateListVM
-    {
-        get { return _templateListVM; }
-    }
+    public TemplateListVM TemplateListVM => _templateListVM;
 
     [DataSourceProperty]
     public TemplateHeroSelectionPopupVM HeroSelectionPopupVm
     {
-        get { return _heroSelectionPopupVm; }
+        get => _heroSelectionPopupVm;
         set
         {
             if (value != _heroSelectionPopupVm)
             {
                 _heroSelectionPopupVm = value;
-                OnPropertyChangedWithValue(value, "HeroSelectionPopupVm");
+                OnPropertyChangedWithValue(value);
             }
         }
     }

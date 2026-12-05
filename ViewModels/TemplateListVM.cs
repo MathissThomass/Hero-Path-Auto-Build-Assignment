@@ -132,12 +132,12 @@ public class TemplateListVM : ViewModel
     private void ExecuteOpenHeroListToAssign()
     {
         _onOpenHeroListToAssign(_currentTemplateListItemVM);
-        OnPropertyChanged("HeroListButtonBrushStringId");
+        OnPropertyChanged(nameof(HeroListButtonBrushStringId));
     }
 
     public void OnHeroSelectionModeChanged()
     {
-        OnPropertyChanged("HeroListButtonBrushStringId");
+        OnPropertyChanged(nameof(HeroListButtonBrushStringId));
     }
 
     private void OnEnterNameAfter(string newName)
@@ -154,14 +154,11 @@ public class TemplateListVM : ViewModel
         RefreshTemplateList(index);
     }
 
-    public void OnTemplateSelectedChanged(TemplateListItemVM templateListItemVm)
+    private void OnTemplateSelectedChanged(TemplateListItemVM templateListItemVm)
     {
         if (templateListItemVm != _currentTemplateListItemVM)
         {
-            if (_currentTemplateListItemVM != null)
-            {
-                _currentTemplateListItemVM.IsInspected = false;
-            }
+            _currentTemplateListItemVM.IsInspected = false;
 
             CurrentTemplateItemVM = templateListItemVm;
             int index = _listItemVm.IndexOf(templateListItemVm);
@@ -215,7 +212,7 @@ public class TemplateListVM : ViewModel
         MoveTemplate(oldIndex, oldIndex + delta);
     }
 
-    public void MoveTemplate(int oldIndex, int newIndex)
+    private void MoveTemplate(int oldIndex, int newIndex)
     {
         int count = _templateManagerCharacterList.Count;
         if (oldIndex == newIndex || oldIndex < 0 || newIndex < 0 || oldIndex >= count || newIndex >= count)
@@ -241,13 +238,13 @@ public class TemplateListVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateListItemVM> ListItemVM
     {
-        get { return _listItemVm; }
+        get => _listItemVm;
         set
         {
             if (value != _listItemVm)
             {
                 _listItemVm = value;
-                OnPropertyChangedWithValue(value, "ListItemVM");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -255,25 +252,19 @@ public class TemplateListVM : ViewModel
     [DataSourceProperty]
     public TemplateListItemVM CurrentTemplateItemVM
     {
-        get { return _currentTemplateListItemVM; }
+        get => _currentTemplateListItemVM;
         set
         {
             if (value != _currentTemplateListItemVM)
             {
                 _currentTemplateListItemVM = value;
-                OnPropertyChangedWithValue(value, "CurrentTemplateItemVM");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
 
     [DataSourceProperty]
-    public string HeroListButtonBrushStringId
-    {
-        get
-        {
-            return _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple ? "ButtonBrush1" : "ButtonBrush2";
-        }
-    }
+    public string HeroListButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple ? "ButtonBrush1" : "ButtonBrush2";
 
     [DataSourceProperty]
     public string TemplateListTitle { get; set; } = new TextObject("{=template_list_title}Template list").ToString();

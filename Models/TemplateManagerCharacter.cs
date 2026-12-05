@@ -20,7 +20,7 @@ public class TemplateManagerCharacter
     public bool IsNameConfirmed { get; set; }
 
     // State at the last load or save. Used to detect unsaved changes and to restore them on reset.
-    public TemplateCharacterDto SavedStateSnapshot { get; private set; }
+    private TemplateCharacterDto SavedStateSnapshot { get; set; }
 
 
     public TemplateManagerCharacter()
@@ -154,9 +154,6 @@ public class TemplateManagerCharacter
 
     public bool HasUnsavedChanges()
     {
-        if (SavedStateSnapshot == null)
-            return true;
-
         var currentDto = TemplateCharacterDto.FromModel(this);
 
         string savedJson = JsonConvert.SerializeObject(SavedStateSnapshot);
@@ -167,11 +164,6 @@ public class TemplateManagerCharacter
 
     public void RestoreSavedState()
     {
-        if (SavedStateSnapshot == null)
-        {
-            return;
-        }
-
         foreach (var templateSkill in SkillList)
         {
             templateSkill.SkillPriority = 0f;

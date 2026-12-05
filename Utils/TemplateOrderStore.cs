@@ -86,7 +86,7 @@ internal static class TemplateOrderStore
         }
 
         return templates
-            .OrderBy(t => positions.TryGetValue(t.Name ?? string.Empty, out var p) ? p : int.MaxValue)
+            .OrderBy(t => positions.TryGetValue(t.Name, out var p) ? p : int.MaxValue)
             .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
     }

@@ -4,44 +4,37 @@ using TaleWorlds.Core;
 
 namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
-public class HeroAutoAssignTarget : IAutoAssignTarget
+public class HeroAutoAssignTarget(Hero hero) : IAutoAssignTarget
 {
-    private readonly Hero _hero;
-
-    public HeroAutoAssignTarget(Hero hero)
-    {
-        _hero = hero;
-    }
-
-    public Hero Hero => _hero;
+    public Hero Hero => hero;
 
     public int UnspentAttributePoints =>
-        _hero.HeroDeveloper.UnspentAttributePoints;
+        hero.HeroDeveloper.UnspentAttributePoints;
 
     public int UnspentFocusPoints =>
-        _hero.HeroDeveloper.UnspentFocusPoints;
+        hero.HeroDeveloper.UnspentFocusPoints;
 
     public int GetAttributeValue(CharacterAttribute attribute) =>
-        _hero.GetAttributeValue(attribute);
+        hero.GetAttributeValue(attribute);
 
     public int GetFocus(SkillObject skill) =>
-        _hero.HeroDeveloper.GetFocus(skill);
+        hero.HeroDeveloper.GetFocus(skill);
 
     public bool GetPerkValue(PerkObject perk) =>
-        _hero.HeroDeveloper.GetPerkValue(perk);
+        hero.HeroDeveloper.GetPerkValue(perk);
 
     public IReadOnlyPropertyOwner<CharacterAttribute> GetCharacterAttributes() =>
-        _hero.CharacterAttributes;
+        hero.CharacterAttributes;
 
     public bool CanAddFocusToSkill(SkillObject skill) =>
-        _hero.HeroDeveloper.CanAddFocusToSkill(skill);
+        hero.HeroDeveloper.CanAddFocusToSkill(skill);
 
     public void AddAttributePoint(CharacterAttribute attribute) =>
-        _hero.HeroDeveloper.AddAttribute(attribute, 1);
+        hero.HeroDeveloper.AddAttribute(attribute, 1);
 
     public void AddFocusPoint(SkillObject skill) =>
-        _hero.HeroDeveloper.AddFocus(skill, 1);
+        hero.HeroDeveloper.AddFocus(skill, 1);
 
     public void AddPerk(PerkObject perk) =>
-        _hero.HeroDeveloper.AddPerk(perk);
+        hero.HeroDeveloper.AddPerk(perk);
 }

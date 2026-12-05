@@ -45,7 +45,7 @@ public class TemplateListItemVM : ViewModel
 
     public void ExecuteDrop(TemplateListItemVM draggedItem, int index)
     {
-        if (draggedItem == null || ReferenceEquals(draggedItem, this))
+        if (ReferenceEquals(draggedItem, this))
         {
             return;
         }
@@ -70,7 +70,7 @@ public class TemplateListItemVM : ViewModel
             SkillsVm.Add(new TemplateSkillOverviewVM(skill, skillPriority));
         }
 
-        OnPropertyChanged("SkillsVm");
+        OnPropertyChanged(nameof(SkillsVm));
     }
 
     [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
@@ -80,13 +80,13 @@ public class TemplateListItemVM : ViewModel
     [DataSourceProperty]
     public string TemplateName
     {
-        get { return _templateName; }
+        get => _templateName;
         set
         {
             if (_templateName != value)
             {
                 _templateName = value;
-                OnPropertyChangedWithValue(value, "TemplateName");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -94,13 +94,13 @@ public class TemplateListItemVM : ViewModel
     [DataSourceProperty]
     public bool IsInspected
     {
-        get { return _isInspected; }
+        get => _isInspected;
         set
         {
             if (value != _isInspected)
             {
                 _isInspected = value;
-                OnPropertyChangedWithValue(value, "IsInspected");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -108,13 +108,13 @@ public class TemplateListItemVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateSkillOverviewVM> SkillsVm
     {
-        get { return _skillsVm; }
+        get => _skillsVm;
         set
         {
             if (_skillsVm != value)
             {
                 _skillsVm = value;
-                OnPropertyChangedWithValue(value, "SkillsVm");
+                OnPropertyChangedWithValue(value);
             }
         }
     }

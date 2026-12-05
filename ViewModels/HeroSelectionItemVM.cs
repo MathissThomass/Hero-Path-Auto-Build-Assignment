@@ -14,9 +14,9 @@ public class HeroSelectionItemVM : ViewModel
     private string _nameText;
     private CharacterImageIdentifierVM _visual;
     public readonly Hero Hero;
-    private Action<bool, Hero> _onHeroSelected;
-    private Action<Hero?> _onHeroHovered;
-    private Action<Hero> _onHeroDetailsPinned;
+    private readonly Action<bool, Hero> _onHeroSelected;
+    private readonly Action<Hero?> _onHeroHovered;
+    private readonly Action<Hero> _onHeroDetailsPinned;
     private bool _isHeroDetailsPinned;
     private bool _isChild;
 
@@ -26,7 +26,7 @@ public class HeroSelectionItemVM : ViewModel
         Hero = hero;
         _isEnabled = isEnabled;
         _isSelected = isSelected;
-        _nameText = hero?.Name?.ToString() ?? "Unknown";
+        _nameText = hero.Name?.ToString() ?? "Unknown";
         _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
         _onHeroHovered = onHeroHovered;
@@ -61,7 +61,7 @@ public class HeroSelectionItemVM : ViewModel
             if (value != _isEnabled)
             {
                 _isEnabled = value;
-                OnPropertyChanged("IsEnabled");
+                OnPropertyChanged();
             }
         }
     }
@@ -75,7 +75,7 @@ public class HeroSelectionItemVM : ViewModel
             if (value != _isSelected)
             {
                 _isSelected = value;
-                OnPropertyChanged("IsSelected");
+                OnPropertyChanged();
             }
         }
     }
@@ -89,7 +89,7 @@ public class HeroSelectionItemVM : ViewModel
             if (value != _nameText)
             {
                 _nameText = value;
-                OnPropertyChanged("NameText");
+                OnPropertyChanged();
             }
         }
     }
@@ -103,7 +103,7 @@ public class HeroSelectionItemVM : ViewModel
             if (value != _visual)
             {
                 _visual = value;
-                OnPropertyChanged("Visual");
+                OnPropertyChanged();
             }
         }
     }
@@ -117,7 +117,7 @@ public class HeroSelectionItemVM : ViewModel
             if (value != _isHeroDetailsPinned)
             {
                 _isHeroDetailsPinned = value;
-                OnPropertyChanged("IsHeroDetailsPinned");
+                OnPropertyChanged();
             }
         }
     }
@@ -125,16 +125,13 @@ public class HeroSelectionItemVM : ViewModel
     [DataSourceProperty]
     public bool IsChild
     {
-        get
-        {
-            return _isChild;
-        }
+        get => _isChild;
         set
         {
             if (value != _isChild)
             {
                 _isChild = value;
-                OnPropertyChangedWithValue(value, "IsChild");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
