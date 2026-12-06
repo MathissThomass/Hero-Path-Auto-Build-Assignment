@@ -10,6 +10,8 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillVM : ViewModel
 {
+    public SkillObject Skill { get; }
+    
     private string _nameText;
     private string _skillId;
     private MBBindingList<TemplateManagerPerkVM> _perks;
@@ -23,20 +25,29 @@ public class TemplateManagerSkillVM : ViewModel
     private float _skillPriority;
     private int _numOfUnopenedPerks;
     private readonly Action<TemplateManagerSkillVM> _onSkillSelection;
-    public SkillObject Skill { get; }
-
 
     public TemplateManagerSkillVM(SkillObject skillObject, TemplateManagerCharacter template, float skillPriority,
         Action<TemplateManagerSkillVM> onSkillSelection)
     {
         _perks = new MBBindingList<TemplateManagerPerkVM>();
+        _template = template;
+        _onSkillSelection = onSkillSelection;
         Skill = skillObject;
         _skillPriority = TemplateManagerCharacter.ClampSkillPriority(skillPriority);
         SkillId = skillObject.StringId;
         NameText = skillObject.Name.ToString();
-        InitializeFromTemplate(template);
-        _onSkillSelection = onSkillSelection;
+        InitializeFromTemplate();
+        RefreshPerks();
         RefreshNumOfUnopenedPerks();
+    }
+    
+    private void InitializeFromTemplate()
+    {
+        var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
+        CanLearnSkill = true;
+        FullLearningRateLevel  = maxSkillLevel;
+        Level = maxSkillLevel;
+        MaxLevel = maxSkillLevel;
     }
     
     public void RefreshSkillPerksState()
@@ -46,20 +57,6 @@ public class TemplateManagerSkillVM : ViewModel
             perkVM.RefreshState();
         }
         RefreshNumOfUnopenedPerks();
-    }
-
-    private void InitializeFromTemplate(TemplateManagerCharacter template)
-    {
-        var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
-        _template = template;
-        LearningRate = 0;
-        CanLearnSkill = true;
-        _fullLearningRateLevel = maxSkillLevel;
-        Level = maxSkillLevel;
-        MaxLevel = maxSkillLevel;
-        SkillPriority = _skillPriority;
-
-        RefreshPerks();
     }
 
     private void ExecuteInspect()
