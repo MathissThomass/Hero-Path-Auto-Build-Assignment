@@ -113,7 +113,9 @@ public class TemplateListVM : ViewModel
 
     private void ExecuteRenameCurrentTemplate()
     {
-        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateName);
+        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateCharacter,
+            _templateManagerCharacterList, _currentTemplateListItemVM.TemplateName);
+        
     }
 
     private void ExecuteOpenHeroListToAssign()

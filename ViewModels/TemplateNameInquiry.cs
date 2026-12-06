@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -8,7 +11,8 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 internal static class TemplateNameInquiry
 {
-    public static void Show(Action<string> onNameConfirmed, string defaultName = "")
+    public static void Show(Action<string> onNameConfirmed, TemplateManagerCharacter namedTemplate,
+        IEnumerable<TemplateManagerCharacter> allTemplates, string defaultName = "")
     {
         var textInquiry = new TextInquiryData(
             titleText: new TextObject("{=new_template_inquiry_title}Enter the template name").ToString(),
@@ -19,8 +23,18 @@ internal static class TemplateNameInquiry
             negativeText: GameTexts.FindText("str_cancel").ToString(),
             affirmativeAction: onNameConfirmed,
             negativeAction: InformationManager.HideInquiry,
-            textCondition: TemplateSaveManager.ValidateNewTemplateName,
+            textCondition: templateName => TemplateSaveManager.ValidateNewTemplateName(templateName,
+                IsUsedByOtherTemplate(templateName, namedTemplate, allTemplates)),
             defaultInputText: defaultName);
         InformationManager.ShowTextInquiry(textInquiry);
+    }
+
+    // Case is ignored because template names become file names, and unsaved templates have no file yet.
+    private static bool IsUsedByOtherTemplate(string templateName, TemplateManagerCharacter namedTemplate,
+        IEnumerable<TemplateManagerCharacter> allTemplates)
+    {
+        return allTemplates.Any(template => template != namedTemplate &&
+                                            string.Equals(template.Name, templateName,
+                                                StringComparison.OrdinalIgnoreCase));
     }
 }

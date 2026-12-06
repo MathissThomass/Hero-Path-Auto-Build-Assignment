@@ -199,7 +199,7 @@ public class TemplateManagerVM : ViewModel
 
     private TemplateManagerSkillGridVM CreateSkillGridVm(TemplateManagerCharacter template)
     {
-        return new TemplateManagerSkillGridVM(template, OnSaveTemplate,
+        return new TemplateManagerSkillGridVM(template, _templateManagerCharacterList, OnSaveTemplate,
             OnExecuteOpenHeroSelectionForImportPerks, _heroSelectionPopupVm);
     }
 
