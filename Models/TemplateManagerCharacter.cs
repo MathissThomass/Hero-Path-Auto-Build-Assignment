@@ -95,58 +95,34 @@ public class TemplateManagerCharacter
         }
     }
 
-    // Unknown ids are ignored on purpose (hypothesis to confirm): a saved template may reference a perk from a mod that is no longer loaded.
     public void SetPerkValue(PerkObject perk, bool enable)
     {
-        TemplateManagerCharacterPerk? result = PerkList.FirstOrDefault(cp => cp.StringId.Equals(perk.StringId));
-        if (result != null)
+        TemplateManagerCharacterPerk? perkEntry = FindPerkEntry(perk.StringId);
+        if (perkEntry  != null)
         {
-            result.Enable = enable;
+            perkEntry.Enable = enable;
+            
         }
         else
         {
             PerkList.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill.StringId, enable));
         }
     }
-
+    // A saved perk id unknown to the loaded game (e.g. a perk from an unloaded mod) is ignored, so it is dropped on the next save.
     public void SetPerkValue(string perkId, bool enable)
     {
-        TemplateManagerCharacterPerk? result = PerkList.FirstOrDefault(cp => cp.StringId.Equals(perkId));
-        if (result != null)
+        TemplateManagerCharacterPerk? perkEntry = FindPerkEntry(perkId);
+        if (perkEntry != null)
         {
-            result.Enable = enable;
+            perkEntry.Enable = enable;
         }
     }
 
     public bool GetPerkValue(PerkObject perk)
     {
-        return PerkList.Any(cp => cp.StringId.Equals(perk.StringId) && cp.Enable);
+        return FindPerkEntry(perk.StringId)?.Enable ?? false;
     }
-
-    private static List<TemplateManagerCharacterSkill> CreateSkillEntries()
-    {
-        return CharacterUtils.GetSkillsWithWarSails()
-            .Select(skill => new TemplateManagerCharacterSkill(skill, 0f))
-            .ToList();
-    }
-
-    private static List<TemplateManagerCharacterPerk> CreatePerkEntries()
-    {
-        var perkEntries = new List<TemplateManagerCharacterPerk>();
-        var addedPerkIds = new HashSet<string>();
-
-        foreach (var perk in PerkObject.All.OrderBy(perk => perk.RequiredSkillValue))
-        {
-            if (addedPerkIds.Add(perk.StringId))
-            {
-                perkEntries.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill?.StringId ?? string.Empty,
-                    false));
-            }
-        }
-
-        return perkEntries;
-    }
-
+    
     public void UpdateSavedStateSnapshot()
     {
         SavedStateSnapshot = TemplateCharacterDto.FromModel(this);
@@ -172,5 +148,34 @@ public class TemplateManagerCharacter
         ClearAllPerks();
         HeroList.Clear();
         SavedStateSnapshot.ApplyToModel(this);
+    }
+
+    private static List<TemplateManagerCharacterSkill> CreateSkillEntries()
+    {
+        return CharacterUtils.GetSkillsWithWarSails()
+            .Select(skill => new TemplateManagerCharacterSkill(skill, 0f))
+            .ToList();
+    }
+
+    private static List<TemplateManagerCharacterPerk> CreatePerkEntries()
+    {
+        var perkEntries = new List<TemplateManagerCharacterPerk>();
+        var addedPerkIds = new HashSet<string>();
+
+        foreach (var perk in PerkObject.All.OrderBy(perk => perk.RequiredSkillValue))
+        {
+            if (addedPerkIds.Add(perk.StringId))
+            {
+                perkEntries.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill?.StringId ?? string.Empty,
+                    false));
+            }
+        }
+
+        return perkEntries;
+    }
+    
+    private TemplateManagerCharacterPerk? FindPerkEntry(string perkId)
+    {
+        return PerkList.FirstOrDefault(perkEntry => perkEntry.StringId.Equals(perkId));
     }
 }
