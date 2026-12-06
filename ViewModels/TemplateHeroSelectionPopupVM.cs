@@ -101,32 +101,28 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     
     public void RefreshItemListForTemplate(List<TemplateManagerCharacter> templateList)
     {
-        ClearHeroDetailsPin();
-        HeroItemList.Clear();
-        HoveredHeroDetails = null;
-        if (_currentTemplate != null)
-        {
-            var list = TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate);
-            foreach (var heroSelectionItem in list)
-            {
-                HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected, OnHeroHovered, OnHeroDetailsPinned));
-            }
-        }
-
-        OnPropertyChanged(nameof(HeroItemList));
+        var entries = _currentTemplate != null
+            ? TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate)
+            : new List<HeroSelectionItem>();
+        ReplaceHeroItems(entries);
     }
 
     private void RefreshItemList()
     {
+        ReplaceHeroItems(TemplateHeroUtils.GetHeroSelectionEntries());
+    }
+    
+    private void ReplaceHeroItems(IEnumerable<HeroSelectionItem> entries)
+    {
         ClearHeroDetailsPin();
         HeroItemList.Clear();
         HoveredHeroDetails = null;
-        var list = TemplateHeroUtils.GetHeroSelectionEntries();
-        foreach (var heroSelectionItem in list)
+        foreach (var entry in entries)
         {
-            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected, OnHeroHovered, OnHeroDetailsPinned));
-
+            HeroItemList.Add(new HeroSelectionItemVM(entry.Hero, entry.IsEnabled, entry.IsSelected, OnHeroSelected,
+                OnHeroHovered, OnHeroDetailsPinned));
         }
+
         OnPropertyChanged(nameof(HeroItemList));
     }
 
