@@ -9,7 +9,7 @@ using TaleWorlds.Core;
 namespace HeroPathAutoBuildAssignment.Data;
 
 /// <summary>
-/// Converts templates saved before when skill priorities was a boolean : skills listed in ImportantSkillIdList
+/// Converts templates saved when a skill could only be flagged important: skills listed in ImportantSkillIdList
 /// get a priority of 0.5, all others 0. Files already using SkillPriorityById are left untouched.
 /// </summary>
 internal static class LegacyTemplateMigration
