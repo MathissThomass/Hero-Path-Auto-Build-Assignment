@@ -62,30 +62,17 @@ public class TemplateListVM : ViewModel
             _heroSelectionPopupVm.RefreshItemListForTemplate(_templateManagerCharacterList);
         }
 
-        OnPropertyChanged("ListItemVM");
+        OnPropertyChanged(nameof(ListItemVM));
     }
 
     public void ExecuteDeleteCurrent()
     {
-        string deleteTemplateInquiryTitle =
-            new TextObject("{=delete_template_inquiry_title}Delete current template").ToString();
-        string deleteTemplateInquiryText =
+        TemplateConfirmInquiry.Show(
+            new TextObject("{=delete_template_inquiry_title}Delete current template").ToString(),
             new TextObject("{=delete_template_inquiry_text}Are you sure you want to delete the current template?")
-                .ToString();
-        string deleteBtnText = new TextObject("{=deletekey}Delete").ToString();
-        string cancelBtnText = new TextObject("{=3CpNUnVl}Cancel").ToString();
-
-        var inquiry = new InquiryData(
-            titleText: deleteTemplateInquiryTitle,
-            text: deleteTemplateInquiryText,
-            isAffirmativeOptionShown: true,
-            isNegativeOptionShown: true,
-            affirmativeText: deleteBtnText,
-            negativeText: cancelBtnText,
-            affirmativeAction: OnDeleteCurrentTemplate,
-            negativeAction: InformationManager.HideInquiry
-        );
-        InformationManager.ShowInquiry(inquiry);
+                .ToString(),
+            new TextObject("{=deletekey}Delete").ToString(),
+            OnDeleteCurrentTemplate);
     }
 
     private void ExecuteCreateNew()

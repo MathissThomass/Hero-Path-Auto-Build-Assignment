@@ -87,22 +87,11 @@ public class TemplateManagerVM : ViewModel
 
         if (hasUnsavedTemplate || _hasOrderChanged)
         {
-            string unsavedInquiryTitle =
-                new TextObject("{=unsaved_inquiry_title}There is some unsaved template").ToString();
-            string unsavedInquiryText =
-                new TextObject("{=unsaved_inquiry_text}Are you sure you want to continue?").ToString();
-
-            var inquiry = new InquiryData(
-                titleText: unsavedInquiryTitle,
-                text: unsavedInquiryText,
-                isAffirmativeOptionShown: true,
-                isNegativeOptionShown: true,
-                affirmativeText: new TextObject("{=unsaved_inquiry_continue_text}Continue").ToString(),
-                negativeText: new TextObject("{=3CpNUnVl}Cancel").ToString(),
-                affirmativeAction: Close,
-                negativeAction: InformationManager.HideInquiry
-            );
-            InformationManager.ShowInquiry(inquiry);
+            TemplateConfirmInquiry.Show(
+                new TextObject("{=unsaved_inquiry_title}There is some unsaved template").ToString(),
+                new TextObject("{=unsaved_inquiry_text}Are you sure you want to continue?").ToString(),
+                new TextObject("{=unsaved_inquiry_continue_text}Continue").ToString(),
+                Close);
         }
         else
         {
