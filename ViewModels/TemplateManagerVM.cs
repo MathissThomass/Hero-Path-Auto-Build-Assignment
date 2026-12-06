@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
@@ -39,7 +40,7 @@ public class TemplateManagerVM : ViewModel
         {
             _templateManagerCharacterList.Add(CreateDefaultTemplate());
         }
-        
+
         _templateOrderAtOpen = new List<TemplateManagerCharacter>(_templateManagerCharacterList);
 
         _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
@@ -169,7 +170,7 @@ public class TemplateManagerVM : ViewModel
             _skillGridByTemplate.Remove(newlyCreatedTemplate);
         }
     }
-    
+
     private void RestoreOriginalOrder()
     {
         var restoredOrder = _templateOrderAtOpen.Where(_templateManagerCharacterList.Contains).ToList();
@@ -209,7 +210,7 @@ public class TemplateManagerVM : ViewModel
         TemplateHeroUtils.CopyPerksFromHeroToTemplate(_currentTemplate, hero);
         TemplateSkillGridVM?.RefreshAllSkillPerksState();
     }
-    
+
     // The grid of the previous template may already be removed (delete, reset), so the last known skill is kept as fallback.
     private void RememberSelectedSkill()
     {
@@ -335,8 +336,7 @@ public class TemplateManagerVM : ViewModel
     public TemplateManagerSkillGridVM? TemplateSkillGridVM =>
         _skillGridByTemplate.TryGetValue(_currentTemplate, out var skillGridVm) ? skillGridVm : null;
 
-    [DataSourceProperty]
-    public TemplateListVM TemplateListVM => _templateListVM;
+    [DataSourceProperty] public TemplateListVM TemplateListVM => _templateListVM;
 
     [DataSourceProperty]
     public TemplateHeroSelectionPopupVM HeroSelectionPopupVm

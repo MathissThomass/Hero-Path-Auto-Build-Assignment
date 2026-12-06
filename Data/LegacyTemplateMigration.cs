@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using HeroPathAutoBuildAssignment.Utils;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Utils;
+namespace HeroPathAutoBuildAssignment.Data;
 
 /// <summary>
 /// Converts templates saved before when skill priorities was a boolean : skills listed in ImportantSkillIdList

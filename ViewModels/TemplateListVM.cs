@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -116,7 +116,6 @@ public class TemplateListVM : ViewModel
     {
         TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateCharacter,
             _templateManagerCharacterList, _currentTemplateListItemVM.TemplateName);
-        
     }
 
     private void ExecuteOpenHeroListToAssign()
@@ -150,7 +149,7 @@ public class TemplateListVM : ViewModel
         {
             _currentTemplateListItemVM.IsInspected = false;
 
-            _currentTemplateListItemVM  = templateListItemVm;
+            _currentTemplateListItemVM = templateListItemVm;
             _onTemplateSelectedChanged(_currentTemplateListItemVM.TemplateCharacter);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
@@ -239,7 +238,9 @@ public class TemplateListVM : ViewModel
     }
 
     [DataSourceProperty]
-    public string HeroListButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple ? "ButtonBrush1" : "ButtonBrush2";
+    public string HeroListButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple
+        ? "ButtonBrush1"
+        : "ButtonBrush2";
 
     [DataSourceProperty]
     public string TemplateListTitle { get; set; } = new TextObject("{=template_list_title}Template list").ToString();
@@ -261,7 +262,5 @@ public class TemplateListVM : ViewModel
     [DataSourceProperty]
     public string AssignToHeroText { get; set; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
 
-    [DataSourceProperty]
-    public bool HasTemplates => _templateManagerCharacterList.Count > 0;
-    
+    [DataSourceProperty] public bool HasTemplates => _templateManagerCharacterList.Count > 0;
 }

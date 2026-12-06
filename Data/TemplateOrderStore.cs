@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Utils;
 using Newtonsoft.Json;
 
-namespace HeroPathAutoBuildAssignment.Utils;
+namespace HeroPathAutoBuildAssignment.Data;
 
 internal static class TemplateOrderStore
 {

@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.IO;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Utils;
 using Newtonsoft.Json;
 using TaleWorlds.Localization;
 using Path = System.IO.Path;
 
-namespace HeroPathAutoBuildAssignment.Utils;
+namespace HeroPathAutoBuildAssignment.Data;
 
 public static class TemplateSaveManager
 {

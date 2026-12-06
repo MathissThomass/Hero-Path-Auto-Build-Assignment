@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace HeroPathAutoBuildAssignment.Utils;
+namespace HeroPathAutoBuildAssignment.Data;
 
 internal static class TemplateStoragePaths
 {

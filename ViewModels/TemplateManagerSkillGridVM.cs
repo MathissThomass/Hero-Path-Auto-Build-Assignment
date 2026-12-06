@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.Core;
@@ -91,7 +92,6 @@ public class TemplateManagerSkillGridVM : ViewModel
         else
         {
             TemplateNameInquiry.Show(OnEnterNameAfter, TemplateCharacter, _allTemplates);
-            
         }
     }
 
