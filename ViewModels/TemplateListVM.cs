@@ -150,8 +150,8 @@ public class TemplateListVM : ViewModel
         {
             _currentTemplateListItemVM.IsInspected = false;
 
-            CurrentTemplateItemVM = templateListItemVm;
-            _onTemplateSelectedChanged(CurrentTemplateItemVM.TemplateCharacter);
+            _currentTemplateListItemVM  = templateListItemVm;
+            _onTemplateSelectedChanged(_currentTemplateListItemVM.TemplateCharacter);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {
@@ -233,20 +233,6 @@ public class TemplateListVM : ViewModel
             if (value != _listItemVm)
             {
                 _listItemVm = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public TemplateListItemVM CurrentTemplateItemVM
-    {
-        get => _currentTemplateListItemVM;
-        set
-        {
-            if (value != _currentTemplateListItemVM)
-            {
-                _currentTemplateListItemVM = value;
                 OnPropertyChangedWithValue(value);
             }
         }
