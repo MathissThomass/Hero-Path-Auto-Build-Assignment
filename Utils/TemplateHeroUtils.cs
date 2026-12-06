@@ -11,41 +11,28 @@ public static class TemplateHeroUtils
     public static List<HeroSelectionItem> GetHeroSelectionEntries(IEnumerable<TemplateManagerCharacter> allTemplates,
         TemplateManagerCharacter currentTemplate)
     {
-        var result = new List<HeroSelectionItem>();
-
         var clan = Clan.PlayerClan;
-        if (clan == null) return result;
+        if (clan == null) return new List<HeroSelectionItem>();
 
-        var clanHeroes = clan.Heroes.Where(h => h.IsAlive).ToList();
+        var heroesInOtherTemplates = allTemplates
+            .Where(template => template != currentTemplate)
+            .SelectMany(template => template.HeroList)
+            .ToHashSet();
 
-        var heroToTemplate = new Dictionary<Hero, TemplateManagerCharacter>();
-        foreach (var t in allTemplates)
-        {
-            if (t?.HeroList == null) continue;
-            foreach (var h in t.HeroList)
+        return clan.Heroes
+            .Where(hero => hero.IsAlive)
+            .Select(hero =>
             {
-                if (h == null) continue;
-                if (!heroToTemplate.ContainsKey(h))
-                    heroToTemplate[h] = t;
-            }
-        }
-
-        foreach (var hero in clanHeroes)
-        {
-            bool isSelected = currentTemplate != null && currentTemplate.HeroList.Contains(hero);
-            bool inOther = heroToTemplate.TryGetValue(hero, out var ownerTemplate) && ownerTemplate != null &&
-                           ownerTemplate != currentTemplate;
-            bool isEnabled = !inOther || isSelected; // enabled if not in other template, or if it's selected in current
-
-            result.Add(new HeroSelectionItem
-            {
-                Hero = hero,
-                IsEnabled = isEnabled,
-                IsSelected = isSelected
-            });
-        }
-
-        return result;
+                bool isSelected = currentTemplate.HeroList.Contains(hero);
+                return new HeroSelectionItem
+                {
+                    Hero = hero,
+                    // Enabled if the hero is in no other template, or is already selected in the current one.
+                    IsEnabled = isSelected || !heroesInOtherTemplates.Contains(hero),
+                    IsSelected = isSelected
+                };
+            })
+            .ToList();
     }
 
     public static List<HeroSelectionItem> GetHeroSelectionEntries()
