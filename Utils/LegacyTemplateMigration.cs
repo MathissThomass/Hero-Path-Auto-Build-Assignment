@@ -60,7 +60,7 @@ internal static class LegacyTemplateMigration
         }
 
         var priorities = new JObject();
-        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
+        foreach (var skill in CharacterUtils.GetSkillsInGridOrder())
         {
             if (skill == null || string.IsNullOrEmpty(skill.StringId))
             {

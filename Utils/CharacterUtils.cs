@@ -23,7 +23,7 @@ public static class CharacterUtils
         return WarSailsSkillIds.All(id => objectManager.GetObject<SkillObject>(id) != null);
     }
 
-    public static IReadOnlyList<SkillObject> GetSkillsWithWarSails()
+    public static IReadOnlyList<SkillObject> GetSkillsInGridOrder()
     {
         var skills = new List<SkillObject>
         {
@@ -51,7 +51,8 @@ public static class CharacterUtils
         {
             return skills;
         }
-
+        
+        // The naval skills end each row of the 7-column grid (rows of 7: indices 0-6, 7-13, 14-20), so vanilla skills keep their columns.
         var objectManager = Game.Current.ObjectManager;
         skills.Insert(6, objectManager.GetObject<SkillObject>("Mariner"));
         skills.Insert(13, objectManager.GetObject<SkillObject>("Boatswain"));

@@ -127,7 +127,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private void RefreshHeroSkills()
     {
         SkillsVM.Clear();
-        var skillObjectList = CharacterUtils.GetSkillsWithWarSails();
+        var skillObjectList = CharacterUtils.GetSkillsInGridOrder();
         foreach (SkillObject current in skillObjectList)
         {
             SkillsVM.Add(new TemplateManagerSkillVM(current, TemplateCharacter,

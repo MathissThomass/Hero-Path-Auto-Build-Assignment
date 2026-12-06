@@ -43,7 +43,7 @@ public static class AutoAssign
     /// </summary>
     public static void CatchUpAssignedHero(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
-        foreach (var skill in CharacterUtils.GetSkillsWithWarSails())
+        foreach (var skill in CharacterUtils.GetSkillsInGridOrder())
         {
             if (skill == null)
             {

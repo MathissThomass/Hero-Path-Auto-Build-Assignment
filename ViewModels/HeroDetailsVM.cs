@@ -34,8 +34,10 @@ public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBeha
         UseWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
         UseVanillaSkillGrid = !UseWarSailsSkillGrid;
         
-        var skills = CharacterUtils.GetSkillsWithWarSails();
+        var skills = CharacterUtils.GetSkillsInGridOrder();
         AttributesVm = new MBBindingList<HeroAttributeHeaderVM>();
+        
+        // One header per attribute: the first 6 skills of the grid order use 6 different attributes.
         foreach (var skill in skills.Take(6))
         {
             var attribute = CharacterUtils.GetAttributeFromSkill(skill);

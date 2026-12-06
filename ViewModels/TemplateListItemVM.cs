@@ -63,7 +63,7 @@ public class TemplateListItemVM : ViewModel
     {
         SkillsVm.Clear();
 
-        var skillList = CharacterUtils.GetSkillsWithWarSails();
+        var skillList = CharacterUtils.GetSkillsInGridOrder();
         foreach (var skill in skillList)
         {
             var skillPriority = templateManagerCharacter.GetSkillPriority(skill);
