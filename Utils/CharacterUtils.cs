@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Models;
 using TaleWorlds.CampaignSystem;
-using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
+using TaleWorlds.Library;
 
 namespace HeroPathAutoBuildAssignment.Utils;
 
@@ -60,17 +59,6 @@ public static class CharacterUtils
         return skills;
     }
 
-    public static List<PerkObject> GetPerksForSkillInRange(SkillObject skill, int minLevel, int maxLevel)
-    {
-        var allPerks = PerkObject.All;
-
-        var perkObjectList = allPerks
-            .Where(perk => perk.Skill == skill && perk.RequiredSkillValue >= minLevel &&
-                           perk.RequiredSkillValue <= maxLevel).OrderBy(p => p.RequiredSkillValue).ToList();
-
-        return perkObjectList;
-    }
-
     public static TemplateManagerCharacter? FindHeroAssignedTemplate(Hero hero,
         List<TemplateManagerCharacter> templateList)
     {
@@ -83,72 +71,6 @@ public static class CharacterUtils
         }
 
         return null;
-    }
-
-    public static float GetLearningRate(IAutoAssignTarget target, SkillObject skill, int additionalFocus = 0)
-    {
-        var currentFocusLevel = target.GetFocus(skill);
-        var characterAttributes = target.GetCharacterAttributes();
-
-        var skillLvl = target.Hero.GetSkillValue(skill);
-        var learningRate = Campaign.Current.Models.CharacterDevelopmentModel
-            .CalculateLearningRate(characterAttributes, currentFocusLevel + additionalFocus, skillLvl, skill)
-            .ResultNumber;
-
-        return learningRate;
-    }
-
-    public static SkillObject? PickSkillByWeight(Dictionary<SkillObject, double> weights)
-    {
-        SkillObject? bestSkill = null;
-        var bestWeight = double.NegativeInfinity;
-
-        foreach (var kv in weights)
-        {
-            var skill = kv.Key;
-            var weight = kv.Value;
-            if (!(weight > bestWeight)) continue;
-            bestWeight = weight;
-            bestSkill = skill;
-        }
-
-        return bestWeight <= 0 ? null : bestSkill;
-    }
-
-    public static CharacterAttribute? PickAttributeByWeight(Dictionary<SkillObject, double> weights,
-        HashSet<CharacterAttribute>? excluded = null)
-    {
-        var sumByAttribute = new Dictionary<CharacterAttribute, double>();
-
-        foreach (var kv in weights)
-        {
-            var skill = kv.Key;
-            var weight = kv.Value;
-
-            var attributes = GetAttributesFromSkill(skill).ToList();
-            if (attributes.Count == 0)
-                continue;
-
-            var distributedWeight = weight / attributes.Count;
-
-            foreach (var attr in attributes)
-            {
-                if (excluded != null && excluded.Contains(attr))
-                    continue;
-
-                if (sumByAttribute.ContainsKey(attr))
-                    sumByAttribute[attr] += distributedWeight;
-                else
-                    sumByAttribute[attr] = distributedWeight;
-            }
-        }
-
-        if (sumByAttribute.Count == 0)
-            return null;
-
-        return sumByAttribute
-            .OrderByDescending(kv => kv.Value)
-            .First().Key;
     }
 
     public static CharacterAttribute? GetAttributeFromSkill(SkillObject skill)
@@ -234,37 +156,12 @@ public static class CharacterUtils
             { DefaultSkills.Engineering, DefaultCharacterAttributes.Intelligence },
         };
 
-    private static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
-    {
-        switch (skill.StringId)
-        {
-            case "Mariner":
-                yield return DefaultCharacterAttributes.Endurance;
-                yield return DefaultCharacterAttributes.Cunning;
-                yield break;
-
-            case "Boatswain":
-                yield return DefaultCharacterAttributes.Social;
-                yield return DefaultCharacterAttributes.Control;
-                yield break;
-
-            case "Shipmaster":
-                yield return DefaultCharacterAttributes.Vigor;
-                yield return DefaultCharacterAttributes.Intelligence;
-                yield break;
-        }
-
-        var attr = GetAttributeFromSkill(skill);
-        if (attr != null)
-            yield return attr;
-    }
-    
-    public static int GetLearningLimit(SkillObject skill)
+    private static int GetLearningLimit(SkillObject skill)
     {
         var model = Campaign.Current.Models.CharacterDevelopmentModel;
         var maxAttributes = new MaxAttributePropertyOwner(model.MaxAttribute);
 
-        return TaleWorlds.Library.MathF.Round(
+        return MathF.Round(
             model.CalculateLearningLimit(maxAttributes, model.MaxFocusPerSkill, skill).ResultNumber);
     }
 }

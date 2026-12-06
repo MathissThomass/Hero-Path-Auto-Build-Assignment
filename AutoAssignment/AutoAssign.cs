@@ -4,6 +4,7 @@ using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
@@ -20,7 +21,7 @@ public static class AutoAssign
     public static void AssignAttributeAndFocusPoints(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
         var settings = HeroPathSettings.Instance;
-        
+
         if (settings == null)
         {
             return;
@@ -36,7 +37,7 @@ public static class AutoAssign
             AutoAssignFocusPoint(target, template);
         }
     }
-    
+
     /// <summary>
     /// Assigns pending perks, attribute points and focus points to the hero according to the template.
     /// already selected perks are skipped.
@@ -59,14 +60,14 @@ public static class AutoAssign
     public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
         SkillObject skill, int initialLvl)
     {
-        var unlockedPerks = CharacterUtils
-            .GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill));
+        var unlockedPerks = GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill));
         if (unlockedPerks.Count == 0)
         {
             return;
         }
+
         var unlockedPerksOrdered = unlockedPerks.OrderBy(p => p.RequiredSkillValue);
-        
+
         var templatePerkIds = template.PerkList
             .FindAll(perk => perk.Enable)
             .Select(perk => perk.StringId)
@@ -112,7 +113,7 @@ public static class AutoAssign
                 weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
             }
 
-            var pick = CharacterUtils.PickSkillByWeight(weightBySkill);
+            var pick = PickSkillByWeight(weightBySkill);
 
             if (pick == null)
             {
@@ -144,7 +145,7 @@ public static class AutoAssign
                 weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
             }
 
-            var pick = CharacterUtils.PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
+            var pick = PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
 
             if (pick == null)
             {
@@ -167,10 +168,10 @@ public static class AutoAssign
             }
         }
     }
-    
+
     private static double CalculateInverseLearningRate(IAutoAssignTarget target, SkillObject skill)
     {
-        double learningRate = CharacterUtils.GetLearningRate(target, skill);
+        double learningRate = GetLearningRate(target, skill);
         return 1.0 / Math.Max(learningRate, MinimumLearningRate);
     }
 
@@ -184,7 +185,7 @@ public static class AutoAssign
         }
 
         double inverseLearningRate = CalculateInverseLearningRate(target, skill);
-        double learningRateAfterFocus = CharacterUtils.GetLearningRate(target, skill, 1);
+        double learningRateAfterFocus = GetLearningRate(target, skill, 1);
 
         return learningRateAfterFocus > MaxUsefulLearningRate
             ? inverseLearningRate / learningRateAfterFocus
@@ -198,5 +199,98 @@ public static class AutoAssign
         return target.CanAddFocusToSkill(templateSkill.Skill)
             ? CalculateInverseLearningRate(target, templateSkill.Skill) * (1.0 + templateSkill.SkillPriority)
             : 0;
+    }
+
+    private static List<PerkObject> GetPerksForSkillInRange(SkillObject skill, int minLevel, int maxLevel)
+    {
+        return PerkObject.All
+            .Where(perk => perk.Skill == skill && perk.RequiredSkillValue >= minLevel &&
+                           perk.RequiredSkillValue <= maxLevel)
+            .OrderBy(perk => perk.RequiredSkillValue)
+            .ToList();
+    }
+
+    private static float GetLearningRate(IAutoAssignTarget target, SkillObject skill, int additionalFocus = 0)
+    {
+        var currentFocusLevel = target.GetFocus(skill);
+        var characterAttributes = target.GetCharacterAttributes();
+        var skillLevel = target.Hero.GetSkillValue(skill);
+
+        return Campaign.Current.Models.CharacterDevelopmentModel
+            .CalculateLearningRate(characterAttributes, currentFocusLevel + additionalFocus, skillLevel, skill)
+            .ResultNumber;
+    }
+
+    private static SkillObject? PickSkillByWeight(Dictionary<SkillObject, double> weightBySkill)
+    {
+        SkillObject? bestSkill = null;
+        var bestWeight = double.NegativeInfinity;
+
+        foreach (var skillWeight in weightBySkill)
+        {
+            if (!(skillWeight.Value > bestWeight)) continue;
+            bestWeight = skillWeight.Value;
+            bestSkill = skillWeight.Key;
+        }
+
+        return bestWeight <= 0 ? null : bestSkill;
+    }
+
+    private static CharacterAttribute? PickAttributeByWeight(Dictionary<SkillObject, double> weightBySkill,
+        HashSet<CharacterAttribute>? excludedAttributes = null)
+    {
+        var weightByAttribute = new Dictionary<CharacterAttribute, double>();
+
+        foreach (var skillWeight in weightBySkill)
+        {
+            var attributes = GetAttributesFromSkill(skillWeight.Key).ToList();
+            if (attributes.Count == 0)
+                continue;
+
+            var distributedWeight = skillWeight.Value / attributes.Count;
+
+            foreach (var attribute in attributes)
+            {
+                if (excludedAttributes != null && excludedAttributes.Contains(attribute))
+                    continue;
+
+                if (weightByAttribute.ContainsKey(attribute))
+                    weightByAttribute[attribute] += distributedWeight;
+                else
+                    weightByAttribute[attribute] = distributedWeight;
+            }
+        }
+
+        if (weightByAttribute.Count == 0)
+            return null;
+
+        return weightByAttribute
+            .OrderByDescending(attributeWeight => attributeWeight.Value)
+            .First().Key;
+    }
+
+    private static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
+    {
+        switch (skill.StringId)
+        {
+            case "Mariner":
+                yield return DefaultCharacterAttributes.Endurance;
+                yield return DefaultCharacterAttributes.Cunning;
+                yield break;
+
+            case "Boatswain":
+                yield return DefaultCharacterAttributes.Social;
+                yield return DefaultCharacterAttributes.Control;
+                yield break;
+
+            case "Shipmaster":
+                yield return DefaultCharacterAttributes.Vigor;
+                yield return DefaultCharacterAttributes.Intelligence;
+                yield break;
+        }
+
+        var attribute = CharacterUtils.GetAttributeFromSkill(skill);
+        if (attribute != null)
+            yield return attribute;
     }
 }
