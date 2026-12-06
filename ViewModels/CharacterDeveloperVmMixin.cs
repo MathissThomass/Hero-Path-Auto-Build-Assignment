@@ -115,6 +115,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     [DataSourceMethod]
     public void ExecuteOpenTemplateManager()
     {
+        // Pending Character Developer changes are discarded before leaving the screen.
         _vm.ExecuteReset();
         var templateManagerState = GameStateManager.Current.CreateState<TemplateManagerState>();
         templateManagerState.SelectedHero = _vm.CurrentCharacter?.Hero;
@@ -136,6 +137,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         if (settings is { ResetAllPerksOnForceApplyTemplate: true })
         {
             PerkSnapshot.TakeAndClear(currentHero);
+            // The assignment reads perk selection from the VM, so it must see the cleared perks.
             _vm.RefreshValues();
         }
 
