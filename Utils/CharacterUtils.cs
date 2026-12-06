@@ -9,6 +9,33 @@ namespace HeroPathAutoBuildAssignment.Utils;
 
 public static class CharacterUtils
 {
+    private static readonly Dictionary<SkillObject, CharacterAttribute> SkillToAttribute =
+        new Dictionary<SkillObject, CharacterAttribute>
+        {
+            { DefaultSkills.OneHanded, DefaultCharacterAttributes.Vigor },
+            { DefaultSkills.TwoHanded, DefaultCharacterAttributes.Vigor },
+            { DefaultSkills.Polearm, DefaultCharacterAttributes.Vigor },
+
+            { DefaultSkills.Bow, DefaultCharacterAttributes.Control },
+            { DefaultSkills.Crossbow, DefaultCharacterAttributes.Control },
+            { DefaultSkills.Throwing, DefaultCharacterAttributes.Control },
+
+            { DefaultSkills.Riding, DefaultCharacterAttributes.Endurance },
+            { DefaultSkills.Athletics, DefaultCharacterAttributes.Endurance },
+            { DefaultSkills.Crafting, DefaultCharacterAttributes.Endurance },
+
+            { DefaultSkills.Scouting, DefaultCharacterAttributes.Cunning },
+            { DefaultSkills.Tactics, DefaultCharacterAttributes.Cunning },
+            { DefaultSkills.Roguery, DefaultCharacterAttributes.Cunning },
+
+            { DefaultSkills.Charm, DefaultCharacterAttributes.Social },
+            { DefaultSkills.Leadership, DefaultCharacterAttributes.Social },
+            { DefaultSkills.Trade, DefaultCharacterAttributes.Social },
+
+            { DefaultSkills.Steward, DefaultCharacterAttributes.Intelligence },
+            { DefaultSkills.Medicine, DefaultCharacterAttributes.Intelligence },
+            { DefaultSkills.Engineering, DefaultCharacterAttributes.Intelligence },
+        };
     private static readonly string[] WarSailsSkillIds = ["Mariner", "Boatswain", "Shipmaster"];
 
     public static bool IsWarSailsActive()
@@ -80,6 +107,7 @@ public static class CharacterUtils
             : null;
     }
     
+    // First level where the learning rate, at max attributes and max focus, stops decreasing: the highest level the template perk bar covers.
     public static int GetMaxSkillLevel(SkillObject skill)
     {
         var model = Campaign.Current.Models.CharacterDevelopmentModel;
@@ -127,34 +155,6 @@ public static class CharacterUtils
 
         return firstAtMinimum;
     }
-
-    private static readonly Dictionary<SkillObject, CharacterAttribute> SkillToAttribute =
-        new Dictionary<SkillObject, CharacterAttribute>
-        {
-            { DefaultSkills.OneHanded, DefaultCharacterAttributes.Vigor },
-            { DefaultSkills.TwoHanded, DefaultCharacterAttributes.Vigor },
-            { DefaultSkills.Polearm, DefaultCharacterAttributes.Vigor },
-
-            { DefaultSkills.Bow, DefaultCharacterAttributes.Control },
-            { DefaultSkills.Crossbow, DefaultCharacterAttributes.Control },
-            { DefaultSkills.Throwing, DefaultCharacterAttributes.Control },
-
-            { DefaultSkills.Riding, DefaultCharacterAttributes.Endurance },
-            { DefaultSkills.Athletics, DefaultCharacterAttributes.Endurance },
-            { DefaultSkills.Crafting, DefaultCharacterAttributes.Endurance },
-
-            { DefaultSkills.Scouting, DefaultCharacterAttributes.Cunning },
-            { DefaultSkills.Tactics, DefaultCharacterAttributes.Cunning },
-            { DefaultSkills.Roguery, DefaultCharacterAttributes.Cunning },
-
-            { DefaultSkills.Charm, DefaultCharacterAttributes.Social },
-            { DefaultSkills.Leadership, DefaultCharacterAttributes.Social },
-            { DefaultSkills.Trade, DefaultCharacterAttributes.Social },
-
-            { DefaultSkills.Steward, DefaultCharacterAttributes.Intelligence },
-            { DefaultSkills.Medicine, DefaultCharacterAttributes.Intelligence },
-            { DefaultSkills.Engineering, DefaultCharacterAttributes.Intelligence },
-        };
 
     private static int GetLearningLimit(SkillObject skill)
     {
