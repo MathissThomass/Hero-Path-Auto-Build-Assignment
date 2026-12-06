@@ -33,12 +33,6 @@ namespace HeroPathAutoBuildAssignment
             base.OnSubModuleUnloaded();
         }
 
-        // ReSharper disable once RedundantOverriddenMember
-        protected override void OnBeforeInitialModuleScreenSetAsRoot()
-        {
-            base.OnBeforeInitialModuleScreenSetAsRoot();
-        }
-
         protected override void OnGameStart(Game game, IGameStarter gameStarterObject)
         {
             base.OnGameStart(game, gameStarterObject);
