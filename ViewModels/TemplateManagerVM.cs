@@ -27,7 +27,7 @@ public class TemplateManagerVM : ViewModel
     private readonly List<TemplateManagerCharacter> _templateOrderAtOpen;
 
     /// <summary>
-    /// Ids of heroes that already had a template when the screen opened.
+    /// Heroes that already had a template when the screen opened.
     /// <see cref="TemplateManagerScreen"/> uses it on close to catch up only heroes newly assigned during the session.
     /// </summary>
     public HashSet<Hero> HeroesAssignedAtOpen { get; }
@@ -62,7 +62,7 @@ public class TemplateManagerVM : ViewModel
         _cancelLbl = new TextObject("{=3CpNUnVl}Cancel").ToString();
         _doneLbl = new TextObject("{=WiNRdfsm}Done").ToString();
         _resetHint = new HintViewModel(GameTexts.FindText("str_reset"));
-        HeroesAssignedAtOpen = CollectAssignedHeroIds(_templateManagerCharacterList);
+        HeroesAssignedAtOpen = CollectAssignedHeroes(_templateManagerCharacterList);
         _heroSelectionPopupVm.ModeChanged += () =>
         {
             _templateListVM.OnHeroSelectionModeChanged();
@@ -189,7 +189,7 @@ public class TemplateManagerVM : ViewModel
         _hasOrderChanged = false;
     }
 
-    private static HashSet<Hero> CollectAssignedHeroIds(List<TemplateManagerCharacter> templates)
+    private static HashSet<Hero> CollectAssignedHeroes(List<TemplateManagerCharacter> templates)
     {
         return templates.SelectMany(template => template.HeroList).ToHashSet();
     }

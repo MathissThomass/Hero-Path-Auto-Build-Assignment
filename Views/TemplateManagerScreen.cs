@@ -38,6 +38,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
 
         bool isInquiryActive = InformationManager.IsAnyInquiryActive();
 
+        // Keys are also ignored for one frame after an inquiry closes, so the key that closed it does not trigger a screen action.
         if (_layer.IsFocusedOnInput() || isInquiryActive || _wasInquiryActive)
         {
             _wasInquiryActive = isInquiryActive;
@@ -99,7 +100,10 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         UnloadSpriteCategories();
 
         TemplateStore.Instance.LoadFromDisk();
-        if (heroesAssignedAtOpen != null) CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
+        if (heroesAssignedAtOpen != null)
+        {
+            CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
+        }
     }
 
     private void LoadSpriteCategory(string categoryName)
@@ -124,15 +128,14 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         _spriteCategoriesLoadedByScreen.Clear();
     }
 
-    private static void CatchUpHeroesSavedDuringSession(HashSet<Hero>? heroesAssignedAtOpen)
+    private static void CatchUpHeroesSavedDuringSession(HashSet<Hero> heroesAssignedAtOpen)
     {
-        var alreadyAssignedHeroes = heroesAssignedAtOpen ?? new HashSet<Hero>();
         var processedHeroes = new HashSet<Hero>();
         foreach (var template in TemplateStore.Instance.TemplateList)
         {
             foreach (var hero in template.HeroList)
             {
-                if (!processedHeroes.Add(hero) || alreadyAssignedHeroes.Contains(hero))
+                if (!processedHeroes.Add(hero) || heroesAssignedAtOpen.Contains(hero))
                 {
                     continue;
                 }
