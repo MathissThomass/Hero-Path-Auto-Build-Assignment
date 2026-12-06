@@ -126,7 +126,7 @@ public class TemplateManagerCharacter
     private static List<TemplateManagerCharacterSkill> CreateSkillEntries()
     {
         return CharacterUtils.GetSkillsWithWarSails()
-            .Select(skill => new TemplateManagerCharacterSkill(skill, skill.StringId, 0f))
+            .Select(skill => new TemplateManagerCharacterSkill(skill, 0f))
             .ToList();
     }
 
