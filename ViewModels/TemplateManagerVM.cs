@@ -18,7 +18,7 @@ public class TemplateManagerVM : ViewModel
     private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
     private readonly Dictionary<TemplateManagerCharacter, TemplateManagerSkillGridVM> _skillGridByTemplate = new();
     private readonly TemplateListVM _templateListVM;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private TemplateManagerCharacter _currentTemplate;
     private string _cancelLbl;
     private string _doneLbl;
@@ -339,18 +339,7 @@ public class TemplateManagerVM : ViewModel
     [DataSourceProperty] public TemplateListVM TemplateListVM => _templateListVM;
 
     [DataSourceProperty]
-    public TemplateHeroSelectionPopupVM HeroSelectionPopupVm
-    {
-        get => _heroSelectionPopupVm;
-        set
-        {
-            if (value != _heroSelectionPopupVm)
-            {
-                _heroSelectionPopupVm = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
+    public TemplateHeroSelectionPopupVM HeroSelectionPopupVm => _heroSelectionPopupVm;
 
     [DataSourceProperty]
     public string TitleTemplateText { get; set; } = new TextObject("{=templates_title}Templates").ToString();
