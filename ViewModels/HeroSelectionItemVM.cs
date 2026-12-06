@@ -26,7 +26,7 @@ public class HeroSelectionItemVM : ViewModel
         Hero = hero;
         _isEnabled = isEnabled;
         _isSelected = isSelected;
-        _nameText = hero.Name?.ToString() ?? "Unknown";
+        _nameText = hero.Name.ToString();
         _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
         _onHeroHovered = onHeroHovered;
