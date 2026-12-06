@@ -47,7 +47,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
 
         _wasInquiryActive = false;
 
-        if (Input.IsKeyReleased(InputKey.Delete))
+        if (Input.IsKeyReleased(InputKey.Delete)  && _dataSource.TemplateListVM.HasTemplates)
         {
             _dataSource.ExecuteDeleteSelectedTemplate();
         }
