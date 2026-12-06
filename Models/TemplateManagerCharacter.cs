@@ -127,6 +127,12 @@ public class TemplateManagerCharacter
     {
         SavedStateSnapshot = TemplateCharacterDto.FromModel(this);
     }
+    
+    // The file of a saved template is renamed right away: the snapshot must follow, or Reset would bring the old name back.
+    public void UpdateSavedStateName(string templateName)
+    {
+        SavedStateSnapshot.Name = templateName;
+    }
 
     public bool HasUnsavedChanges()
     {

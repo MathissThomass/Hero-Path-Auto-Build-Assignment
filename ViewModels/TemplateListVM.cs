@@ -134,6 +134,7 @@ public class TemplateListVM : ViewModel
         if (!_currentTemplateListItemVM.TemplateCharacter.IsFromNewCreatedTemplate)
         {
             TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
+            _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
         }
 
         var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
