@@ -1,9 +1,11 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.ViewModelCollection;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -11,7 +13,7 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class HeroDetailsVM : ViewModel
 {
-public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBehavior,
+    public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBehavior,
         TemplateManagerCharacter? assignedTemplate)
     {
         Name = hero.Name.ToString();
@@ -33,40 +35,54 @@ public HeroDetailsVM(Hero hero, ITeleportationCampaignBehavior teleportationBeha
 
         UseWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
         UseVanillaSkillGrid = !UseWarSailsSkillGrid;
-        
+
         var skills = CharacterUtils.GetSkillsInGridOrder();
-        AttributesVm = new MBBindingList<HeroAttributeHeaderVM>();
-        
+        AttributesVm = BuildAttributeHeaders(hero, skills);
+        SkillsVm = BuildSkillOverviews(hero, skills);
+    }
+    
+    private MBBindingList<HeroAttributeHeaderVM> BuildAttributeHeaders(Hero hero, IReadOnlyList<SkillObject> skills)
+    {
+        var attributeHeaders = new MBBindingList<HeroAttributeHeaderVM>();
+
         // One header per attribute: the first 6 skills of the grid order use 6 different attributes.
         foreach (var skill in skills.Take(6))
         {
             var attribute = CharacterUtils.GetAttributeFromSkill(skill);
             if (attribute != null)
             {
-                AttributesVm.Add(new HeroAttributeHeaderVM(attribute, hero.GetAttributeValue(attribute)));
+                attributeHeaders.Add(new HeroAttributeHeaderVM(attribute, hero.GetAttributeValue(attribute)));
             }
         }
 
         if (UseWarSailsSkillGrid)
         {
-            AttributesVm.Add(new HeroAttributeHeaderVM());
+            attributeHeaders.Add(new HeroAttributeHeaderVM());
         }
 
-        int maxFocus = Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
+        return attributeHeaders;
+    }
 
-        SkillsVm = new MBBindingList<TemplateSkillOverviewVM>();
+    private static MBBindingList<TemplateSkillOverviewVM> BuildSkillOverviews(Hero hero,
+        IReadOnlyList<SkillObject> skills)
+    {
+        int maxFocus = Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
+        var skillOverviews = new MBBindingList<TemplateSkillOverviewVM>();
+
         foreach (var skill in skills)
         {
             int level = hero.GetSkillValue(skill);
             int focus = hero.HeroDeveloper?.GetFocus(skill) ?? 0;
 
-            SkillsVm.Add(new TemplateSkillOverviewVM(skill, level.ToString(), level > 0,
-                () => new TextObject("{=hero_skill_level_focus}Level: {LEVEL}\nFocus: {FOCUS}/{MAX}")
+            skillOverviews.Add(new TemplateSkillOverviewVM(skill, level.ToString(), level > 0,
+                () => new TextObject("{=hero_skill_level_focus}Level: {LEVEL}{newline}Focus: {FOCUS}/{MAX}")
                     .SetTextVariable("LEVEL", level)
                     .SetTextVariable("FOCUS", focus)
                     .SetTextVariable("MAX", maxFocus)
                     .ToString()));
         }
+
+        return skillOverviews;
     }
 
     [DataSourceProperty] public string Name { get; }
