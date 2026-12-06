@@ -58,15 +58,13 @@ public static class AutoAssign
     }
 
     public static void AutoAssignPerkPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
-        SkillObject skill, int initialLvl)
+        SkillObject skill, int initialLevel)
     {
-        var unlockedPerks = GetPerksForSkillInRange(skill, initialLvl, target.Hero.GetSkillValue(skill));
+        var unlockedPerks = GetPerksForSkillInRange(skill, initialLevel, target.Hero.GetSkillValue(skill));
         if (unlockedPerks.Count == 0)
         {
             return;
         }
-
-        var unlockedPerksOrdered = unlockedPerks.OrderBy(p => p.RequiredSkillValue);
 
         var templatePerkIds = template.PerkList
             .FindAll(perk => perk.Enable)
@@ -77,23 +75,25 @@ public static class AutoAssign
 
         var handled = new HashSet<PerkObject>();
 
-        bool IsTaken(PerkObject? p) => p != null && (handled.Contains(p) || target.GetPerkValue(p));
-        bool InTemplate(PerkObject? p) => p != null && templatePerkIds.Contains(p.StringId);
+        bool IsTaken(PerkObject? candidate) =>
+            candidate != null && (handled.Contains(candidate) || target.GetPerkValue(candidate));
+        bool InTemplate(PerkObject? candidate) => candidate != null && templatePerkIds.Contains(candidate.StringId);
 
-        foreach (var perk in unlockedPerksOrdered)
+        foreach (var perk in unlockedPerks)
         {
-            var alt = perk.AlternativePerk;
-            if (IsTaken(perk) || IsTaken(alt)) continue;
+            var alternativePerk = perk.AlternativePerk;
+            if (IsTaken(perk) || IsTaken(alternativePerk)) continue;
 
             PerkObject wanted;
             if (InTemplate(perk)) wanted = perk;
-            else if (InTemplate(alt)) wanted = alt!;
+            else if (InTemplate(alternativePerk)) wanted = alternativePerk!;
             else if (!randomEnabled) continue;
-            else wanted = alt == null || Rng.Next(2) == 0 ? perk : alt;
+            else wanted = alternativePerk == null || Rng.Next(2) == 0 ? perk : alternativePerk;
 
             var chosen = PerkCapRules.ChoosePerkRespectingCaps(target, wanted);
             target.AddPerk(chosen);
 
+            // The whole alternative pair is marked handled, including the perk swapped in by the cap rules.
             handled.Add(chosen);
             handled.Add(wanted);
             if (wanted.AlternativePerk != null) handled.Add(wanted.AlternativePerk);
