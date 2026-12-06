@@ -71,9 +71,10 @@ public class TemplateManagerSkillGridVM : ViewModel
         SyncSliderWithCurrentSkill();
     }
 
+    // Used by Done: the screen closes right after, so the template list is not rebuilt for each saved template.
     public void SaveUsingCurrentName()
     {
-        SaveTemplate();
+        WriteTemplateToDisk();
     }
 
     public void ExecuteSaveTemplate()
@@ -119,9 +120,14 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void SaveTemplate()
     {
+        WriteTemplateToDisk();
+        _onSaveTemplate(TemplateCharacter);
+    }
+    
+    private void WriteTemplateToDisk()
+    {
         TemplateSaveManager.SaveTemplate(TemplateCharacter);
         TemplateCharacter.UpdateSavedStateSnapshot();
-        _onSaveTemplate(TemplateCharacter);
     }
 
     private void RefreshHeroSkills()
