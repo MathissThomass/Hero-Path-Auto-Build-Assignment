@@ -30,7 +30,7 @@ internal static class TemplateBackupManager
                 catch (Exception e)
                 {
                     // One locked or unreadable file must not prevent the others from being backed up.
-                    TM_Log.Error($"Template backup failed for {file}: {e.Message}", true);
+                    TM_Log.Error($"Template backup failed for {file}: {e.Message}");
                 }
                 
             }
@@ -38,7 +38,7 @@ internal static class TemplateBackupManager
         catch (Exception e)
         {
             // A failed backup must never block the game or the template save.
-            TM_Log.Error($"Template backup failed: {e.Message}", true);
+            TM_Log.Error($"Template backup failed: {e.Message}");
         }
     }
 
@@ -53,7 +53,7 @@ internal static class TemplateBackupManager
         // A damaged file must never replace the last good backup.
         if (!IsValidJson(file))
         {
-            TM_Log.Error($"Template file is not valid, backup skipped: {file}", true);
+            TM_Log.Error($"Template file is not valid, backup skipped: {file}");
             return;
         }
 
