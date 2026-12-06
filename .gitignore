@@ -101,3 +101,9 @@ obj/
 
 # Continue
 .continue
+
+# PowerShell scripts
+*.ps1
+
+# AI commit review
+review.txt

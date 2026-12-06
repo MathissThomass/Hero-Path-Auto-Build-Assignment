@@ -70,7 +70,8 @@ internal static class PerkCapRules
     private static bool IsTemplatePerkStillPending(IAutoAssignTarget target, TemplateManagerCharacter template,
         PerkObject? perk)
     {
-        if (perk == null || !template.GetPerkValue(perk) || target.GetPerkValue(perk))
+        // A perk chosen in the Character Developer is only applied on Done, so its bonus is not in the VM values yet.
+        if (perk == null || !template.GetPerkValue(perk) || target.IsPerkApplied(perk))
         {
             return false;
         }

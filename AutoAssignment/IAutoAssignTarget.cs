@@ -13,7 +13,10 @@ public interface IAutoAssignTarget
 
     int GetAttributeValue(CharacterAttribute attribute);
     int GetFocus(SkillObject skill);
+    // Selected state: includes perks picked in the Character Developer but not yet applied to the hero.
     bool GetPerkValue(PerkObject perk);
+    // Applied state: only perks already owned by the hero.
+    bool IsPerkApplied(PerkObject perk);
     IReadOnlyPropertyOwner<CharacterAttribute> GetCharacterAttributes();
 
     bool CanAddFocusToSkill(SkillObject skill);

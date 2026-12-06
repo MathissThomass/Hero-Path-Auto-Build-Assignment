@@ -26,6 +26,11 @@ public class CharacterDeveloperAutoAssignTarget(CharacterDeveloperHeroItemVM vm)
     {
         return vm.PerkSelection.IsPerkSelected(perk);
     }
+    
+    public bool IsPerkApplied(PerkObject perk)
+    {
+        return vm.Hero.GetPerkValue(perk);
+    }
 
     public IReadOnlyPropertyOwner<CharacterAttribute> GetCharacterAttributes()
     {

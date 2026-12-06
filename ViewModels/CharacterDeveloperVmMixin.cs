@@ -3,6 +3,7 @@ using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
 using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
+using HeroPathAutoBuildAssignment.HarmonyPatches;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
@@ -141,10 +142,18 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         if (_vm.CurrentCharacter != null)
         {
             var autoAssignTarget = new CharacterDeveloperAutoAssignTarget(_vm.CurrentCharacter);
-            AutoAssign.CatchUpAssignedHero(autoAssignTarget, heroTemplate);
-        }
+            CharacterDeveloperPatches.IsCharacterSelectorRefreshSuppressed = true;
+            try
+            {
+                AutoAssign.CatchUpAssignedHero(autoAssignTarget, heroTemplate);
+            }
+            finally
+            {
+                CharacterDeveloperPatches.IsCharacterSelectorRefreshSuppressed = false;
+            }
 
-        _vm.RefreshValues();
+            CharacterDeveloperPatches.RefreshCharacterSelector(_vm);
+        }
     }
 
     [DataSourceProperty]

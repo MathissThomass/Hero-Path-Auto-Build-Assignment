@@ -22,6 +22,10 @@ public class HeroAutoAssignTarget(Hero hero) : IAutoAssignTarget
 
     public bool GetPerkValue(PerkObject perk) =>
         hero.HeroDeveloper.GetPerkValue(perk);
+    
+    // No pending selection outside the Character Developer, so applied equals selected.
+    public bool IsPerkApplied(PerkObject perk) =>
+        hero.HeroDeveloper.GetPerkValue(perk);
 
     public IReadOnlyPropertyOwner<CharacterAttribute> GetCharacterAttributes() =>
         hero.CharacterAttributes;
