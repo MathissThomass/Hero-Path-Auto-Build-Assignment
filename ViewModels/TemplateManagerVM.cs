@@ -112,6 +112,8 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteDone()
     {
+        TemplateBackupManager.CreateBackup();
+
         foreach (var template in _templateManagerCharacterList)
         {
             _skillGridByTemplate[template].SaveUsingCurrentName();

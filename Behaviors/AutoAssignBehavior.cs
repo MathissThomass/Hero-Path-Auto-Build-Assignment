@@ -48,6 +48,8 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnGameLoadFinished()
     {
+        // Back up before the migration, which may rewrite the template files.
+        TemplateBackupManager.CreateBackup();
         LegacyTemplateMigration.ConvertSkillPriorities();
         TemplateStore.Instance.LoadFromDisk();
     }

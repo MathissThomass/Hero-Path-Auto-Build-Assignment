@@ -12,30 +12,9 @@ internal static class TemplateOrderStore
     private const string OrderFileName = "TemplateOrder.json";
 
     // Stored next to the SavedTemplates folder, not inside it, so it is never listed as a template file.
-    private static string GetOrderFilePath()
+    internal static string GetOrderFilePath()
     {
-        var savesFolder = TemplateStoragePaths.GetSavesFolder();
-        var parent = Directory.GetParent(savesFolder)?.FullName ?? savesFolder;
-        return Path.Combine(parent, OrderFileName);
-    }
-
-    private static List<string> Load()
-    {
-        try
-        {
-            var path = GetOrderFilePath();
-            if (!File.Exists(path))
-            {
-                return new List<string>();
-            }
-
-            return JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(path)) ?? new List<string>();
-        }
-        catch (Exception e)
-        {
-            TM_Log.Error($"Failed to read template order: {e.Message}");
-            return new List<string>();
-        }
+        return Path.Combine(TemplateStoragePaths.GetConfigFolder(), OrderFileName);
     }
 
     public static void Save(IEnumerable<string> templateNames)
@@ -89,5 +68,24 @@ internal static class TemplateOrderStore
             .OrderBy(t => positions.TryGetValue(t.Name, out var p) ? p : int.MaxValue)
             .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
+    }
+    
+    private static List<string> Load()
+    {
+        try
+        {
+            var path = GetOrderFilePath();
+            if (!File.Exists(path))
+            {
+                return new List<string>();
+            }
+
+            return JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(path)) ?? new List<string>();
+        }
+        catch (Exception e)
+        {
+            TM_Log.Error($"Failed to read template order: {e.Message}");
+            return new List<string>();
+        }
     }
 }
