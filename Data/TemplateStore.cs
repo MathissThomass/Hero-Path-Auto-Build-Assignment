@@ -28,12 +28,6 @@ public sealed class TemplateStore
         _loadedTemplateList = TemplateSaveManager.LoadSavedTemplatesList();
     }
 
-    public void SaveTemplate(TemplateManagerCharacter template)
-    {
-        TemplateSaveManager.SaveTemplate(template);
-        template.UpdateSavedStateSnapshot();
-    }
-
     /// <summary>
     /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
     /// A hero belongs to at most one template.
@@ -52,7 +46,7 @@ public sealed class TemplateStore
         {
             previousTemplate.HeroList.RemoveAll(assignedHero => assignedHero == hero);
 
-            SaveTemplate(previousTemplate);
+            TemplateSaveManager.SaveTemplate(previousTemplate);
         }
 
         if (targetTemplate != null)
@@ -62,7 +56,7 @@ public sealed class TemplateStore
                 targetTemplate.HeroList.Add(hero);
             }
 
-            SaveTemplate(targetTemplate);
+            TemplateSaveManager.SaveTemplate(targetTemplate);
         }
     }
 
