@@ -38,7 +38,7 @@ public class TemplateManagerPerkVM : ViewModel
     private bool _isTutorialHighlightEnabled;
     readonly Action<PerkObject, bool, TemplateManagerPerkVM> _onPerkSelectedChange;
     private readonly Func<PerkObject, bool> _getIsPerkSelected;
-    private bool HasAlternativeAndSelected => AlternativeType != 0 && _getIsPerkSelected(Perk.AlternativePerk);
+    private bool HasAlternativeAndSelected => Perk.AlternativePerk != null && _getIsPerkSelected(Perk.AlternativePerk);
 
     public TemplateManagerPerkVM(PerkObject perk, PerkAlternativeType alternativeType, Func<PerkObject, bool> getIsPerkSelected,
         Action<PerkObject, bool, TemplateManagerPerkVM> onPerkSelectedChange)

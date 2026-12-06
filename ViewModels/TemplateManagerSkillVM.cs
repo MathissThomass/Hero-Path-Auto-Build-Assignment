@@ -98,7 +98,9 @@ public class TemplateManagerSkillVM : ViewModel
         int num = 0;
         foreach (var perkVM in Perks)
         {
-            if (perkVM.CurrentState == TemplateManagerPerkVM.PerkStates.EarnedButNotSelected && (perkVM.AlternativeType == 1 || perkVM.AlternativeType == 0))
+            // A pair of alternative perks is counted once, through its first perk.
+            if (perkVM.CurrentState == TemplateManagerPerkVM.PerkStates.EarnedButNotSelected &&
+                perkVM.AlternativeType != (int)TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative)
             {
                 num++;
             }
