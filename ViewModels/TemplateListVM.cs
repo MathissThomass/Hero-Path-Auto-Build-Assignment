@@ -63,6 +63,7 @@ public class TemplateListVM : ViewModel
         }
 
         OnPropertyChanged(nameof(ListItemVM));
+        OnPropertyChanged(nameof(HasTemplates));
     }
 
     public void ExecuteDeleteCurrent()
@@ -273,4 +274,8 @@ public class TemplateListVM : ViewModel
 
     [DataSourceProperty]
     public string AssignToHeroText { get; set; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
+
+    [DataSourceProperty]
+    public bool HasTemplates => _templateManagerCharacterList.Count > 0;
+    
 }

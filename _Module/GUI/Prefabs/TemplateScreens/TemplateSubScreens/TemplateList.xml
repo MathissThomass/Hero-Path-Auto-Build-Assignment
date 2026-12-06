@@ -30,6 +30,7 @@
                                 <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" HorizontalAlignment="Center" MarginBottom="8">
                                     <Children>
                                         <TemplateActionButton Id="DeleteCurrent" SuggestedWidth="200" SuggestedHeight="50" MarginRight="30"
+                                                              Parameter.IsEnabled="@HasTemplates"
                                                               Parameter.ButtonBrush="Popup.Delete.Button"
                                                               Parameter.ButtonText="@DeleteCurrentText"
                                                               Parameter.ButtonAction="ExecuteDeleteCurrent"/>
@@ -37,6 +38,7 @@
                                                               Parameter.ButtonText="@CreateNewText"
                                                               Parameter.ButtonAction="ExecuteCreateNew"/>
                                         <TemplateActionButton Id="DuplicateCurrentTemplate" MarginRight="30"
+                                                              Parameter.IsEnabled="@HasTemplates"
                                                               Parameter.ButtonText="@DuplicateCurrentTemplateText"
                                                               Parameter.ButtonAction="ExecuteDuplicateCurrentTemplate"/>
                                     </Children>
@@ -45,9 +47,11 @@
                                 <ListPanel WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" StackLayout.LayoutMethod="HorizontalLeftToRight" HorizontalAlignment="Center">
                                     <Children>
                                         <TemplateActionButton Id="RenameCurrentTemplate" MarginRight="30"
+                                                              Parameter.IsEnabled="@HasTemplates"
                                                               Parameter.ButtonText="@RenameCurrentTemplateText"
                                                               Parameter.ButtonAction="ExecuteRenameCurrentTemplate"/>
                                         <TemplateActionButton Id="AssignToHero" MarginRight="30"
+                                                              Parameter.IsEnabled="@HasTemplates"
                                                               Parameter.ButtonBrush="@HeroListButtonBrushStringId"
                                                               Parameter.ButtonText="@AssignToHeroText"
                                                               Parameter.ButtonAction="ExecuteOpenHeroListToAssign"/>
