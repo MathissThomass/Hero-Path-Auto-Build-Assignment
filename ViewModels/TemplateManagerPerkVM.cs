@@ -30,9 +30,7 @@ public class TemplateManagerPerkVM : ViewModel
     public readonly PerkObject Perk;
     private readonly Concept? _perkConceptObj;
     private PerkStates _currentState = PerkStates.None;
-    private string _levelText;
     private string _perkId;
-    private string _backgroundImage;
     private BasicTooltipViewModel _hint;
     private int _level;
     private int _alternativeType;
@@ -50,7 +48,6 @@ public class TemplateManagerPerkVM : ViewModel
         _onPerkSelectedChange = onPerkSelectedChange;
         PerkId = "SPPerks\\" + perk.StringId;
         Level = (int)perk.RequiredSkillValue;
-        LevelText = ((int)perk.RequiredSkillValue).ToString();
         Hint = new BasicTooltipViewModel(() => CampaignUIHelper.GetPerkEffectText(perk, true));
         _perkConceptObj = Concept.All.SingleOrDefault(c => c.StringId == "str_game_objects_perks");
         _getIsPerkSelected =  getIsPerkSelected;
@@ -168,34 +165,6 @@ public class TemplateManagerPerkVM : ViewModel
             if (value != _alternativeType)
             {
                 _alternativeType = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string LevelText
-    {
-        get => _levelText;
-        set
-        {
-            if (value != _levelText)
-            {
-                _levelText = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string BackgroundImage
-    {
-        get => _backgroundImage;
-        set
-        {
-            if (value != _backgroundImage)
-            {
-                _backgroundImage = value;
                 OnPropertyChangedWithValue(value);
             }
         }

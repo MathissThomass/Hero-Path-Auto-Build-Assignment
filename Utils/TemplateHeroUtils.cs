@@ -71,19 +71,6 @@ public static class TemplateHeroUtils
         return result;
     }
 
-    public static bool IsHeroInOtherTemplate(Hero hero, TemplateManagerCharacter currentTemplate,
-        IEnumerable<TemplateManagerCharacter> allTemplates)
-    {
-        foreach (var t in allTemplates)
-        {
-            if (t == null) continue;
-            if (t == currentTemplate) continue;
-            if (t.HeroList.Contains(hero)) return true;
-        }
-
-        return false;
-    }
-
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)
     {
         if (hero == null)
