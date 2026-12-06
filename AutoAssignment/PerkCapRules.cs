@@ -3,16 +3,19 @@ using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
+using TaleWorlds.CampaignSystem.ComponentInterfaces;
 using TaleWorlds.Core;
 
 namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
 internal static class PerkCapRules
 {
+    private static CharacterDevelopmentModel DevelopmentModel => Campaign.Current.Models.CharacterDevelopmentModel;
+    
     internal static bool HasRoomForFocusPoint(IAutoAssignTarget target, TemplateManagerCharacter template,
         SkillObject skill)
     {
-        var maxFocus = Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
+        var maxFocus = DevelopmentModel.MaxFocusPerSkill;
         var currentFocus = target.GetFocus(skill);
         return currentFocus + 1 + CountPendingFocusBonuses(target, template, skill) <= maxFocus;
     }
@@ -20,7 +23,7 @@ internal static class PerkCapRules
     internal static bool HasRoomForAttributePoint(IAutoAssignTarget target, TemplateManagerCharacter template,
         CharacterAttribute attribute)
     {
-        var maxAttribute = Campaign.Current.Models.CharacterDevelopmentModel.MaxAttribute;
+        var maxAttribute = DevelopmentModel.MaxAttribute;
         var currentAttribute = target.GetAttributeValue(attribute);
         return currentAttribute + 1 + CountPendingAttributeBonuses(target, template, attribute) <= maxAttribute;
     }
@@ -123,14 +126,12 @@ internal static class PerkCapRules
     {
         if (bonus.Attribute != null)
         {
-            return target.GetAttributeValue(bonus.Attribute) >=
-                   Campaign.Current.Models.CharacterDevelopmentModel.MaxAttribute;
+            return target.GetAttributeValue(bonus.Attribute) >= DevelopmentModel.MaxAttribute;
         }
 
         if (bonus.Skill != null)
         {
-            return target.GetFocus(bonus.Skill) >=
-                   Campaign.Current.Models.CharacterDevelopmentModel.MaxFocusPerSkill;
+            return target.GetFocus(bonus.Skill) >= DevelopmentModel.MaxFocusPerSkill;
         }
 
         return false;
