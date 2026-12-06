@@ -7,17 +7,18 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListItemVM : ViewModel
 {
-    private bool _isInspected;
-    private string _templateName;
+    public TemplateManagerCharacter TemplateCharacter { get; }
+    
     private readonly Action<TemplateListItemVM> _onTemplateSelection;
-    private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
+    private readonly Action<TemplateListItemVM, int> _onMoveRequested;
+    private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
-    public TemplateManagerCharacter TemplateCharacter { get; }
-    private readonly Action<TemplateListItemVM, int> _onMoveRequested;
     private readonly bool _canMoveUp;
     private readonly bool _canMoveDown;
-    private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
+    private bool _isInspected;
+    private string _templateName;
+    private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
 
     public TemplateListItemVM(TemplateManagerCharacter templateManagerCharacter,
         Action<TemplateListItemVM> onTemplateSelection,
