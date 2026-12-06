@@ -63,6 +63,11 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         }
     }
 
+    void IGameStateListener.OnInitialize()
+    {
+        ShowSkillLimitCompatibilityPatch.OnTemplateManagerOpened();
+    }
+    
     void IGameStateListener.OnActivate()
     {
         foreach (string categoryName in SpriteCategoryNames)
@@ -105,6 +110,11 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
             CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
         }
     }
+    
+    void IGameStateListener.OnFinalize()
+    {
+        ShowSkillLimitCompatibilityPatch.OnTemplateManagerClosed();
+    }
 
     private void LoadSpriteCategory(string categoryName)
     {
@@ -144,14 +154,5 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
             }
         }
     }
-
-    void IGameStateListener.OnInitialize()
-    {
-        ShowSkillLimitCompatibilityPatch.OnTemplateManagerOpened();
-    }
-
-    void IGameStateListener.OnFinalize()
-    {
-        ShowSkillLimitCompatibilityPatch.OnTemplateManagerClosed();
-    }
+    
 }
