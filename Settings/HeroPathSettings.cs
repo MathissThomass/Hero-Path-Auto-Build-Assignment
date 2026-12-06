@@ -14,14 +14,14 @@ internal sealed class  HeroPathSettings : AttributeGlobalSettings<HeroPathSettin
     [SettingPropertyBool("{=attribut_automatic_assignment_option_title}Attributes automatic assignment",
         Order = 0,
         RequireRestart = false,
-        HintText = "{=attribut_automatic_assignment_option_hint}Should Hero's Path automatically assign the Attributes point for the hero you assigned a template?")]
+        HintText = "{=attribut_automatic_assignment_option_hint}Should Hero's Path automatically assign the Attributes point for the heroes you assigned a template?")]
     [SettingPropertyGroup("General")]
     public bool AttributAutomaticAssignment { get; set; } = true;
     
     [SettingPropertyBool("{=focus_automatic_assignment_option_title}Focus automatic assignment",
         Order = 1,
         RequireRestart = false,
-        HintText = "{=focus_automatic_assignment_option_hint}Should Hero's Path automatically assign the Focus point for the hero you assigned a template?")]
+        HintText = "{=focus_automatic_assignment_option_hint}Should Hero's Path automatically assign the Focus point for the heroes you assigned a template?")]
     [SettingPropertyGroup("General")]
     public bool FocusAutomaticAssignment { get; set; } = true;
     

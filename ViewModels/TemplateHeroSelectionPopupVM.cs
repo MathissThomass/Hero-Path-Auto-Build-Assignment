@@ -297,7 +297,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     [DataSourceProperty]
     public string ConfirmSelectionText { get; set; } =
-        new TextObject("{=import_perk_text}Import perk").ToString();
+        new TextObject("{=import_perk_text}Import perks").ToString();
     
     [DataSourceProperty]
     public bool IsHeroListOpen

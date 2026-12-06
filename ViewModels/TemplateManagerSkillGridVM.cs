@@ -239,7 +239,7 @@ public class TemplateManagerSkillGridVM : ViewModel
         new TextObject("{=set_skill_priority_text}Set the priority of this skill :").ToString();
 
     [DataSourceProperty]
-    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perk").ToString();
+    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perks").ToString();
 
     [DataSourceProperty]
     public string ImportPerkButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single ? "ButtonBrush1" : "ButtonBrush2";

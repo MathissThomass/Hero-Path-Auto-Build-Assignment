@@ -207,5 +207,5 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     [DataSourceProperty]
     public HintViewModel ApplyTemplateHint { get; set; } = new HintViewModel(new TextObject(
-        "{=templates_force_apply_hint}Applies the hero assigned template by automatically assigning available attribute, focus points and perks. Existing assignments will not be changed.{newline}Use This button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod."));
+        "{=templates_force_apply_hint}Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM."));
 }
