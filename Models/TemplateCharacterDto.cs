@@ -4,6 +4,7 @@ using TaleWorlds.CampaignSystem;
 
 namespace HeroPathAutoBuildAssignment.Models;
 
+// Public property names are the JSON keys of the saved template files: renaming one breaks existing templates.
 public class TemplateCharacterDto
 {
     public string Name { get; set; }
