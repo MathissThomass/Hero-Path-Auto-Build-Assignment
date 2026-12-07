@@ -26,7 +26,7 @@ internal static class ShowSkillLimitCompatibilityPatch
     [HarmonyPostfix]
     [HarmonyPatch(typeof(PerkSelectionBarWidget), "OnLateUpdate")]
     // ReSharper disable once UnusedMember.Local
-    private static void Postfix()
+    private static void AfterPerkBarLateUpdate()
     {
         if (ScreenManager.TopScreen is TemplateManagerScreen)
         {
