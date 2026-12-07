@@ -1,10 +1,10 @@
 ﻿using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.Prefabs2;
 
-namespace HeroPathAutoBuildAssignment.PrefabExtensionInsertPatch;
+namespace HeroPathAutoBuildAssignment.PrefabExtensions;
 
 [PrefabExtension("CharacterDeveloper", "/Prefab/Window/Widget/Children")]
-public class CharacterDeveloperPatchInsertTemplatesButton : Bannerlord.UIExtenderEx.Prefabs2.PrefabExtensionInsertPatch
+public class CharacterDeveloperPatchInsertTemplatesButton : PrefabExtensionInsertPatch
 {
     public override InsertType Type => InsertType.Child;
 
