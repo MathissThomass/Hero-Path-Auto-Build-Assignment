@@ -8,6 +8,7 @@ using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.Information;
@@ -25,10 +26,10 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 {
     private readonly CharacterDeveloperVM _vm;
     private bool _canApplyTemplate;
-
     private SelectorVM<SelectorItemVM> _templateSelector;
     private readonly List<TemplateManagerCharacter?> _selectorTemplates;
     private bool _canSelectTemplate;
+    private Hero? CurrentHero => _vm.CurrentCharacter?.Hero;
 
     public CharacterDeveloperVmMixin(CharacterDeveloperVM vm) : base(vm)
     {
@@ -62,7 +63,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     private void UpdateTemplateSelector()
     {
         var templates = TemplateStore.Instance.TemplateList;
-        var currentHero = _vm.CurrentCharacter?.Hero;
+        var currentHero = CurrentHero;
 
         CanSelectTemplate = templates.Count > 0;
 
@@ -70,6 +71,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             return;
 
         _selectorTemplates.Clear();
+        // Index 0 is the None entry: this list stays aligned with the selector items.
         _selectorTemplates.Add(null);
 
         var items = new List<TextObject> { new("{=koX9okuG}None") };
@@ -88,7 +90,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     private void OnTemplateSelectionChanged(SelectorVM<SelectorItemVM> selector)
     {
-        var currentHero = _vm.CurrentCharacter?.Hero;
+        var currentHero = CurrentHero;
         if (currentHero == null)
             return;
 
@@ -106,7 +108,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     private TemplateManagerCharacter? FindCurrentHeroTemplate()
     {
-        var currentHero = _vm.CurrentCharacter?.Hero;
+        var currentHero = CurrentHero;
         return currentHero == null
             ? null
             : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
@@ -118,14 +120,14 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         // Pending Character Developer changes are discarded before leaving the screen.
         _vm.ExecuteReset();
         var templateManagerState = GameStateManager.Current.CreateState<TemplateManagerState>();
-        templateManagerState.SelectedHero = _vm.CurrentCharacter?.Hero;
+        templateManagerState.SelectedHero = CurrentHero;
         GameStateManager.Current.PushState(templateManagerState);
     }
 
     [DataSourceMethod]
     public void ExecuteForceApplyTemplate()
     {
-        var currentHero = _vm.CurrentCharacter?.Hero;
+        var currentHero = CurrentHero;
         var heroTemplate = FindCurrentHeroTemplate();
 
         if (currentHero == null || heroTemplate == null)
