@@ -18,11 +18,12 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         CampaignEvents.HeroKilledEvent.AddNonSerializedListener(this, OnHeroDied);
     }
 
+    // Nothing is saved with the campaign: templates and hero assignments are stored in files (see TemplateSaveManager).
     public override void SyncData(IDataStore dataStore)
     {
     }
 
-    private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change = 1, bool shouldNotify = true)
+    private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change, bool shouldNotify)
     {
         var heroTemplate = FindPlayerClanHeroTemplate(hero);
         if (heroTemplate == null)
@@ -35,7 +36,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         AutoAssign.AutoAssignPerkPoint(new HeroAutoAssignTarget(hero), heroTemplate, skill, skillLevelBeforeGain);
     }
 
-    private static void OnHeroLevelledUp(Hero hero, bool shouldNotify = true)
+    private static void OnHeroLevelledUp(Hero hero, bool shouldNotify)
     {
         var heroTemplate = FindPlayerClanHeroTemplate(hero);
         if (heroTemplate == null)
