@@ -16,6 +16,9 @@ public class TemplateManagerCharacter
     public List<TemplateManagerCharacterSkill> SkillList { get; }
     public List<TemplateManagerCharacterPerk> PerkList { get; }
     public List<Hero> HeroList { get; }
+
+    // Ids of saved heroes missing from the player clan of the loaded campaign: kept so that saving does not erase the assignments of another campaign.
+    public List<string> AbsentHeroIdList { get; }
     public bool IsFromNewCreatedTemplate { get; set; }
     public bool IsNameConfirmed { get; set; }
 
@@ -29,6 +32,7 @@ public class TemplateManagerCharacter
         SkillList = CreateSkillEntries();
         PerkList = CreatePerkEntries();
         HeroList = new List<Hero>();
+        AbsentHeroIdList = new List<string>();
     }
 
     public void SetSkillPriority(SkillObject skill, float skillPriority)
@@ -98,16 +102,16 @@ public class TemplateManagerCharacter
     public void SetPerkValue(PerkObject perk, bool enable)
     {
         TemplateManagerCharacterPerk? perkEntry = FindPerkEntry(perk.StringId);
-        if (perkEntry  != null)
+        if (perkEntry != null)
         {
             perkEntry.Enable = enable;
-            
         }
         else
         {
             PerkList.Add(new TemplateManagerCharacterPerk(perk.StringId, perk.Skill.StringId, enable));
         }
     }
+
     // A saved perk id unknown to the loaded game (e.g. a perk from an unloaded mod) is ignored, so it is dropped on the next save.
     public void SetPerkValue(string perkId, bool enable)
     {
@@ -122,12 +126,12 @@ public class TemplateManagerCharacter
     {
         return FindPerkEntry(perk.StringId)?.Enable ?? false;
     }
-    
+
     public void UpdateSavedStateSnapshot()
     {
         SavedStateSnapshot = TemplateCharacterDto.FromModel(this);
     }
-    
+
     // The file of a saved template is renamed right away: the snapshot must follow, or Reset would bring the old name back.
     public void UpdateSavedStateName(string templateName)
     {
@@ -153,6 +157,7 @@ public class TemplateManagerCharacter
 
         ClearAllPerks();
         HeroList.Clear();
+        AbsentHeroIdList.Clear();
         SavedStateSnapshot.ApplyToModel(this);
     }
 
@@ -179,7 +184,7 @@ public class TemplateManagerCharacter
 
         return perkEntries;
     }
-    
+
     private TemplateManagerCharacterPerk? FindPerkEntry(string perkId)
     {
         return PerkList.FirstOrDefault(perkEntry => perkEntry.StringId.Equals(perkId));

@@ -27,11 +27,11 @@ public class TemplateCharacterDto
             Name = model.Name,
             SkillPriorityById = model.SkillList.ToDictionary(skill => skill.StringId, skill => skill.SkillPriority),
             EnabledPerkIdList = model.PerkList.Where(perk => perk.Enable).Select(perk => perk.StringId).ToList(),
-            HeroIdList = model.HeroList.Select(hero => hero.StringId).ToList(),
+            HeroIdList = model.HeroList.Select(hero => hero.StringId).Concat(model.AbsentHeroIdList).ToList(),
         };
     }
 
-    // Heroes that are no longer in the player clan are dropped; the file is cleaned the next time the template is saved.
+    // Heroes missing from the player clan of the loaded campaign are kept by id, so that the file still serves other campaigns.
     public void ApplyToModel(TemplateManagerCharacter model)
     {
         model.Name = Name;
@@ -52,6 +52,10 @@ public class TemplateCharacterDto
             if (assignedHero != null)
             {
                 model.HeroList.Add(assignedHero);
+            }
+            else
+            {
+                model.AbsentHeroIdList.Add(heroId);
             }
         }
     }
