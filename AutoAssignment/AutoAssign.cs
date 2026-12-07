@@ -14,9 +14,15 @@ public static class AutoAssign
 {
     private static readonly Random Rng = new();
 
-    // Above this learning rate, an additional focus point brings little benefit. Such skills are deprioritized (weight divided by the rate) and the template priority is ignored.
+    // Above this learning rate, an additional focus point brings little benefit: the weight shrinks in proportion to the rate, starting from no reduction at the threshold.
     private const double MaxUsefulLearningRate = 9.0;
+
     private const double MinimumLearningRate = 0.01;
+    // A positive priority multiplies the weight by this base raised to the priority, so a skill with a lower base weight can still compete with a more blocked skill.
+    private const double PriorityBoostBase = 4.0;
+
+    // Weights closer than this are equal: the learning rate is a float, so near-identical weights must not be decided by rounding noise.
+    private const double WeightTieTolerance = 1e-6;
 
     public static void AssignAttributeAndFocusPoints(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
@@ -77,6 +83,7 @@ public static class AutoAssign
 
         bool IsTaken(PerkObject? candidate) =>
             candidate != null && (handled.Contains(candidate) || target.GetPerkValue(candidate));
+
         bool InTemplate(PerkObject? candidate) => candidate != null && templatePerkIds.Contains(candidate.StringId);
 
         foreach (var perk in unlockedPerks)
@@ -113,8 +120,7 @@ public static class AutoAssign
                 weightBySkill[templateSkill.Skill] = CalculateFocusWeight(target, template, templateSkill);
             }
 
-            var pick = PickSkillByWeight(weightBySkill);
-
+            var pick = PickSkillByWeight(target, template, weightBySkill);
             if (pick == null)
             {
                 break;
@@ -145,7 +151,7 @@ public static class AutoAssign
                 weightBySkill[templateSkill.Skill] = CalculateAttributeWeight(target, templateSkill);
             }
 
-            var pick = PickAttributeByWeight(weightBySkill, attributesWithoutRoom);
+            var pick = PickAttributeByWeight(target, weightBySkill, attributesWithoutRoom);
 
             if (pick == null)
             {
@@ -175,6 +181,13 @@ public static class AutoAssign
         return 1.0 / Math.Max(learningRate, MinimumLearningRate);
     }
 
+    private static double CalculatePriorityFactor(float skillPriority)
+    {
+        return skillPriority >= 0f
+            ? Math.Pow(PriorityBoostBase, skillPriority)
+            : 1.0 + skillPriority;
+    }
+
     private static double CalculateFocusWeight(IAutoAssignTarget target,
         TemplateManagerCharacter template, TemplateManagerCharacterSkill templateSkill)
     {
@@ -186,10 +199,11 @@ public static class AutoAssign
 
         double inverseLearningRate = CalculateInverseLearningRate(target, skill);
         double learningRateAfterFocus = GetLearningRate(target, skill, 1);
+        double priorityWeight = inverseLearningRate * CalculatePriorityFactor(templateSkill.SkillPriority);
 
         return learningRateAfterFocus > MaxUsefulLearningRate
-            ? inverseLearningRate / learningRateAfterFocus
-            : inverseLearningRate * (1.0 + templateSkill.SkillPriority);
+            ? priorityWeight * MaxUsefulLearningRate / learningRateAfterFocus
+            : priorityWeight;
     }
 
     private static double CalculateAttributeWeight(IAutoAssignTarget target,
@@ -197,7 +211,8 @@ public static class AutoAssign
     {
         // A skill that cannot receive more focus gets no weight, so attributes that only benefit capped skills are not favored.
         return target.CanAddFocusToSkill(templateSkill.Skill)
-            ? CalculateInverseLearningRate(target, templateSkill.Skill) * (1.0 + templateSkill.SkillPriority)
+            ? CalculateInverseLearningRate(target, templateSkill.Skill) *
+              CalculatePriorityFactor(templateSkill.SkillPriority)
             : 0;
     }
 
@@ -221,23 +236,43 @@ public static class AutoAssign
             .ResultNumber;
     }
 
-    private static SkillObject? PickSkillByWeight(Dictionary<SkillObject, double> weightBySkill)
+    private static SkillObject? PickSkillByWeight(IAutoAssignTarget target, TemplateManagerCharacter template,
+        Dictionary<SkillObject, double> weightBySkill)
     {
-        SkillObject? bestSkill = null;
+        TemplateManagerCharacterSkill? bestTemplateSkill = null;
         var bestWeight = double.NegativeInfinity;
 
-        foreach (var skillWeight in weightBySkill)
+        // Iterating the template list, not the dictionary, so the order used as last tie-break is guaranteed.
+        foreach (var templateSkill in template.SkillList)
         {
-            if (!(skillWeight.Value > bestWeight)) continue;
-            bestWeight = skillWeight.Value;
-            bestSkill = skillWeight.Key;
+            var weight = weightBySkill[templateSkill.Skill];
+            var isTie = bestTemplateSkill != null && Math.Abs(weight - bestWeight) <= WeightTieTolerance;
+
+            if (bestTemplateSkill == null || weight > bestWeight + WeightTieTolerance ||
+                (isTie && WinsSkillTieBreak(target, templateSkill, bestTemplateSkill)))
+            {
+                bestTemplateSkill = templateSkill;
+                bestWeight = weight;
+            }
         }
 
-        return bestWeight <= 0 ? null : bestSkill;
+        return bestWeight <= 0 ? null : bestTemplateSkill?.Skill;
     }
 
-    private static CharacterAttribute? PickAttributeByWeight(Dictionary<SkillObject, double> weightBySkill,
-        HashSet<CharacterAttribute>? excludedAttributes = null)
+    // Equal weights: the higher template priority wins, then the skill the hero has trained the most. Template order decides when both are equal.
+    private static bool WinsSkillTieBreak(IAutoAssignTarget target, TemplateManagerCharacterSkill candidate,
+        TemplateManagerCharacterSkill current)
+    {
+        if (candidate.SkillPriority != current.SkillPriority)
+        {
+            return candidate.SkillPriority > current.SkillPriority;
+        }
+
+        return target.Hero.GetSkillValue(candidate.Skill) > target.Hero.GetSkillValue(current.Skill);
+    }
+
+    private static CharacterAttribute? PickAttributeByWeight(IAutoAssignTarget target,
+        Dictionary<SkillObject, double> weightBySkill, HashSet<CharacterAttribute>? excludedAttributes = null)
     {
         var weightByAttribute = new Dictionary<CharacterAttribute, double>();
 
@@ -264,9 +299,23 @@ public static class AutoAssign
         if (weightByAttribute.Count == 0)
             return null;
 
-        return weightByAttribute
-            .OrderByDescending(attributeWeight => attributeWeight.Value)
-            .First().Key;
+        CharacterAttribute? bestAttribute = null;
+        var bestWeight = double.NegativeInfinity;
+
+        foreach (var attributeWeight in weightByAttribute)
+        {
+            var isTie = bestAttribute != null && Math.Abs(attributeWeight.Value - bestWeight) <= WeightTieTolerance;
+
+            // Equal weights: the lowest attribute value wins so points spread out; otherwise the first one enumerated is kept.
+            if (bestAttribute == null || attributeWeight.Value > bestWeight + WeightTieTolerance ||
+                (isTie && target.GetAttributeValue(attributeWeight.Key) < target.GetAttributeValue(bestAttribute)))
+            {
+                bestAttribute = attributeWeight.Key;
+                bestWeight = attributeWeight.Value;
+            }
+        }
+
+        return bestAttribute;
     }
 
     private static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
