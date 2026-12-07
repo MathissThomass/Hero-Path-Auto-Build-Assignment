@@ -23,7 +23,7 @@ internal static class PerkSnapshot
         {
             Restore();
             _snapshotHero = hero;
-            _snapshotPerks = MBObjectManager.Instance.GetObjectTypeList<PerkObject>()
+            _snapshotPerks = PerkObject.All
                 .Where(hero.GetPerkValue)
                 .ToList();
         }
