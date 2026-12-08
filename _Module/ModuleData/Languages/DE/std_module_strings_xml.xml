@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Soll Hero's Path Helden, denen du eine Vorlage zugewiesen hast, automatisch Attributpunkte zuweisen?"/>
         <string id="focus_automatic_assignment_option_hint" text="Soll Hero's Path Helden, denen du eine Vorlage zugewiesen hast, automatisch Fokus-Punkte zuweisen?"/>
         <string id="unselected_perk_random_assignment_option_title" text="Zufällige Zuweisung nicht ausgewählter Talente"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Soll Hero's Path für nicht ausgewählte Talente in der Vorlage zufällig eine Auswahl treffen?"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Soll Hero's Path für nicht ausgewählte Talente in der Vorlage zufällig eine Auswahl treffen?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Alle Talente beim Anwenden der Vorlage zurücksetzen"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Wenn diese Option aktiviert ist, werden beim Klicken auf die Schaltfläche Vorlage anwenden im Charakterentwickler alle aktuell ausgewählten Talente zurückgesetzt, bevor die zugewiesene Vorlage angewendet wird. Dadurch kann die Vorlage bereits ausgewählte Talente ersetzen."/>
     </strings>

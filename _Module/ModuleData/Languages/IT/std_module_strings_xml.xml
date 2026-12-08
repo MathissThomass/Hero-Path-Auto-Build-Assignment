@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Hero's Path deve assegnare automaticamente i punti attributo agli eroi a cui hai assegnato un modello?"/>
         <string id="focus_automatic_assignment_option_hint" text="Hero's Path deve assegnare automaticamente i punti concentrazione agli eroi a cui hai assegnato un modello?"/>
         <string id="unselected_perk_random_assignment_option_title" text="Assegnazione casuale dei talenti non selezionati"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path deve scegliere casualmente un'opzione per i talenti non selezionati nel modello?"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path deve scegliere casualmente un'opzione per i talenti non selezionati nel modello?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Azzera tutti i talenti con Applica modello"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando è attiva, facendo clic su Applica modello nella schermata Sviluppatore del personaggio, tutti i talenti selezionati verranno azzerati prima di applicare il modello assegnato. In questo modo il modello può sostituire i talenti già selezionati."/>
     </strings>

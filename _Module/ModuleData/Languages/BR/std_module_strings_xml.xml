@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="O Hero's Path deve atribuir automaticamente pontos de atributo aos heróis para os quais você definiu um modelo?"/>
         <string id="focus_automatic_assignment_option_hint" text="O Hero's Path deve atribuir automaticamente pontos de foco aos heróis para os quais você definiu um modelo?"/>
         <string id="unselected_perk_random_assignment_option_title" text="Atribuição aleatória de vantagens não selecionadas"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="O Hero's Path deve escolher aleatoriamente uma opção para as vantagens não selecionadas no modelo?"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="O Hero's Path deve escolher aleatoriamente uma opção para as vantagens não selecionadas no modelo?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Redefinir todas as vantagens ao aplicar o modelo"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando ativado, clicar no botão Aplicar modelo na tela de desenvolvimento do personagem redefinirá todas as vantagens selecionadas antes de aplicar o modelo atribuído. Isso permite que o modelo substitua vantagens que já estavam selecionadas."/>
     </strings>

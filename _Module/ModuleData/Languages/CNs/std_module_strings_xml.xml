@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Hero's Path 是否应自动为已分配模板的英雄分配属性点？"/>
         <string id="focus_automatic_assignment_option_hint" text="Hero's Path 是否应自动为已分配模板的英雄分配专注点？"/>
         <string id="unselected_perk_random_assignment_option_title" text="随机分配未选择的技能特长"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path 是否应为模板中未选择的技能特长随机选择一个选项？"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path 是否应为模板中未选择的技能特长随机选择一个选项？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="应用模板时重置所有技能特长"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="启用后，在角色开发界面点击“应用模板”按钮时，会在应用已分配的模板之前重置所有当前已选择的技能特长。这样模板就可以替换之前已选择的技能特长。"/>
     </strings>
