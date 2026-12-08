@@ -60,7 +60,7 @@ public class TemplateManagerCharacter
         return 0f;
     }
 
-    // Priority range: -1 excludes the skill from focus and attribute assignment, 0 is neutral, 1 doubles its weight (weight is multiplied by 1 + priority).
+    // Priority range: -1 gives the skill a minimal weight, 0 is neutral, 1 multiplies its weight by 4 (see AutoAssign.CalculatePriorityFactor).
     public static float ClampSkillPriority(float skillPriority)
     {
         var rounded = MathF.Round(skillPriority, 1);
