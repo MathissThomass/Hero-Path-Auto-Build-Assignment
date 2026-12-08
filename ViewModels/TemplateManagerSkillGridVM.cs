@@ -230,21 +230,21 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     [DataSourceProperty] public string SkillPriorityValueText => $"{_skillPriorityValue}";
 
-    [DataSourceProperty] public string SaveText { get; set; } = new TextObject("{=bV75iwKa}Save").ToString();
+    [DataSourceProperty] public string SaveText { get; } = new TextObject("{=bV75iwKa}Save").ToString();
 
     [DataSourceProperty]
-    public string ClearAllPerksText { get; set; } = new TextObject("{=clear_all_perks_text}Clear all perks").ToString();
+    public string ClearAllPerksText { get; } = new TextObject("{=clear_all_perks_text}Clear all perks").ToString();
 
     [DataSourceProperty]
-    public string ClearAllSkillPerkText { get; set; } =
+    public string ClearAllSkillPerkText { get; } =
         new TextObject("{=clear_all_skill_perk_text}Clear this skill perks").ToString();
 
     [DataSourceProperty]
-    public string SetSkillPriorityText { get; set; } =
+    public string SetSkillPriorityText { get; } =
         new TextObject("{=set_skill_priority_text}Set the priority of this skill :").ToString();
 
     [DataSourceProperty]
-    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perks").ToString();
+    public string ImportPerkText { get; } = new TextObject("{=import_perk_text}Import perks").ToString();
 
     [DataSourceProperty]
     public string ImportPerkButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single

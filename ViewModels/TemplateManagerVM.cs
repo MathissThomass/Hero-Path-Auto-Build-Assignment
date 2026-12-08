@@ -338,9 +338,8 @@ public class TemplateManagerVM : ViewModel
 
     [DataSourceProperty] public TemplateListVM TemplateListVM => _templateListVM;
 
-    [DataSourceProperty]
-    public TemplateHeroSelectionPopupVM HeroSelectionPopupVm => _heroSelectionPopupVm;
+    [DataSourceProperty] public TemplateHeroSelectionPopupVM HeroSelectionPopupVm => _heroSelectionPopupVm;
 
     [DataSourceProperty]
-    public string TitleTemplateText { get; set; } = new TextObject("{=templates_title}Templates").ToString();
+    public string TitleTemplateText { get; } = new TextObject("{=templates_title}Templates").ToString();
 }

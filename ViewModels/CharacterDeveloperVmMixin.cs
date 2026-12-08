@@ -113,7 +113,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             ? null
             : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
     }
-    
+
     [DataSourceMethod]
     public void ExecuteOpenTemplateManager()
     {
@@ -203,7 +203,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     }
 
     [DataSourceProperty]
-    public string TitleTemplateText { get; set; } = new TextObject("{=templates_title}Templates").ToString();
+    public string TitleTemplateText { get; } = new TextObject("{=templates_title}Templates").ToString();
 
     [DataSourceProperty]
     public string ForceApplyTemplateText { get; set; } =
