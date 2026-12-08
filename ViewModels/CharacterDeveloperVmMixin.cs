@@ -79,7 +79,8 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         foreach (var template in templates)
         {
             _selectorTemplates.Add(template);
-            items.Add(new TextObject(template.Name));
+            // Template names are user input: passed as a variable so braces are not parsed as TextObject markup.
+            items.Add(new TextObject("{TEMPLATE_NAME}").SetTextVariable("TEMPLATE_NAME", template.Name));
         }
 
         var assignedTemplate = FindCurrentHeroTemplate();
