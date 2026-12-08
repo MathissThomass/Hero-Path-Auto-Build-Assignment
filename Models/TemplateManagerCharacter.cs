@@ -42,22 +42,16 @@ public class TemplateManagerCharacter
 
     public void SetSkillPriority(string skillId, float skillPriority)
     {
-        TemplateManagerCharacterSkill? result = SkillList.FirstOrDefault(obj => obj.StringId.Equals(skillId));
-        if (result != null)
+        var templateSkill = SkillList.FirstOrDefault(skillEntry => skillEntry.StringId == skillId);
+        if (templateSkill != null)
         {
-            result.SkillPriority = ClampSkillPriority(skillPriority);
+            templateSkill.SkillPriority = ClampSkillPriority(skillPriority);
         }
     }
 
     public float GetSkillPriority(SkillObject skill)
     {
-        TemplateManagerCharacterSkill? result = SkillList.FirstOrDefault((obj) => obj.StringId.Equals(skill.StringId));
-        if (result != null)
-        {
-            return result.SkillPriority;
-        }
-
-        return 0f;
+        return SkillList.FirstOrDefault(skillEntry => skillEntry.StringId == skill.StringId)?.SkillPriority ?? 0f;
     }
 
     // Priority range: -1 gives the skill a minimal weight, 0 is neutral, 1 multiplies its weight by 4 (see AutoAssign.CalculatePriorityFactor).
@@ -79,15 +73,9 @@ public class TemplateManagerCharacter
 
     public void ClearPerkSkill(SkillObject skill)
     {
-        List<TemplateManagerCharacterPerk> results =
-            PerkList.FindAll((obj) => obj.BelongToSkillStringId.Equals(skill.StringId));
-
-        if (!results.IsEmpty())
+        foreach (var perkEntry in PerkList.Where(perkEntry => perkEntry.BelongToSkillStringId == skill.StringId))
         {
-            foreach (TemplateManagerCharacterPerk perk in results)
-            {
-                perk.Enable = false;
-            }
+            perkEntry.Enable = false;
         }
     }
 
