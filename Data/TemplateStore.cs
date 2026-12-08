@@ -1,70 +1,69 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 
 namespace HeroPathAutoBuildAssignment.Data;
 
+/// <summary>
+/// In-memory copy of the saved templates used by automatic assignment. It is separate from the instances
+/// edited in the Template Manager screen: call <see cref="LoadFromDisk"/> after a save game is loaded
+/// or the screen is closed so that hero references stay valid.
+/// </summary>
 public sealed class TemplateStore
 {
-    private static readonly Lazy<TemplateStore> _lazy = new Lazy<TemplateStore>(() =>
-    {
-        var s = new TemplateStore();
-        s.LoadFromDisk();
-        return s;
-    });
+    private List<TemplateManagerCharacter>? _loadedTemplateList;
 
-    public static TemplateStore Instance => _lazy.Value;
-    public List<TemplateManagerCharacter> TemplateList { get; private set; }
+    public static TemplateStore Instance { get; } = new TemplateStore();
+
+    public List<TemplateManagerCharacter> TemplateList =>
+        _loadedTemplateList ??= TemplateSaveManager.LoadSavedTemplatesList();
 
     private TemplateStore()
     {
-        TemplateList = new List<TemplateManagerCharacter>();
     }
 
     public void LoadFromDisk()
     {
-        TemplateList = TemplateSaveManager.LoadSavedTemplatesList() ?? new List<TemplateManagerCharacter>();
-    }
-    
-    public void SaveTemplate(TemplateManagerCharacter template)
-    {
-        TemplateSaveManager.SaveTemplate(template);
-        template.UpdateSavedStateSnapshot();
+        _loadedTemplateList = TemplateSaveManager.LoadSavedTemplatesList();
     }
 
+    /// <summary>
+    /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
+    /// A hero belongs to at most one template.
+    /// </summary>
     public void AssignHeroToTemplate(Hero hero, TemplateManagerCharacter? targetTemplate)
     {
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
             return;
-        
-        // Find the template currently assigned to this hero.
-        TemplateManagerCharacter? heroAssignedTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
-        // Nothing to change.
-        if (heroAssignedTemplate == targetTemplate)
+        var previousTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
+
+        if (previousTemplate == targetTemplate)
             return;
 
-        // Remove the hero from the previous template and save it.
-        if (heroAssignedTemplate != null)
+        if (previousTemplate != null)
         {
-            heroAssignedTemplate.HeroList.RemoveAll(assigned =>
-                assigned != null && assigned.StringId == hero.StringId);
+            previousTemplate.HeroList.RemoveAll(assignedHero => assignedHero == hero);
 
-            SaveTemplate(heroAssignedTemplate);
+            TemplateSaveManager.SaveTemplate(previousTemplate);
         }
 
-        // Assign the hero to the new template, if one was selected.
         if (targetTemplate != null)
         {
-            if (!targetTemplate.HeroList.Exists(assigned =>
-                    assigned != null && assigned.StringId == hero.StringId))
+            if (!targetTemplate.HeroList.Contains(hero))
             {
                 targetTemplate.HeroList.Add(hero);
             }
 
-            SaveTemplate(targetTemplate);
+            TemplateSaveManager.SaveTemplate(targetTemplate);
+            EducationAutoResolver.ResolvePendingNotification(hero);
         }
+    }
+
+    public void UnassignHero(Hero hero)
+    {
+        AssignHeroToTemplate(hero, null);
     }
 }

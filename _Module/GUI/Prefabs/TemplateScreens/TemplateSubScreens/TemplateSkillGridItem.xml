@@ -16,11 +16,11 @@
         <Constant Name="SkillIconShadow.Height" BooleanCheck="*HasExtraSkills" OnTrue="80" OnFalse="94"/>
         <Constant Name="SkillIconShadow.MarginLeft" BooleanCheck="*HasExtraSkills" OnTrue="5" OnFalse="0"/>
 
-        <Constant Name="ImportantSkill.MarginBottom" BooleanCheck="*HasExtraSkills" OnTrue="36" OnFalse="46"/>
+        <Constant Name="SkillPriorityText.MarginBottom" BooleanCheck="*HasExtraSkills" OnTrue="36" OnFalse="46"/>
     </Constants>
 
     <Window>
-        <SkillGridItemButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!CharacterDeveloper.SkillButtonBackground.Width" SuggestedHeight="!CharacterDeveloper.SkillButtonBackground.Height" VerticalAlignment="Top" CanLearnBrush="CharacterDeveloper.SkillButtonBackground" CannotLearnBrush="CharacterDeveloper.SkillButtonBackground.CannotLearn" Command.Click="ExecuteInspect" IsSelected="@IsInspected" Command.AlternateClick="ExecuteShowSkillConcept" CanLearnSkill="@CanLearnSkill">
+        <SkillGridItemButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!CharacterDeveloper.SkillButtonBackground.Width" SuggestedHeight="!CharacterDeveloper.SkillButtonBackground.Height" VerticalAlignment="Top" CanLearnBrush="CharacterDeveloper.SkillButtonBackground" CannotLearnBrush="CharacterDeveloper.SkillButtonBackground.CannotLearn" Command.Click="ExecuteInspect" IsSelected="@IsInspected" CanLearnSkill="@CanLearnSkill">
             <Children>
                 <TextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="!NameText.Height" VerticalAlignment="Top" MarginLeft="10" Brush="CharacterDeveloper.GridSkillName.Text" IsEnabled="@CanLearnSkill" Text="@NameText" DoNotAcceptEvents="true"/>
                 <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="!SkillIconShadow.Width" SuggestedHeight="!SkillIconShadow.Height" HorizontalAlignment="Left" MarginLeft="!SkillIconShadow.MarginLeft" MarginTop="28" Sprite="CharacterDeveloper\skills_icon_shadow" IsDisabled="true">
@@ -29,7 +29,7 @@
                     </Children>
                 </Widget>
 
-                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="80" SuggestedHeight="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" MarginLeft="82" MarginBottom="!ImportantSkill.MarginBottom" Brush="CharacterDeveloper.GridSkillLevel.Text" Text="@SkillPriorityText" DoNotAcceptEvents="true" IsVisible="@HasSkillPriority"/>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="80" SuggestedHeight="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" MarginLeft="82" MarginBottom="!SkillPriorityText.MarginBottom" Brush="CharacterDeveloper.GridSkillLevel.Text" Text="@SkillPriorityText" DoNotAcceptEvents="true" IsVisible="@HasSkillPriority"/>
 
                 <ValueBasedVisibilityWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="33" SuggestedHeight="36" IndexToBeVisible="0" WatchType="BiggerThan" IndexToWatch="@NumOfUnopenedPerks" HorizontalAlignment="Right" VerticalAlignment="Top" PositionYOffset="-4" IsEnabled="false">
                     <Children>

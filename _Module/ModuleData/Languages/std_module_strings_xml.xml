@@ -14,6 +14,7 @@
         <string id="create_new_text" text="Create New" />
         <string id="duplicate_current_template_text" text="Duplicate current template" />
         <string id="rename_current_template_text" text="Rename current template" />
+        <string id="template_name_already_exists" text="Name already exists" />
         <string id="assign_to_hero_text" text="Assign to hero" />
         <string id="new_created_template_text" text="New created template" />
         <string id="new_template_inquiry_title" text="Enter the template name" />
@@ -22,9 +23,15 @@
         <string id="delete_template_inquiry_text" text="Are you sure you want to delete the current template?" />
         <string id="unsaved_inquiry_title" text="There is some unsaved template" />
         <string id="unsaved_inquiry_text" text="Are you sure you want to continue?" />
+        <string id="unsaved_inquiry_continue_text" text="Continue" />
+        <string id="hero_template_text" text="Template: {TEMPLATE}" />
+        <string id="hero_template_none" text="No template assigned" />
+        <string id="hero_skill_level_focus" text="Level: {LEVEL}{newline}Focus: {FOCUS}/{MAX}" />
+        <string id="duplicate_template_name" text="Duplicate {TEMPLATE_NAME}" />
         <string id="templates_force_apply" text="Apply Template" />
         <string id="templates_force_apply_hint" text="Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM." />
         <string id="hero_info_text" text="Level {LEVEL} - Age {AGE}" />
+        <string id="education_advice_log" text="Education advice for {CHILD_NAME}: {TITLES}." />
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Attributes automatic assignment" />

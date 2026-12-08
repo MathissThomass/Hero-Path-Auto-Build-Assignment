@@ -2,7 +2,7 @@
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 
-namespace HeroPathAutoBuildAssignment.Models;
+namespace HeroPathAutoBuildAssignment.AutoAssignment;
 
 public interface IAutoAssignTarget
 {
@@ -13,12 +13,15 @@ public interface IAutoAssignTarget
 
     int GetAttributeValue(CharacterAttribute attribute);
     int GetFocus(SkillObject skill);
+    // Selected state: includes perks picked in the Character Developer but not yet applied to the hero.
     bool GetPerkValue(PerkObject perk);
+    // Applied state: only perks already owned by the hero.
+    bool IsPerkApplied(PerkObject perk);
     IReadOnlyPropertyOwner<CharacterAttribute> GetCharacterAttributes();
 
     bool CanAddFocusToSkill(SkillObject skill);
 
-    void AddAttribute(CharacterAttribute attribute, int amount);
-    void AddFocus(SkillObject skill, int amount);
+    void AddAttributePoint(CharacterAttribute attribute);
+    void AddFocusPoint(SkillObject skill);
     void AddPerk(PerkObject perk);
 }

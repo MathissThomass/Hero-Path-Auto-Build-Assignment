@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -9,9 +10,10 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillVM : ViewModel
 {
+    public SkillObject Skill { get; }
+    
     private string _nameText;
     private string _skillId;
-    private readonly SkillObject _skillObject;
     private MBBindingList<TemplateManagerPerkVM> _perks;
     private TemplateManagerCharacter _template;
     private bool _isInspected;
@@ -22,224 +24,50 @@ public class TemplateManagerSkillVM : ViewModel
     private int _maxLevel;
     private float _skillPriority;
     private int _numOfUnopenedPerks;
-    Action<TemplateManagerSkillVM> onSkillSelection;
-
+    private readonly Action<TemplateManagerSkillVM> _onSkillSelection;
 
     public TemplateManagerSkillVM(SkillObject skillObject, TemplateManagerCharacter template, float skillPriority,
-        Action<TemplateManagerSkillVM> onSkillSelection) 
+        Action<TemplateManagerSkillVM> onSkillSelection)
     {
         _perks = new MBBindingList<TemplateManagerPerkVM>();
-        _skillObject = skillObject;
+        _template = template;
+        _onSkillSelection = onSkillSelection;
+        Skill = skillObject;
         _skillPriority = TemplateManagerCharacter.ClampSkillPriority(skillPriority);
         SkillId = skillObject.StringId;
         NameText = skillObject.Name.ToString();
-        FillHeroData(template);
-        this.onSkillSelection = onSkillSelection;
+        InitializeFromTemplate();
+        RefreshPerks();
         RefreshNumOfUnopenedPerks();
     }
-
-    public SkillObject Skill
+    
+    private void InitializeFromTemplate()
     {
-        get { return _skillObject; }
-    }
-
-    public void FillHeroData(TemplateManagerCharacter template)
-    {
-        _template = template;
-        LearningRate = 0;
+        var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
         CanLearnSkill = true;
-        _fullLearningRateLevel = 330;
-        Level = 330;
-        MaxLevel = 330;
-        SkillPriority = _skillPriority;
-
-        RefreshPerks();
-    }
-
-    [DataSourceProperty]
-    public MBBindingList<TemplateManagerPerkVM> Perks
-    {
-        get { return _perks; }
-        set
-        {
-            if (value != _perks)
-            {
-                _perks = value;
-                OnPropertyChangedWithValue(value, "Perks");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int FullLearningRateLevel
-    {
-        get { return _fullLearningRateLevel; }
-        set
-        {
-            if (value != _fullLearningRateLevel)
-            {
-                _fullLearningRateLevel = value;
-                OnPropertyChangedWithValue(value, "FullLearningRateLevel");
-            }
-        }
-    }
-
-
-    [DataSourceProperty]
-    public bool CanLearnSkill
-    {
-        get { return _canLearnSkill; }
-        set
-        {
-            if (value != _canLearnSkill)
-            {
-                _canLearnSkill = value;
-                OnPropertyChangedWithValue(value, "CanLearnSkill");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public float LearningRate
-    {
-        get { return _learningRate; }
-        set
-        {
-            if (value != _learningRate)
-            {
-                _learningRate = value;
-                OnPropertyChangedWithValue(value, "LearningRate");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public bool IsInspected
-    {
-        get { return _isInspected; }
-        set
-        {
-            if (value != _isInspected)
-            {
-                _isInspected = value;
-                OnPropertyChangedWithValue(value, "IsInspected");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string NameText
-    {
-        get { return _nameText; }
-        set
-        {
-            if (value != _nameText)
-            {
-                _nameText = value;
-                OnPropertyChangedWithValue(value, "NameText");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string SkillId
-    {
-        get { return _skillId; }
-        set
-        {
-            if (value != _skillId)
-            {
-                _skillId = value;
-                OnPropertyChangedWithValue(value, "SkillId");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int Level
-    {
-        get { return _level; }
-        set
-        {
-            if (value != _level)
-            {
-                _level = value;
-                OnPropertyChangedWithValue(value, "Level");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int MaxLevel
-    {
-        get { return _maxLevel; }
-        set
-        {
-            if (value != _maxLevel)
-            {
-                _maxLevel = value;
-                OnPropertyChangedWithValue(value, "MaxLevel");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public float SkillPriority
-    {
-        get { return _skillPriority; }
-        set
-        {
-            var roundedValue = TemplateManagerCharacter.ClampSkillPriority(value);
-            if (roundedValue != _skillPriority)
-            {
-                _skillPriority = roundedValue;
-                OnPropertyChangedWithValue(roundedValue, "SkillPriority");
-                OnPropertyChanged("SkillPriorityText");
-                OnPropertyChanged("HasSkillPriority");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string SkillPriorityText
-    {
-        get { return _skillPriority.ToString("0.##"); }
-    }
-
-    [DataSourceProperty]
-    public bool HasSkillPriority
-    {
-        get { return _skillPriority != 0f; }
+        FullLearningRateLevel  = maxSkillLevel;
+        Level = maxSkillLevel;
+        MaxLevel = maxSkillLevel;
     }
     
-    [DataSourceProperty]
-    public int NumOfUnopenedPerks
+    public void RefreshSkillPerksState()
     {
-        get
+        foreach (var perkVM in Perks)
         {
-            return _numOfUnopenedPerks;
+            perkVM.RefreshState();
         }
-        set
-        {
-            if (value != _numOfUnopenedPerks)
-            {
-                _numOfUnopenedPerks = value;
-                OnPropertyChangedWithValue(value, "NumOfUnopenedPerks");
-            }
-        }
+        RefreshNumOfUnopenedPerks();
     }
 
     private void ExecuteInspect()
     {
         IsInspected = true;
-        onSkillSelection(this);
+        _onSkillSelection(this);
     }
-
 
     private void RefreshPerks()
     {
         Perks.Clear();
-        PerkObject? perkAlternative = null;
 
         var listPerks = PerkObject.All
             .Where(p => p.Skill == Skill)
@@ -270,7 +98,9 @@ public class TemplateManagerSkillVM : ViewModel
         int num = 0;
         foreach (var perkVM in Perks)
         {
-            if (perkVM.CurrentState == TemplateManagerPerkVM.PerkStates.EarnedButNotSelected && (perkVM.AlternativeType == 1 || perkVM.AlternativeType == 0))
+            // A pair of alternative perks is counted once, through its first perk.
+            if (perkVM.CurrentState == TemplateManagerPerkVM.PerkStates.EarnedButNotSelected &&
+                perkVM.AlternativeType != (int)TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative)
             {
                 num++;
             }
@@ -303,18 +133,171 @@ public class TemplateManagerSkillVM : ViewModel
         }
     }
 
-    public void RefreshSkillPerksState()
-    {
-        foreach (var perkVM in Perks)
-        {
-            perkVM.RefreshState();
-        }
-        RefreshNumOfUnopenedPerks();
-    }
-
     private bool IsPerkSelected(PerkObject perk)
     {
         return _template.GetPerkValue(perk);
     }
     
+    [DataSourceProperty]
+    public MBBindingList<TemplateManagerPerkVM> Perks
+    {
+        get => _perks;
+        set
+        {
+            if (value != _perks)
+            {
+                _perks = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int FullLearningRateLevel
+    {
+        get => _fullLearningRateLevel;
+        set
+        {
+            if (value != _fullLearningRateLevel)
+            {
+                _fullLearningRateLevel = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public bool CanLearnSkill
+    {
+        get => _canLearnSkill;
+        set
+        {
+            if (value != _canLearnSkill)
+            {
+                _canLearnSkill = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public float LearningRate
+    {
+        get => _learningRate;
+        set
+        {
+            if (value != _learningRate)
+            {
+                _learningRate = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public bool IsInspected
+    {
+        get => _isInspected;
+        set
+        {
+            if (value != _isInspected)
+            {
+                _isInspected = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string NameText
+    {
+        get => _nameText;
+        set
+        {
+            if (value != _nameText)
+            {
+                _nameText = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string SkillId
+    {
+        get => _skillId;
+        set
+        {
+            if (value != _skillId)
+            {
+                _skillId = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int Level
+    {
+        get => _level;
+        set
+        {
+            if (value != _level)
+            {
+                _level = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public int MaxLevel
+    {
+        get => _maxLevel;
+        set
+        {
+            if (value != _maxLevel)
+            {
+                _maxLevel = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public float SkillPriority
+    {
+        get => _skillPriority;
+        set
+        {
+            var roundedValue = TemplateManagerCharacter.ClampSkillPriority(value);
+            if (roundedValue != _skillPriority)
+            {
+                _skillPriority = roundedValue;
+                OnPropertyChangedWithValue(roundedValue);
+                OnPropertyChanged(nameof(SkillPriorityText));
+                OnPropertyChanged(nameof(HasSkillPriority));
+            }
+        }
+    }
+
+    [DataSourceProperty]
+    public string SkillPriorityText => _skillPriority.ToString("0.##");
+
+    [DataSourceProperty]
+    public bool HasSkillPriority => _skillPriority != 0f;
+
+    [DataSourceProperty]
+    public int NumOfUnopenedPerks
+    {
+        get => _numOfUnopenedPerks;
+        set
+        {
+            if (value != _numOfUnopenedPerks)
+            {
+                _numOfUnopenedPerks = value;
+                OnPropertyChangedWithValue(value);
+            }
+        }
+    }
 }

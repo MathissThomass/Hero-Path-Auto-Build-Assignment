@@ -12,7 +12,7 @@ public class TemplateSkillOverviewVM : ViewModel
     private readonly bool _hasValue;
     private readonly Func<string>? _extraHintProvider;
     private string _skillId;
-    private SkillObject _skill;
+    private readonly SkillObject _skill;
     private BasicTooltipViewModel _hint;
 
     
@@ -56,13 +56,13 @@ public class TemplateSkillOverviewVM : ViewModel
     [DataSourceProperty]
     public string SkillId
     {
-        get { return _skillId; }
+        get => _skillId;
         set
         {
             if (value != _skillId)
             {
                 _skillId = value;
-                OnPropertyChangedWithValue(value, "SkillId");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -70,13 +70,13 @@ public class TemplateSkillOverviewVM : ViewModel
     [DataSourceProperty]
     public BasicTooltipViewModel Hint
     {
-        get { return _hint; }
+        get => _hint;
         set
         {
             if (value != _hint)
             {
                 _hint = value;
-                OnPropertyChangedWithValue(value, "Hint");
+                OnPropertyChangedWithValue(value);
             }
         }
     }

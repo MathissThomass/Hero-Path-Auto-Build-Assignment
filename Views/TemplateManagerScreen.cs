@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using HeroPathAutoBuildAssignment.Behaviors;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.HarmonyPatches;
-using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
-using HeroPathAutoBuildAssignment.Utils;
 using HeroPathAutoBuildAssignment.ViewModels;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Engine.GauntletUI;
 using TaleWorlds.InputSystem;
@@ -17,23 +16,16 @@ using TaleWorlds.TwoDimension;
 namespace HeroPathAutoBuildAssignment.Views;
 
 [GameStateScreen(typeof(TemplateManagerState))]
-public class TemplateManagerScreen : ScreenBase, IGameStateListener
+public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGameStateListener
 {
+    private static readonly string[] SpriteCategoryNames =
+        ["ui_clan", "ui_town_management", "ui_partyscreen", "ui_naval_character_developer"];
+
+    private readonly List<SpriteCategory> _spriteCategoriesLoadedByScreen = new();
     private TemplateManagerVM? _dataSource;
     private GauntletLayer? _layer;
-    private TemplateManagerState _templateManagerState;
-    private SpriteCategory _clanCategory;
-    private SpriteCategory? _navalCategory;
-    private SpriteCategory _townManagementCategory;
-    private SpriteCategory _partyCategory;
-    public TemplateStore TemplateStore { get; set; }
+    private GauntletMovieIdentifier? _movie;
     private bool _wasInquiryActive;
-
-
-    public TemplateManagerScreen(TemplateManagerState state)
-    {
-        _templateManagerState = state;
-    }
 
     protected override void OnFrameTick(float dt)
     {
@@ -46,25 +38,19 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
 
         bool isInquiryActive = InformationManager.IsAnyInquiryActive();
 
-        if (_layer.IsFocusedOnInput())
+        // Keys are also ignored for one frame after an inquiry closes, so the key that closed it does not trigger a screen action.
+        if (_layer.IsFocusedOnInput() || isInquiryActive || _wasInquiryActive)
         {
             _wasInquiryActive = isInquiryActive;
             return;
         }
-        
-        if (isInquiryActive || _wasInquiryActive)
-        {
-            _wasInquiryActive = isInquiryActive;
-            return;
-        }
-        
+
         _wasInquiryActive = false;
 
-        if (Input.IsKeyReleased(InputKey.Delete))
+        if (Input.IsKeyReleased(InputKey.Delete) && _dataSource.TemplateListVM.HasTemplates)
         {
             _dataSource.ExecuteDeleteSelectedTemplate();
         }
-        
 
         if (Input.IsKeyReleased(InputKey.Escape))
         {
@@ -77,78 +63,96 @@ public class TemplateManagerScreen : ScreenBase, IGameStateListener
         }
     }
 
+    void IGameStateListener.OnInitialize()
+    {
+        ShowSkillLimitCompatibilityPatch.OnTemplateManagerOpened();
+    }
+
     void IGameStateListener.OnActivate()
     {
-        
-        SpriteData spriteData = UIResourceManager.SpriteData;
-        TwoDimensionEngineResourceContext resourceContext = UIResourceManager.ResourceContext;
-        ResourceDepot uIResourceDepot = UIResourceManager.ResourceDepot;
-
-        _clanCategory = spriteData.SpriteCategories["ui_clan"];
-        _townManagementCategory = spriteData.SpriteCategories["ui_town_management"];
-        _partyCategory = spriteData.SpriteCategories["ui_partyscreen"];
-        _clanCategory.Load(resourceContext, uIResourceDepot);
-        _townManagementCategory.Load(resourceContext, uIResourceDepot);
-        _partyCategory.Load(resourceContext, uIResourceDepot);
-
-        if (spriteData.SpriteCategories.TryGetValue("ui_naval_character_developer", out var navalCategory))
+        foreach (string categoryName in SpriteCategoryNames)
         {
-            _navalCategory = navalCategory;
-            _navalCategory.Load(resourceContext, uIResourceDepot);
+            LoadSpriteCategory(categoryName);
         }
 
         _layer = new GauntletLayer("TemplateManagerLayer", 11, true);
-
-        _dataSource = new TemplateManagerVM(_templateManagerState);
-        _layer.LoadMovie("TemplateManagerScreen", _dataSource);
-        _layer.InputRestrictions.SetInputRestrictions(true, InputUsageMask.All);
+        _dataSource = new TemplateManagerVM(state);
+        _movie = _layer.LoadMovie("TemplateManagerScreen", _dataSource);
+        _layer.InputRestrictions.SetInputRestrictions();
         ScreenManager.TrySetFocus(_layer);
         AddLayer(_layer);
     }
 
     void IGameStateListener.OnDeactivate()
     {
-        HashSet<string> heroesAssignedAtOpen = _dataSource?.HeroesAssignedAtOpen;
-        _layer.InputRestrictions.ResetInputRestrictions();
-        RemoveLayer(_layer);
-        _dataSource = null;
-        TemplateStore.Instance.LoadFromDisk();
-        CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
-    }
+        var heroesAssignedAtOpen = _dataSource?.HeroesAssignedAtOpen;
 
-    private static void CatchUpHeroesSavedDuringSession(HashSet<string> heroesAssignedAtOpen)
-    {
-        var alreadyAssigned = heroesAssignedAtOpen ?? new HashSet<string>();
-        var processedHeroIds = new HashSet<string>();
-        foreach (var template in TemplateStore.Instance.TemplateList)
+        if (_layer != null)
         {
-            if (template?.HeroList == null)
+            _layer.InputRestrictions.ResetInputRestrictions();
+            if (_movie != null)
             {
-                continue;
+                _layer.ReleaseMovie(_movie);
             }
 
-            foreach (var hero in template.HeroList)
-            {
-                if (hero == null || string.IsNullOrEmpty(hero.StringId) ||
-                    !processedHeroIds.Add(hero.StringId) ||
-                    alreadyAssigned.Contains(hero.StringId))
-                {
-                    continue;
-                }
-
-                var target = new HeroAutoAssignTarget(hero);
-                AutoAssign.CatchUpAssignedHero(target, template);
-            }
+            RemoveLayer(_layer);
         }
-    }
 
-    void IGameStateListener.OnInitialize()
-    {
-        ShowSkillLimitCompatibilityPatch.OnTemplateManagerOpened();
+        _dataSource?.OnFinalize();
+        _dataSource = null;
+        _layer = null;
+        _movie = null;
+        UnloadSpriteCategories();
+
+        TemplateStore.Instance.LoadFromDisk();
+        if (heroesAssignedAtOpen != null)
+        {
+            CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
+        }
     }
 
     void IGameStateListener.OnFinalize()
     {
         ShowSkillLimitCompatibilityPatch.OnTemplateManagerClosed();
+    }
+
+    private void LoadSpriteCategory(string categoryName)
+    {
+        if (!UIResourceManager.SpriteData.SpriteCategories.TryGetValue(categoryName, out var spriteCategory)
+            || spriteCategory.IsLoaded)
+        {
+            return;
+        }
+
+        spriteCategory.Load(UIResourceManager.ResourceContext, UIResourceManager.ResourceDepot);
+        _spriteCategoriesLoadedByScreen.Add(spriteCategory);
+    }
+
+    private void UnloadSpriteCategories()
+    {
+        foreach (var spriteCategory in _spriteCategoriesLoadedByScreen)
+        {
+            spriteCategory.Unload();
+        }
+
+        _spriteCategoriesLoadedByScreen.Clear();
+    }
+
+    private static void CatchUpHeroesSavedDuringSession(HashSet<Hero> heroesAssignedAtOpen)
+    {
+        var processedHeroes = new HashSet<Hero>();
+        foreach (var template in TemplateStore.Instance.TemplateList)
+        {
+            foreach (var hero in template.HeroList)
+            {
+                if (!processedHeroes.Add(hero) || heroesAssignedAtOpen.Contains(hero))
+                {
+                    continue;
+                }
+
+                AutoAssign.CatchUpAssignedHero(new HeroAutoAssignTarget(hero), template);
+                EducationAutoResolver.ResolvePendingNotification(hero);
+            }
+        }
     }
 }

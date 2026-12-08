@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Polski"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Szablony"/>
+        <string id="set_skill_priority_text" text="Ustaw priorytet tej umiejętności:"/>
+        <string id="import_perk_text" text="Importuj atuty"/>
+        <string id="clear_all_perks_text" text="Wyczyść wszystkie atuty"/>
+        <string id="clear_all_skill_perk_text" text="Wyczyść atuty tej umiejętności"/>
+        <string id="template_list_title" text="Lista szablonów"/>
+        <string id="delete_current_text" text="Usuń bieżący"/>
+        <string id="create_new_text" text="Utwórz nowy"/>
+        <string id="duplicate_current_template_text" text="Duplikuj bieżący szablon"/>
+        <string id="rename_current_template_text" text="Zmień nazwę bieżącego szablonu"/>
+        <string id="template_name_already_exists" text="Ta nazwa już istnieje"/>
+        <string id="assign_to_hero_text" text="Przypisz bohaterowi"/>
+        <string id="new_created_template_text" text="Utworzono nowy szablon"/>
+        <string id="new_template_inquiry_title" text="Wprowadź nazwę szablonu"/>
+        <string id="new_template_inquiry_text" text="Nazwa nowego szablonu:"/>
+        <string id="delete_template_inquiry_title" text="Usuń bieżący szablon"/>
+        <string id="delete_template_inquiry_text" text="Czy na pewno chcesz usunąć bieżący szablon?"/>
+        <string id="unsaved_inquiry_title" text="Istnieje niezapisany szablon"/>
+        <string id="unsaved_inquiry_text" text="Czy na pewno chcesz kontynuować?"/>
+        <string id="unsaved_inquiry_continue_text" text="Kontynuuj"/>
+        <string id="hero_template_text" text="Szablon: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Nie przypisano szablonu"/>
+        <string id="hero_skill_level_focus" text="Poziom: {LEVEL}{newline}Skupienie: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="Duplikuj {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="Zastosuj szablon"/>
+        <string id="templates_force_apply_hint" text="Zastosowuje szablon przypisany bohaterowi, automatycznie przydzielając dostępne punkty atrybutów, punkty skupienia i atuty.{newline}Istniejące przypisania nie zostaną zmienione, chyba że włączono opcję resetowania wszystkich atutów podczas używania tego przycisku.{newline}Użyj tego przycisku, jeśli automatyczne przydzielanie przestanie działać, po zresetowaniu atrybutów, punktów skupienia lub atutów innym modem albo aby zresetować atuty zgodnie z włączonymi opcjami MCM."/>
+        <string id="hero_info_text" text="Poziom {LEVEL} - Wiek {AGE}"/>
+        <string id="education_advice_log" text="Porady dotyczące wychowania dla {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Automatyczne przydzielanie atrybutów"/>
+        <string id="focus_automatic_assignment_option_title" text="Automatyczne przydzielanie punktów skupienia"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Czy Hero's Path ma automatycznie przydzielać punkty atrybutów bohaterom, którym przypisano szablon?"/>
+        <string id="focus_automatic_assignment_option_hint" text="Czy Hero's Path ma automatycznie przydzielać punkty skupienia bohaterom, którym przypisano szablon?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Losowe przydzielanie niewybranych atutów"/>
+        <string id="unassigned_perk_random_assignment_option_hint" text="Czy Hero's Path ma losowo wybierać atuty dla niewybranych opcji w szablonie?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Resetuj wszystkie atuty podczas stosowania szablonu"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Po włączeniu tej opcji kliknięcie przycisku Zastosuj szablon na ekranie rozwoju postaci zresetuje wszystkie aktualnie wybrane atuty przed zastosowaniem przypisanego szablonu. Dzięki temu szablon może zastąpić wcześniej wybrane atuty."/>
+    </strings>
+</base>

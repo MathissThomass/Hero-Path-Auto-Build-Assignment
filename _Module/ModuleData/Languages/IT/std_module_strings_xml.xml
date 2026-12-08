@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Italiano"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Modelli"/>
+        <string id="set_skill_priority_text" text="Imposta la priorità di questa abilità:"/>
+        <string id="import_perk_text" text="Importa talenti"/>
+        <string id="clear_all_perks_text" text="Rimuovi tutti i talenti"/>
+        <string id="clear_all_skill_perk_text" text="Rimuovi i talenti di questa abilità"/>
+        <string id="template_list_title" text="Elenco dei modelli"/>
+        <string id="delete_current_text" text="Elimina quello attuale"/>
+        <string id="create_new_text" text="Crea nuovo"/>
+        <string id="duplicate_current_template_text" text="Duplica il modello attuale"/>
+        <string id="rename_current_template_text" text="Rinomina il modello attuale"/>
+        <string id="template_name_already_exists" text="Il nome esiste già"/>
+        <string id="assign_to_hero_text" text="Assegna all'eroe"/>
+        <string id="new_created_template_text" text="Nuovo modello creato"/>
+        <string id="new_template_inquiry_title" text="Inserisci il nome del modello"/>
+        <string id="new_template_inquiry_text" text="Nome del nuovo modello:"/>
+        <string id="delete_template_inquiry_title" text="Elimina il modello attuale"/>
+        <string id="delete_template_inquiry_text" text="Vuoi davvero eliminare il modello attuale?"/>
+        <string id="unsaved_inquiry_title" text="È presente un modello non salvato"/>
+        <string id="unsaved_inquiry_text" text="Vuoi davvero continuare?"/>
+        <string id="unsaved_inquiry_continue_text" text="Continua"/>
+        <string id="hero_template_text" text="Modello: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Nessun modello assegnato"/>
+        <string id="hero_skill_level_focus" text="Livello: {LEVEL}{newline}Concentrazione: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="Duplica {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="Applica modello"/>
+        <string id="templates_force_apply_hint" text="Applica il modello assegnato all'eroe distribuendo automaticamente i punti attributo, i punti concentrazione e i talenti disponibili.{newline}Le assegnazioni esistenti non verranno modificate, a meno che non sia attiva l'opzione per azzerare tutti i talenti quando si usa questo pulsante.{newline}Usa questo pulsante se l'assegnazione automatica smette di funzionare, dopo aver azzerato attributi, punti concentrazione o talenti con un'altra mod, oppure per azzerare i talenti in base alle opzioni MCM attivate."/>
+        <string id="hero_info_text" text="Livello {LEVEL} - Età {AGE}"/>
+        <string id="education_advice_log" text="Consigli sull'educazione per {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Assegnazione automatica degli attributi"/>
+        <string id="focus_automatic_assignment_option_title" text="Assegnazione automatica della concentrazione"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Hero's Path deve assegnare automaticamente i punti attributo agli eroi a cui hai assegnato un modello?"/>
+        <string id="focus_automatic_assignment_option_hint" text="Hero's Path deve assegnare automaticamente i punti concentrazione agli eroi a cui hai assegnato un modello?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Assegnazione casuale dei talenti non selezionati"/>
+        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path deve scegliere casualmente un'opzione per i talenti non selezionati nel modello?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Azzera tutti i talenti con Applica modello"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Quando è attiva, facendo clic su Applica modello nella schermata Sviluppatore del personaggio, tutti i talenti selezionati verranno azzerati prima di applicare il modello assegnato. In questo modo il modello può sostituire i talenti già selezionati."/>
+    </strings>
+</base>

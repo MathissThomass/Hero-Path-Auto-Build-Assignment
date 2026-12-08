@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Utils;
-using Newtonsoft.Json;
-using TaleWorlds.CampaignSystem;
-using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -13,18 +10,18 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListVM : ViewModel
 {
-    public List<TemplateManagerCharacter> _templateManagerCharacterList;
-    MBBindingList<TemplateListItemVM> _listItemVm;
-    TemplateListItemVM _currentTemplateListItemVM;
-    Action<TemplateManagerCharacter, int> _onTemplateSelectedChanged;
-    private Action<TemplateManagerCharacter> _onCreateNewTemplate;
-    private Action<TemplateManagerCharacter> _onDeleteTemplate;
-    private Action<TemplateListItemVM> _onOpenHeroListToAssign;
-    private Action<int, int> _onTemplateMoved;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
+    private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private readonly Action<TemplateManagerCharacter> _onTemplateSelectedChanged;
+    private readonly Action<TemplateManagerCharacter> _onCreateNewTemplate;
+    private readonly Action<TemplateManagerCharacter> _onDeleteTemplate;
+    private readonly Action<TemplateListItemVM> _onOpenHeroListToAssign;
+    private readonly Action<int, int> _onTemplateMoved;
+    private MBBindingList<TemplateListItemVM> _listItemVm;
+    private TemplateListItemVM _currentTemplateListItemVM;
 
     public TemplateListVM(List<TemplateManagerCharacter> templateManagerCharacterList,
-        Action<TemplateManagerCharacter, int> onTemplateSelectedChanged,
+        Action<TemplateManagerCharacter> onTemplateSelectedChanged,
         Action<TemplateManagerCharacter> onCreateNewTemplate,
         Action<TemplateManagerCharacter> onDeleteTemplate,
         TemplateHeroSelectionPopupVM heroSelectionPopupVm,
@@ -65,30 +62,18 @@ public class TemplateListVM : ViewModel
             _heroSelectionPopupVm.RefreshItemListForTemplate(_templateManagerCharacterList);
         }
 
-        OnPropertyChanged("ListItemVM");
+        OnPropertyChanged(nameof(ListItemVM));
+        OnPropertyChanged(nameof(HasTemplates));
     }
 
     public void ExecuteDeleteCurrent()
     {
-        string deleteTemplateInquiryTitle =
-            new TextObject("{=delete_template_inquiry_title}Delete current template").ToString();
-        string deleteTemplateInquiryText =
+        TemplateConfirmInquiry.Show(
+            new TextObject("{=delete_template_inquiry_title}Delete current template").ToString(),
             new TextObject("{=delete_template_inquiry_text}Are you sure you want to delete the current template?")
-                .ToString();
-        string deleteBtnText = new TextObject("{=deletekey}Delete").ToString();
-        string cancelBtnText = new TextObject("{=3CpNUnVl}Cancel").ToString();
-
-        var inquiry = new InquiryData(
-            titleText: deleteTemplateInquiryTitle,
-            text: deleteTemplateInquiryText,
-            isAffirmativeOptionShown: true,
-            isNegativeOptionShown: true,
-            affirmativeText: deleteBtnText,
-            negativeText: cancelBtnText,
-            affirmativeAction: OnDeleteCurrentTemplate,
-            negativeAction: InformationManager.HideInquiry
-        );
-        InformationManager.ShowInquiry(inquiry);
+                .ToString(),
+            new TextObject("{=deletekey}Delete").ToString(),
+            OnDeleteCurrentTemplate);
     }
 
     private void ExecuteCreateNew()
@@ -99,7 +84,6 @@ public class TemplateListVM : ViewModel
         {
             Name = GenerateUniqueName(newCreatedTemplateText)
         };
-        newTemplate.CreateNewTemplate();
         _templateManagerCharacterList.Add(newTemplate);
         var index = _templateManagerCharacterList.Count - 1;
         RefreshTemplateList(index);
@@ -108,92 +92,70 @@ public class TemplateListVM : ViewModel
 
     private void ExecuteDuplicateCurrentTemplate()
     {
-        var original = _currentTemplateListItemVM._templateManagerCharacter;
+        var original = _currentTemplateListItemVM.TemplateCharacter;
 
-        var originalHeroList = original.HeroList;
-        string json;
+        var duplicateDto = TemplateCharacterDto.FromModel(original);
+        duplicateDto.Name = GenerateUniqueName(
+            new TextObject("{=duplicate_template_name}Duplicate {TEMPLATE_NAME}")
+                .SetTextVariable("TEMPLATE_NAME", original.Name)
+                .ToString());
+        // A hero can only be assigned to one template, so the duplicate starts without heroes.
+        duplicateDto.HeroIdList = new List<string>();
 
-        try
-        {
-            original.HeroList = new List<Hero>();
-            json = JsonConvert.SerializeObject(original);
-        }
-        finally
-        {
-            original.HeroList = originalHeroList;
-        }
-
-        var newTemplate = JsonConvert.DeserializeObject<TemplateManagerCharacter>(json);
-        newTemplate.Name = GenerateUniqueName("Duplicate " + newTemplate.Name);
+        var newTemplate = new TemplateManagerCharacter();
+        duplicateDto.ApplyToModel(newTemplate);
         newTemplate.UpdateSavedStateSnapshot();
+
         _templateManagerCharacterList.Add(newTemplate);
-        var index = _templateManagerCharacterList.Count - 1;
-        RefreshTemplateList(index);
+        int newTemplateIndex = _templateManagerCharacterList.Count - 1;
+        RefreshTemplateList(newTemplateIndex);
         _onCreateNewTemplate(newTemplate);
     }
 
     private void ExecuteRenameCurrentTemplate()
     {
-        string newTemplateInquiryTitle =
-            new TextObject("{=new_template_inquiry_title}Enter the template name").ToString();
-        string newTemplateInquiryText = new TextObject("{=new_template_inquiry_text}New template name :").ToString();
-
-        var textInquiry = new TextInquiryData(
-            titleText: newTemplateInquiryTitle,
-            text: newTemplateInquiryText,
-            isAffirmativeOptionShown: true,
-            isNegativeOptionShown: true,
-            affirmativeText: GameTexts.FindText("str_done", null).ToString(),
-            negativeText: GameTexts.FindText("str_cancel", null).ToString(),
-            affirmativeAction: OnEnterNameAfter,
-            negativeAction: InformationManager.HideInquiry,
-            textCondition: TemplateSaveManager.CheckIfNameExists,
-            defaultInputText: _currentTemplateListItemVM.TemplateName
-        );
-        InformationManager.ShowTextInquiry(textInquiry);
+        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateCharacter,
+            _templateManagerCharacterList, _currentTemplateListItemVM.TemplateName);
     }
 
     private void ExecuteOpenHeroListToAssign()
     {
         _onOpenHeroListToAssign(_currentTemplateListItemVM);
-        OnPropertyChanged("HeroListButtonBrushStringId");
+        OnPropertyChanged(nameof(HeroListButtonBrushStringId));
     }
 
     public void OnHeroSelectionModeChanged()
     {
-        OnPropertyChanged("HeroListButtonBrushStringId");
+        OnPropertyChanged(nameof(HeroListButtonBrushStringId));
     }
 
     private void OnEnterNameAfter(string newName)
     {
-        if (!_currentTemplateListItemVM._templateManagerCharacter.GetIsFromNewCreatedTemplate())
+        if (!_currentTemplateListItemVM.TemplateCharacter.IsFromNewCreatedTemplate)
         {
             TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
+            _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
         }
 
         var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
-        _templateManagerCharacterList[index].SetIsNameConfirmed(true);
+        _templateManagerCharacterList[index].IsNameConfirmed = true;
         RefreshTemplateList(index);
     }
 
-    public void OnTemplateSelectedChanged(TemplateListItemVM templateListItemVm)
+    private void OnTemplateSelectedChanged(TemplateListItemVM templateListItemVm)
     {
         if (templateListItemVm != _currentTemplateListItemVM)
         {
-            if (_currentTemplateListItemVM != null)
-            {
-                _currentTemplateListItemVM.IsInspected = false;
-            }
+            _currentTemplateListItemVM.IsInspected = false;
 
-            CurrentTemplateItemVM = templateListItemVm;
-            int index = _listItemVm.IndexOf(templateListItemVm);
-            _onTemplateSelectedChanged(CurrentTemplateItemVM._templateManagerCharacter, index);
+            _currentTemplateListItemVM = templateListItemVm;
+            _onTemplateSelectedChanged(_currentTemplateListItemVM.TemplateCharacter);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {
-                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm._templateManagerCharacter,
+                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.TemplateCharacter,
                     _templateManagerCharacterList);
             }
         }
@@ -201,7 +163,7 @@ public class TemplateListVM : ViewModel
 
     private void OnDeleteCurrentTemplate()
     {
-        var deletedTemplate = _currentTemplateListItemVM._templateManagerCharacter;
+        var deletedTemplate = _currentTemplateListItemVM.TemplateCharacter;
         TemplateSaveManager.DeleteTemplate(deletedTemplate.Name);
 
         _templateManagerCharacterList.Remove(deletedTemplate);
@@ -232,14 +194,14 @@ public class TemplateListVM : ViewModel
 
         return candidate;
     }
-    
+
     private void OnMoveRequested(TemplateListItemVM item, int delta)
     {
         int oldIndex = _listItemVm.IndexOf(item);
         MoveTemplate(oldIndex, oldIndex + delta);
     }
 
-    public void MoveTemplate(int oldIndex, int newIndex)
+    private void MoveTemplate(int oldIndex, int newIndex)
     {
         int count = _templateManagerCharacterList.Count;
         if (oldIndex == newIndex || oldIndex < 0 || newIndex < 0 || oldIndex >= count || newIndex >= count)
@@ -254,7 +216,7 @@ public class TemplateListVM : ViewModel
         _onTemplateMoved(oldIndex, newIndex);
         RefreshTemplateList(newIndex);
     }
-    
+
     private void OnItemDropped(TemplateListItemVM dragged, TemplateListItemVM target)
     {
         int oldIndex = _listItemVm.IndexOf(dragged);
@@ -265,39 +227,21 @@ public class TemplateListVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateListItemVM> ListItemVM
     {
-        get { return _listItemVm; }
+        get => _listItemVm;
         set
         {
             if (value != _listItemVm)
             {
                 _listItemVm = value;
-                OnPropertyChangedWithValue(value, "ListItemVM");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
 
     [DataSourceProperty]
-    public TemplateListItemVM CurrentTemplateItemVM
-    {
-        get { return _currentTemplateListItemVM; }
-        set
-        {
-            if (value != _currentTemplateListItemVM)
-            {
-                _currentTemplateListItemVM = value;
-                OnPropertyChangedWithValue(value, "CurrentTemplateItemVM");
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string HeroListButtonBrushStringId
-    {
-        get
-        {
-            return _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple ? "ButtonBrush1" : "ButtonBrush2";
-        }
-    }
+    public string HeroListButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple
+        ? "ButtonBrush1"
+        : "ButtonBrush2";
 
     [DataSourceProperty]
     public string TemplateListTitle { get; set; } = new TextObject("{=template_list_title}Template list").ToString();
@@ -318,4 +262,6 @@ public class TemplateListVM : ViewModel
 
     [DataSourceProperty]
     public string AssignToHeroText { get; set; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
+
+    [DataSourceProperty] public bool HasTemplates => _templateManagerCharacterList.Count > 0;
 }

@@ -7,27 +7,28 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListItemVM : ViewModel
 {
-    private bool _isInspected;
-    private string _templateName;
-    Action<TemplateListItemVM> _onTemplateSelection;
-    private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
+    public TemplateManagerCharacter TemplateCharacter { get; }
+    
+    private readonly Action<TemplateListItemVM> _onTemplateSelection;
+    private readonly Action<TemplateListItemVM, int> _onMoveRequested;
+    private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
-    public TemplateManagerCharacter _templateManagerCharacter;
-    private readonly Action<TemplateListItemVM, int> _onMoveRequested;
     private readonly bool _canMoveUp;
     private readonly bool _canMoveDown;
-    private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
+    private bool _isInspected;
+    private string _templateName;
+    private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
 
     public TemplateListItemVM(TemplateManagerCharacter templateManagerCharacter,
-        Action<TemplateListItemVM> onTemplateSelection, 
+        Action<TemplateListItemVM> onTemplateSelection,
         Action<TemplateListItemVM, int> onMoveRequested,
         Action<TemplateListItemVM, TemplateListItemVM> onDropped,
         int index, int totalCount)
     {
         _isInspected = false;
         _templateName = templateManagerCharacter.Name;
-        _templateManagerCharacter = templateManagerCharacter;
+        TemplateCharacter = templateManagerCharacter;
         _onTemplateSelection = onTemplateSelection;
         _onMoveRequested = onMoveRequested;
         _canMoveUp = index < totalCount - 1;
@@ -39,37 +40,13 @@ public class TemplateListItemVM : ViewModel
         RefreshSkillsVm(templateManagerCharacter);
     }
 
-    [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
-
-    [DataSourceProperty] public bool UseVanillaSkillGrid => _useVanillaSkillGrid;
-
-    private void OnTemplateSelected()
-    {
-        IsInspected = true;
-        _onTemplateSelection(this);
-    }
-
-    public void RefreshSkillsVm(TemplateManagerCharacter templateManagerCharacter)
-    {
-        SkillsVm.Clear();
-
-        var skillList = CharacterUtils.GetSkillsWithWarSails();
-        foreach (var skill in skillList)
-        {
-            var skillPriority = templateManagerCharacter.GetSkillPriority(skill);
-            SkillsVm.Add(new TemplateSkillOverviewVM(skill, skillPriority));
-        }
-
-        OnPropertyChanged("SkillsVm");
-    }
-
     public void ExecuteMoveUp() => _onMoveRequested(this, 1);
 
     public void ExecuteMoveDown() => _onMoveRequested(this, -1);
 
     public void ExecuteDrop(TemplateListItemVM draggedItem, int index)
     {
-        if (draggedItem == null || ReferenceEquals(draggedItem, this))
+        if (ReferenceEquals(draggedItem, this))
         {
             return;
         }
@@ -77,16 +54,40 @@ public class TemplateListItemVM : ViewModel
         _onDropped(draggedItem, this);
     }
 
+    private void OnTemplateSelected()
+    {
+        IsInspected = true;
+        _onTemplateSelection(this);
+    }
+
+    private void RefreshSkillsVm(TemplateManagerCharacter templateManagerCharacter)
+    {
+        SkillsVm.Clear();
+
+        var skillList = CharacterUtils.GetSkillsInGridOrder();
+        foreach (var skill in skillList)
+        {
+            var skillPriority = templateManagerCharacter.GetSkillPriority(skill);
+            SkillsVm.Add(new TemplateSkillOverviewVM(skill, skillPriority));
+        }
+
+        OnPropertyChanged(nameof(SkillsVm));
+    }
+
+    [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
+
+    [DataSourceProperty] public bool UseVanillaSkillGrid => _useVanillaSkillGrid;
+
     [DataSourceProperty]
     public string TemplateName
     {
-        get { return _templateName; }
+        get => _templateName;
         set
         {
             if (_templateName != value)
             {
                 _templateName = value;
-                OnPropertyChangedWithValue(value, "TemplateName");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -94,13 +95,13 @@ public class TemplateListItemVM : ViewModel
     [DataSourceProperty]
     public bool IsInspected
     {
-        get { return _isInspected; }
+        get => _isInspected;
         set
         {
             if (value != _isInspected)
             {
                 _isInspected = value;
-                OnPropertyChangedWithValue(value, "IsInspected");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -108,13 +109,13 @@ public class TemplateListItemVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateSkillOverviewVM> SkillsVm
     {
-        get { return _skillsVm; }
+        get => _skillsVm;
         set
         {
             if (_skillsVm != value)
             {
                 _skillsVm = value;
-                OnPropertyChangedWithValue(value, "SkillsVm");
+                OnPropertyChangedWithValue(value);
             }
         }
     }

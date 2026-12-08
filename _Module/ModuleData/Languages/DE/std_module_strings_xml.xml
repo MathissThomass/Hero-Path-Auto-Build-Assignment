@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Deutsch"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Vorlagen"/>
+        <string id="set_skill_priority_text" text="Priorität dieser Fähigkeit festlegen:"/>
+        <string id="import_perk_text" text="Talente importieren"/>
+        <string id="clear_all_perks_text" text="Alle Talente entfernen"/>
+        <string id="clear_all_skill_perk_text" text="Talente dieser Fähigkeit entfernen"/>
+        <string id="template_list_title" text="Vorlagenliste"/>
+        <string id="delete_current_text" text="Aktuelle Vorlage löschen"/>
+        <string id="create_new_text" text="Neu erstellen"/>
+        <string id="duplicate_current_template_text" text="Aktuelle Vorlage duplizieren"/>
+        <string id="rename_current_template_text" text="Aktuelle Vorlage umbenennen"/>
+        <string id="template_name_already_exists" text="Name bereits vorhanden"/>
+        <string id="assign_to_hero_text" text="Helden zuweisen"/>
+        <string id="new_created_template_text" text="Neue Vorlage erstellt"/>
+        <string id="new_template_inquiry_title" text="Vorlagennamen eingeben"/>
+        <string id="new_template_inquiry_text" text="Name der neuen Vorlage:"/>
+        <string id="delete_template_inquiry_title" text="Aktuelle Vorlage löschen"/>
+        <string id="delete_template_inquiry_text" text="Möchtest du die aktuelle Vorlage wirklich löschen?"/>
+        <string id="unsaved_inquiry_title" text="Es gibt eine nicht gespeicherte Vorlage"/>
+        <string id="unsaved_inquiry_text" text="Möchtest du wirklich fortfahren?"/>
+        <string id="unsaved_inquiry_continue_text" text="Fortfahren"/>
+        <string id="hero_template_text" text="Vorlage: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Keine Vorlage zugewiesen"/>
+        <string id="hero_skill_level_focus" text="Stufe: {LEVEL}{newline}Fokus: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="{TEMPLATE_NAME} duplizieren"/>
+        <string id="templates_force_apply" text="Vorlage anwenden"/>
+        <string id="templates_force_apply_hint" text="Wendet die dem Helden zugewiesene Vorlage an, indem verfügbare Attributpunkte, Fokus-Punkte und Talente automatisch vergeben werden.{newline}Bestehende Zuweisungen bleiben unverändert, sofern die Option zum Zurücksetzen aller Talente bei Verwendung dieser Schaltfläche nicht aktiviert ist.{newline}Verwende diese Schaltfläche, wenn die automatische Zuweisung nicht mehr funktioniert oder nachdem Attribute, Fokus-Punkte oder Talente mit einem anderen Mod zurückgesetzt wurden, oder um Talente gemäß den aktivierten MCM-Optionen zurückzusetzen."/>
+        <string id="hero_info_text" text="Stufe {LEVEL} - Alter {AGE}"/>
+        <string id="education_advice_log" text="Erziehungshinweise für {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Automatische Attributzuweisung"/>
+        <string id="focus_automatic_assignment_option_title" text="Automatische Fokuszuweisung"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Soll Hero's Path Helden, denen du eine Vorlage zugewiesen hast, automatisch Attributpunkte zuweisen?"/>
+        <string id="focus_automatic_assignment_option_hint" text="Soll Hero's Path Helden, denen du eine Vorlage zugewiesen hast, automatisch Fokus-Punkte zuweisen?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Zufällige Zuweisung nicht ausgewählter Talente"/>
+        <string id="unassigned_perk_random_assignment_option_hint" text="Soll Hero's Path für nicht ausgewählte Talente in der Vorlage zufällig eine Auswahl treffen?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Alle Talente beim Anwenden der Vorlage zurücksetzen"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Wenn diese Option aktiviert ist, werden beim Klicken auf die Schaltfläche Vorlage anwenden im Charakterentwickler alle aktuell ausgewählten Talente zurückgesetzt, bevor die zugewiesene Vorlage angewendet wird. Dadurch kann die Vorlage bereits ausgewählte Talente ersetzen."/>
+    </strings>
+</base>

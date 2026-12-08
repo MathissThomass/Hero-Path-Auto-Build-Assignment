@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.Core;
@@ -9,25 +12,29 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
-    MBBindingList<TemplateManagerSkillVM> _skillsVM;
+    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
 
-    public TemplateManagerCharacter TemplateCharacter;
-
-    private TemplateManagerSkillVM _currentSkillVM;
-
+    private TemplateManagerCharacter TemplateCharacter { get; }
+    private readonly List<TemplateManagerCharacter> _allTemplates;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
+    private readonly Action<TemplateManagerCharacter> _onSaveTemplate;
+    private readonly Action _onExecuteOpenHeroSelectionForImportPerks;
+    private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
+    private MBBindingList<TemplateManagerSkillVM> _skillsVM;
+    private TemplateManagerSkillVM _currentSkillVM;
+
     private float _skillPriorityValue = 0f;
+
+    // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
 
-    Action<TemplateManagerCharacter> _onSaveTemplate;
-    private Action _onExecuteOpenHeroSelectionForImportPerks;
-    private TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
-
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
-        Action<TemplateManagerCharacter> onSaveTemplate, Action onExecuteOpenHeroSelectionForImportPerks, TemplateHeroSelectionPopupVM heroSelectionPopupVm)
+        List<TemplateManagerCharacter> allTemplates, Action<TemplateManagerCharacter> onSaveTemplate,
+        Action onExecuteOpenHeroSelectionForImportPerks, TemplateHeroSelectionPopupVM heroSelectionPopupVm)
     {
         TemplateCharacter = templateCharacter;
+        _allTemplates = allTemplates;
         _skillsVM = new MBBindingList<TemplateManagerSkillVM>();
         _useWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
         _useVanillaSkillGrid = !_useWarSailsSkillGrid;
@@ -37,6 +44,138 @@ public class TemplateManagerSkillGridVM : ViewModel
         RefreshHeroSkills();
     }
 
+    public void RefreshAllSkillPerksState()
+    {
+        foreach (var skillVm in _skillsVM)
+        {
+            skillVm.RefreshSkillPerksState();
+        }
+    }
+
+    public void RefreshFromTemplate()
+    {
+        foreach (var skillVm in _skillsVM)
+        {
+            skillVm.SkillPriority = TemplateCharacter.GetSkillPriority(skillVm.Skill);
+        }
+
+        RefreshAllSkillPerksState();
+        SyncSliderWithCurrentSkill();
+    }
+
+    public void SelectSkill(SkillObject skill)
+    {
+        var skillVm = SkillsVM.FirstOrDefault(skillItem => skillItem.Skill == skill);
+        if (skillVm == null || skillVm == _currentSkillVM)
+        {
+            return;
+        }
+
+        _currentSkillVM.IsInspected = false;
+        skillVm.IsInspected = true;
+        CurrentSkill = skillVm;
+        SyncSliderWithCurrentSkill();
+    }
+
+    // Used by Done: the screen closes right after, so the template list is not rebuilt for each saved template.
+    public void SaveUsingCurrentName()
+    {
+        WriteTemplateToDisk();
+    }
+
+    public void ExecuteSaveTemplate()
+    {
+        if (!TemplateCharacter.IsFromNewCreatedTemplate || TemplateCharacter.IsNameConfirmed)
+        {
+            SaveTemplate();
+        }
+        else
+        {
+            TemplateNameInquiry.Show(OnEnterNameAfter, TemplateCharacter, _allTemplates);
+        }
+    }
+
+    public void ExecuteOpenHeroSelectionForImportPerks()
+    {
+        _onExecuteOpenHeroSelectionForImportPerks();
+    }
+
+    public void OnHeroSelectionModeChanged()
+    {
+        OnPropertyChanged(nameof(ImportPerkButtonBrushStringId));
+    }
+
+    private void ExecuteClearSkillPerks()
+    {
+        TemplateCharacter.ClearPerkSkill(_currentSkillVM.Skill);
+        _currentSkillVM.RefreshSkillPerksState();
+    }
+
+    private void ExecuteClearAllPerks()
+    {
+        TemplateCharacter.ClearAllPerks();
+        RefreshAllSkillPerksState();
+    }
+
+    private void OnEnterNameAfter(string saveName)
+    {
+        TemplateCharacter.Name = saveName;
+        TemplateCharacter.IsNameConfirmed = true;
+        SaveTemplate();
+    }
+
+    private void SaveTemplate()
+    {
+        WriteTemplateToDisk();
+        _onSaveTemplate(TemplateCharacter);
+    }
+
+    private void WriteTemplateToDisk()
+    {
+        TemplateSaveManager.SaveTemplate(TemplateCharacter);
+        TemplateCharacter.UpdateSavedStateSnapshot();
+    }
+
+    private void RefreshHeroSkills()
+    {
+        SkillsVM.Clear();
+        var skillObjectList = CharacterUtils.GetSkillsInGridOrder();
+        foreach (SkillObject current in skillObjectList)
+        {
+            SkillsVM.Add(new TemplateManagerSkillVM(current, TemplateCharacter,
+                TemplateCharacter.GetSkillPriority(current), OnSkillSelectedChange));
+        }
+
+        SkillsVM[0].IsInspected = true;
+        _currentSkillVM = SkillsVM[0];
+        OnPropertyChanged(nameof(CurrentSkill));
+        SyncSliderWithCurrentSkill();
+    }
+
+    private void OnSkillSelectedChange(TemplateManagerSkillVM templateManagerSkillVM)
+    {
+        if (templateManagerSkillVM != _currentSkillVM)
+        {
+            _currentSkillVM.IsInspected = false;
+            CurrentSkill = templateManagerSkillVM;
+        }
+
+        SyncSliderWithCurrentSkill();
+    }
+
+    private void SyncSliderWithCurrentSkill()
+    {
+        _suppressPriorityApply = true;
+        SkillPriorityValue = _currentSkillVM.SkillPriority;
+        _suppressPriorityApply = false;
+    }
+
+    private void ApplyPriorityToCurrentSkill(float skillPriority)
+    {
+        _currentSkillVM.SkillPriority = skillPriority;
+        TemplateCharacter.SetSkillPriority(_currentSkillVM.Skill, skillPriority);
+    }
+
     [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
 
     [DataSourceProperty] public bool UseVanillaSkillGrid => _useVanillaSkillGrid;
@@ -44,13 +183,13 @@ public class TemplateManagerSkillGridVM : ViewModel
     [DataSourceProperty]
     public MBBindingList<TemplateManagerSkillVM> SkillsVM
     {
-        get { return _skillsVM; }
+        get => _skillsVM;
         set
         {
             if (value != _skillsVM)
             {
                 _skillsVM = value;
-                OnPropertyChangedWithValue(value, "SkillsVM");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -58,13 +197,13 @@ public class TemplateManagerSkillGridVM : ViewModel
     [DataSourceProperty]
     public TemplateManagerSkillVM CurrentSkill
     {
-        get { return _currentSkillVM; }
+        get => _currentSkillVM;
         set
         {
             if (value != _currentSkillVM)
             {
                 _currentSkillVM = value;
-                OnPropertyChangedWithValue(value, "CurrentSkill");
+                OnPropertyChangedWithValue(value);
             }
         }
     }
@@ -79,8 +218,8 @@ public class TemplateManagerSkillGridVM : ViewModel
             if (roundedValue != _skillPriorityValue)
             {
                 _skillPriorityValue = roundedValue;
-                OnPropertyChangedWithValue(roundedValue, "SkillPriorityValue");
-                OnPropertyChanged("SkillPriorityValueText");
+                OnPropertyChangedWithValue(roundedValue);
+                OnPropertyChanged(nameof(SkillPriorityValueText));
                 if (!_suppressPriorityApply)
                 {
                     ApplyPriorityToCurrentSkill(roundedValue);
@@ -89,129 +228,7 @@ public class TemplateManagerSkillGridVM : ViewModel
         }
     }
 
-    [DataSourceProperty]
-    public string SkillPriorityValueText
-    {
-        get { return $"{_skillPriorityValue}"; }
-    }
-
-    private void ExecuteClearSkillPerks()
-    {
-        TemplateCharacter.ClearPerkSkill(_currentSkillVM.Skill);
-        _currentSkillVM.RefreshSkillPerksState();
-    }
-
-    private void ExecuteClearAllPerks()
-    {
-        TemplateCharacter.ClearAllPerks();
-        foreach (var skillsVM in _skillsVM)
-        {
-            skillsVM.RefreshSkillPerksState();
-        }
-    }
-
-    public void SaveUsingCurrentName()
-    {
-        SaveTemplate();
-    }
-
-    public void ExecuteSaveTemplate()
-    {
-        if (!TemplateCharacter.GetIsFromNewCreatedTemplate() || TemplateCharacter.GetIsNameConfirmed())
-        {
-            SaveTemplate();
-        }
-        else
-        {
-            var textInquiry = new TextInquiryData(
-                titleText: "Enter the template name",
-                text: "Template name :",
-                isAffirmativeOptionShown: true,
-                isNegativeOptionShown: true,
-                affirmativeText: GameTexts.FindText("str_done", null).ToString(),
-                negativeText: GameTexts.FindText("str_cancel", null).ToString(),
-                affirmativeAction: OnEnterNameAfter,
-                negativeAction: InformationManager.HideInquiry,
-                textCondition: TemplateSaveManager.CheckIfNameExists
-            );
-            InformationManager.ShowTextInquiry(textInquiry);
-        }
-    }
-
-    public void ExecuteOpenHeroSelectionForImportPerks()
-    {
-        _onExecuteOpenHeroSelectionForImportPerks();
-    }
-
-    public void OnHeroSelectionModeChanged()
-    {
-        OnPropertyChanged("ImportPerkButtonBrushStringId");
-    }
-
-    private void OnEnterNameAfter(string saveName)
-    {
-        TemplateCharacter.Name = saveName;
-        TemplateCharacter.SetIsNameConfirmed(true);
-        SaveTemplate();
-    }
-
-    private void SaveTemplate()
-    {
-        var data = TemplateCharacterDto.FromModel(TemplateCharacter);
-        TemplateSaveManager.SaveTemplate(data);
-        TemplateCharacter.UpdateSavedStateSnapshot();
-        _onSaveTemplate(TemplateCharacter);
-    }
-
-    private void RefreshHeroSkills()
-    {
-        SkillsVM.Clear();
-        var skillObjectList = CharacterUtils.GetSkillsWithWarSails();
-        foreach (SkillObject current in skillObjectList)
-        {
-            SkillsVM.Add(new TemplateManagerSkillVM(current, TemplateCharacter,
-                TemplateCharacter.GetSkillPriority(current), OnSkillSelectedChange));
-        }
-
-        SkillsVM[0].IsInspected = true;
-        _currentSkillVM = SkillsVM[0];
-        OnPropertyChanged("CurrentSkill");
-        SyncSliderWithCurrentSkill();
-    }
-
-    public void OnSkillSelectedChange(TemplateManagerSkillVM templateManagerSkillVM)
-    {
-        if (templateManagerSkillVM != _currentSkillVM)
-        {
-            _currentSkillVM.IsInspected = false;
-            CurrentSkill = templateManagerSkillVM;
-        }
-
-        SyncSliderWithCurrentSkill();
-    }
-
-    public void SyncSliderWithCurrentSkill()
-    {
-        if (_currentSkillVM == null)
-        {
-            return;
-        }
-
-        _suppressPriorityApply = true;
-        SkillPriorityValue = _currentSkillVM.SkillPriority;
-        _suppressPriorityApply = false;
-    }
-
-    private void ApplyPriorityToCurrentSkill(float skillPriority)
-    {
-        if (_currentSkillVM == null)
-        {
-            return;
-        }
-
-        _currentSkillVM.SkillPriority = skillPriority;
-        TemplateCharacter.SetSkillPriority(_currentSkillVM.Skill, skillPriority);
-    }
+    [DataSourceProperty] public string SkillPriorityValueText => $"{_skillPriorityValue}";
 
     [DataSourceProperty] public string SaveText { get; set; } = new TextObject("{=bV75iwKa}Save").ToString();
 
@@ -227,12 +244,10 @@ public class TemplateManagerSkillGridVM : ViewModel
         new TextObject("{=set_skill_priority_text}Set the priority of this skill :").ToString();
 
     [DataSourceProperty]
-    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perk").ToString();
-    
-    [DataSourceProperty]
-    public string ImportPerkButtonBrushStringId
-    {
-        get { return _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single ? "ButtonBrush1" : "ButtonBrush2"; }
-    }
+    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perks").ToString();
 
+    [DataSourceProperty]
+    public string ImportPerkButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single
+        ? "ButtonBrush1"
+        : "ButtonBrush2";
 }

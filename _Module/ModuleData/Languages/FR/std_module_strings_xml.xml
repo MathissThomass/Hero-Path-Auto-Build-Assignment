@@ -14,6 +14,7 @@
         <string id="create_new_text" text="Nouveau modèle" />
         <string id="duplicate_current_template_text" text="Dupliquer le modèle" />
         <string id="rename_current_template_text" text="Renommer le modèle" />
+        <string id="template_name_already_exists" text="Ce nom existe déjà" />
         <string id="assign_to_hero_text" text="Attribuer à un héros" />
         <string id="new_created_template_text" text="nouveau modèle" />
         <string id="new_template_inquiry_title" text="Nom du nouveau modèle" />
@@ -22,16 +23,24 @@
         <string id="delete_template_inquiry_text" text="Êtes-vous sûr de vouloir supprimer ce modèle?" />
         <string id="unsaved_inquiry_title" text="Il y a des modifications non enregistrées" />
         <string id="unsaved_inquiry_text" text="Êtes-vous sûr de vouloir continuer?" />
+        <string id="unsaved_inquiry_continue_text" text="Continuer" />
+        <string id="hero_template_text" text="Modèle : {TEMPLATE}" />
+        <string id="hero_template_none" text="Aucun modèle attribué" />
+        <string id="hero_skill_level_focus" text="Niveau : {LEVEL}{newline}Concentration : {FOCUS}/{MAX}" />
+        <string id="duplicate_template_name" text="Copie de {TEMPLATE_NAME}" />
         <string id="templates_force_apply" text="Appliquer le modèle" />
-        <string id="templates_force_apply_hint" text="Applique le template assigné au héros en attribuant automatiquement les points d'attribut, de compétence et les atouts disponibles.{newline}Les affectations existantes ne seront pas modifiées, sauf si l'option de réinitialisation des atouts lors de l'utilisation de ce bouton est activée.{newline}Utilisez ce bouton si l'attribution automatique cesse de fonctionner ou après avoir réinitialisé des attributs, des points de compétence ou des atouts avec un autre mod ou pour réinitialiser les atouts avec l'option activée dans MCM." />
+        <string id="templates_force_apply_hint" text="Applique le modèle assigné au héros en attribuant automatiquement les points d'attribut, de compétence et les atouts disponibles.{newline}Les affectations existantes ne seront pas modifiées, sauf si l'option de réinitialisation des atouts lors de l'utilisation de ce bouton est activée.{newline}Utilisez ce bouton si l'attribution automatique cesse de fonctionner ou après avoir réinitialisé des attributs, des points de compétence ou des atouts avec un autre mod, ou pour réinitialiser les atouts avec l'option activée dans MCM." />
         <string id="hero_info_text" text="Niveau {LEVEL} - Âge {AGE}" />
+        <string id="education_advice_log" text="Conseils d'éducation pour {CHILD_NAME} : {TITLES}."/>
         
         <!-- Settings string-->
-        <string id="attribut_automatic_assignment_option_title" text="Assignement automatic des Attributs" />
-        <string id="focus_automatic_assignment_option_title" text="Assignement automatic des Focus" />
-        <string id="attribut_automatic_assignment_option_hint" text="Est ce que Hero's Path devrait assigner automatiquement les points d'attributs pour les héros avec un modèle attribuer?" />
-        <string id="focus_automatic_assignment_option_hint" text="Est ce que Hero's Path devrait assigner automatiquement les points de focus pour les héros avec un modèle attribuer?" />
+        <string id="attribut_automatic_assignment_option_title" text="Assignation automatique des attributs" />
+        <string id="focus_automatic_assignment_option_title" text="Assignation automatique des points de concentrations" />
+        <string id="attribut_automatic_assignment_option_hint" text="Hero's Path doit-il assigner automatiquement les points d'attribut des héros auxquels un modèle est attribué ?" />
+        <string id="focus_automatic_assignment_option_hint" text="Hero's Path doit-il assigner automatiquement les points de concentration des héros auxquels un modèle est attribué ?" />
+        <string id="unselected_perk_random_assignment_option_title" text="Assignation aléatoire des Atouts non sélectionné" />
+        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path doit-il choisir une assignation aléatoire pour les atouts non sélectionés dans le template?" />
         <string id="reset_all_perks_on_force_apply_template_title" text="Réinitialiser tous les atouts avec Appliquer le modèle" />
-        <string id="reset_all_perks_on_force_apply_template_hint" text="Lorsque cette option est activée, cliquer sur le bouton Appliquer le modèle dans l'écran de développement du personnage réinitialisera tous les atouts actuellement sélectionnés avant d'appliquer le template assigné. Cela permet au template de remplacer les atouts déjà sélectionnés." />
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Lorsque cette option est activée, cliquer sur le bouton Appliquer le modèle dans l'écran de développement du personnage réinitialisera tous les atouts actuellement sélectionnés avant d'appliquer le modèle assigné. Cela permet au modèle de remplacer les atouts déjà sélectionnés." />    
     </strings>
 </base>

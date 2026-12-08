@@ -2,17 +2,11 @@
 
 namespace HeroPathAutoBuildAssignment.Models;
 
-public class TemplateManagerCharacterSkill
+public class TemplateManagerCharacterSkill(SkillObject skillObject, float skillPriority)
 {
-    public string StringId { get; set; }
-    public float SkillPriority { get; set; }
+    public SkillObject Skill { get; set; } = skillObject;
     
-    public SkillObject Skill { get; set; }
+    public string StringId => Skill.StringId;
     
-    public TemplateManagerCharacterSkill(SkillObject skillObject, string stringId, float skillPriority)
-    {
-        Skill = skillObject;
-        StringId = stringId;
-        SkillPriority = skillPriority;
-    }
+    public float SkillPriority { get; set; } = skillPriority;
 }
