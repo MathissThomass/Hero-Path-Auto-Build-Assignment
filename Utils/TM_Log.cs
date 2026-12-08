@@ -8,11 +8,12 @@ namespace HeroPathAutoBuildAssignment.Utils;
 public static class TM_Log
 {
     private const string LogFileName = "TemplateManagerLog.txt";
+    private const string HeroPathLogPrefix = "Hero's Path";
 
     public static void Info(string msg, bool writeLogInFile = false)
     {
-        InformationManager.DisplayMessage(new InformationMessage($"[TemplateManager] {msg}"));
-        Debug.Print($"[TemplateManager] {msg}");
+        InformationManager.DisplayMessage(new InformationMessage($"[{HeroPathLogPrefix}] {msg}"));
+        Debug.Print($"[{HeroPathLogPrefix}] {msg}");
         if (writeLogInFile)
         {
             AppendToLogFile(msg);
@@ -21,8 +22,8 @@ public static class TM_Log
 
     public static void Error(string msg, bool writeLogInFile = false)
     {
-        InformationManager.DisplayMessage(new InformationMessage($"[TemplateManager] {msg}", Colors.Red));
-        Debug.Print($"[TemplateManager][ERROR] {msg}");
+        InformationManager.DisplayMessage(new InformationMessage($"[{HeroPathLogPrefix}] {msg}", Colors.Red));
+        Debug.Print($"[{HeroPathLogPrefix}][ERROR] {msg}");
         if (writeLogInFile)
         {
             AppendToLogFile(msg);
@@ -40,7 +41,7 @@ public static class TM_Log
         }
         catch (Exception exception)
         {
-            Debug.Print($"[TemplateManager][ERROR] Log file not written: {exception.Message}");
+            Debug.Print($"[{HeroPathLogPrefix}][ERROR] Log file not written: {exception.Message}");
         }
     }
 }
