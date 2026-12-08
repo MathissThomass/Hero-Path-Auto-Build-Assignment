@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="繁體中文"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="範本"/>
+        <string id="set_skill_priority_text" text="設定此技能的優先順序："/>
+        <string id="import_perk_text" text="匯入技能特長"/>
+        <string id="clear_all_perks_text" text="清除所有技能特長"/>
+        <string id="clear_all_skill_perk_text" text="清除此技能的技能特長"/>
+        <string id="template_list_title" text="範本清單"/>
+        <string id="delete_current_text" text="刪除目前範本"/>
+        <string id="create_new_text" text="建立新範本"/>
+        <string id="duplicate_current_template_text" text="複製目前範本"/>
+        <string id="rename_current_template_text" text="重新命名目前範本"/>
+        <string id="template_name_already_exists" text="名稱已存在"/>
+        <string id="assign_to_hero_text" text="指派給英雄"/>
+        <string id="new_created_template_text" text="已建立新範本"/>
+        <string id="new_template_inquiry_title" text="輸入範本名稱"/>
+        <string id="new_template_inquiry_text" text="新範本名稱："/>
+        <string id="delete_template_inquiry_title" text="刪除目前範本"/>
+        <string id="delete_template_inquiry_text" text="確定要刪除目前範本嗎？"/>
+        <string id="unsaved_inquiry_title" text="有尚未儲存的範本"/>
+        <string id="unsaved_inquiry_text" text="確定要繼續嗎？"/>
+        <string id="unsaved_inquiry_continue_text" text="繼續"/>
+        <string id="hero_template_text" text="範本：{TEMPLATE}"/>
+        <string id="hero_template_none" text="未指派範本"/>
+        <string id="hero_skill_level_focus" text="等級：{LEVEL}{newline}專注點數：{FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="複製 {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="套用範本"/>
+        <string id="templates_force_apply_hint" text="套用指派給英雄的範本，自動分配可用的屬性點數、專注點數和技能特長。{newline}除非啟用了使用此按鈕時重設所有技能特長的選項，否則不會變更現有指派。{newline}如果自動分配停止運作、使用其他模組重設屬性點數、專注點數或技能特長後，或要依照 MCM 中啟用的選項重設技能特長，請使用此按鈕。"/>
+        <string id="hero_info_text" text="等級 {LEVEL} - 年齡 {AGE}"/>
+        <string id="education_advice_log" text="給 {CHILD_NAME} 的教育建議：{TITLES}。"/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="自動分配屬性點數"/>
+        <string id="focus_automatic_assignment_option_title" text="自動分配專注點數"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Hero's Path 是否應自動為已指派範本的英雄分配屬性點數？"/>
+        <string id="focus_automatic_assignment_option_hint" text="Hero's Path 是否應自動為已指派範本的英雄分配專注點數？"/>
+        <string id="unselected_perk_random_assignment_option_title" text="隨機分配未選取的技能特長"/>
+        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path 是否應為範本中未選取的技能特長隨機選擇一個選項？"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="套用範本時重設所有技能特長"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="啟用後，在角色開發畫面按下「套用範本」按鈕時，會在套用已指派的範本前重設所有目前已選取的技能特長。如此一來，範本便能取代先前已選取的技能特長。"/>
+    </strings>
+</base>

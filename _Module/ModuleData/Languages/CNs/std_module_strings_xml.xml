@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="简体中文"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="模板"/>
+        <string id="set_skill_priority_text" text="设置此技能的优先级："/>
+        <string id="import_perk_text" text="导入技能特长"/>
+        <string id="clear_all_perks_text" text="清除所有技能特长"/>
+        <string id="clear_all_skill_perk_text" text="清除此技能的技能特长"/>
+        <string id="template_list_title" text="模板列表"/>
+        <string id="delete_current_text" text="删除当前模板"/>
+        <string id="create_new_text" text="新建"/>
+        <string id="duplicate_current_template_text" text="复制当前模板"/>
+        <string id="rename_current_template_text" text="重命名当前模板"/>
+        <string id="template_name_already_exists" text="名称已存在"/>
+        <string id="assign_to_hero_text" text="分配给英雄"/>
+        <string id="new_created_template_text" text="新模板已创建"/>
+        <string id="new_template_inquiry_title" text="输入模板名称"/>
+        <string id="new_template_inquiry_text" text="新模板名称："/>
+        <string id="delete_template_inquiry_title" text="删除当前模板"/>
+        <string id="delete_template_inquiry_text" text="确定要删除当前模板吗？"/>
+        <string id="unsaved_inquiry_title" text="存在未保存的模板"/>
+        <string id="unsaved_inquiry_text" text="确定要继续吗？"/>
+        <string id="unsaved_inquiry_continue_text" text="继续"/>
+        <string id="hero_template_text" text="模板：{TEMPLATE}"/>
+        <string id="hero_template_none" text="未分配模板"/>
+        <string id="hero_skill_level_focus" text="等级：{LEVEL}{newline}专注点：{FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="复制 {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="应用模板"/>
+        <string id="templates_force_apply_hint" text="应用分配给英雄的模板，自动分配可用的属性点、专注点和技能特长。{newline}除非启用了使用此按钮时重置所有技能特长的选项，否则不会更改现有分配。{newline}如果自动分配停止工作、使用其他模组重置属性点、专注点或技能特长后，或者需要根据 MCM 中启用的选项重置技能特长，请使用此按钮。"/>
+        <string id="hero_info_text" text="等级 {LEVEL} - 年龄 {AGE}"/>
+        <string id="education_advice_log" text="给 {CHILD_NAME} 的教育建议：{TITLES}。"/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="自动分配属性点"/>
+        <string id="focus_automatic_assignment_option_title" text="自动分配专注点"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Hero's Path 是否应自动为已分配模板的英雄分配属性点？"/>
+        <string id="focus_automatic_assignment_option_hint" text="Hero's Path 是否应自动为已分配模板的英雄分配专注点？"/>
+        <string id="unselected_perk_random_assignment_option_title" text="随机分配未选择的技能特长"/>
+        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path 是否应为模板中未选择的技能特长随机选择一个选项？"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="应用模板时重置所有技能特长"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="启用后，在角色开发界面点击“应用模板”按钮时，会在应用已分配的模板之前重置所有当前已选择的技能特长。这样模板就可以替换之前已选择的技能特长。"/>
+    </strings>
+</base>
