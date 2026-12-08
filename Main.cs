@@ -40,6 +40,9 @@ namespace HeroPathAutoBuildAssignment
             if (game.GameType is Campaign && gameStarterObject is CampaignGameStarter campaignGameStarter)
             {
                 campaignGameStarter.AddBehavior(new AutoAssignBehavior());
+                
+                // Keep after AutoAssignBehavior: its game-load handler migrates and reloads the templates that education resolution reads.
+                campaignGameStarter.AddBehavior(new HeroEducationAutoResolveBehavior());
             }
         }
     }

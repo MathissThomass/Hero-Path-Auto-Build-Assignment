@@ -187,7 +187,7 @@ public static class AutoAssign
         return Math.Pow(1.0 / learningRate, LearningRateInfluence);
     }
 
-    private static double CalculatePriorityFactor(float skillPriority)
+    internal static double CalculatePriorityFactor(float skillPriority)
     {
         return skillPriority >= 0f
             ? Math.Pow(PriorityBoostBase, skillPriority)
@@ -239,7 +239,7 @@ public static class AutoAssign
             .CalculateLearningRate(characterAttributes, currentFocusLevel + additionalFocus, skillLevel, skill)
             .ResultNumber;
     }
-    
+
     private static float GetLearningRateAfterAttribute(IAutoAssignTarget target, SkillObject skill,
         CharacterAttribute attribute)
     {
@@ -395,7 +395,7 @@ public static class AutoAssign
                currentData.LearningRateGain + LearningRateTieTolerance;
     }
 
-    private static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
+    internal static IEnumerable<CharacterAttribute> GetAttributesFromSkill(SkillObject skill)
     {
         switch (skill.StringId)
         {

@@ -30,7 +30,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         {
             return;
         }
-        
+
         var skillLevelAfterGain = hero.GetSkillValue(skill);
         var skillLevelBeforeGain = skillLevelAfterGain - change;
         AutoAssign.AutoAssignPerkPoint(new HeroAutoAssignTarget(hero), heroTemplate, skill, skillLevelBeforeGain);
@@ -65,8 +65,8 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
         TemplateStore.Instance.UnassignHero(victim);
     }
-    
-    private static TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
+
+    internal static TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
     {
         // The clan is checked first because these events are raised for any hero of the game.
         return hero.Clan == Clan.PlayerClan

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
@@ -57,6 +58,7 @@ public sealed class TemplateStore
             }
 
             TemplateSaveManager.SaveTemplate(targetTemplate);
+            EducationAutoResolver.ResolvePendingNotification(hero);
         }
     }
 

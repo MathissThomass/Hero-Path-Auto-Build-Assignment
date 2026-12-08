@@ -47,7 +47,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
 
         _wasInquiryActive = false;
 
-        if (Input.IsKeyReleased(InputKey.Delete)  && _dataSource.TemplateListVM.HasTemplates)
+        if (Input.IsKeyReleased(InputKey.Delete) && _dataSource.TemplateListVM.HasTemplates)
         {
             _dataSource.ExecuteDeleteSelectedTemplate();
         }
@@ -67,7 +67,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
     {
         ShowSkillLimitCompatibilityPatch.OnTemplateManagerOpened();
     }
-    
+
     void IGameStateListener.OnActivate()
     {
         foreach (string categoryName in SpriteCategoryNames)
@@ -110,7 +110,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
             CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
         }
     }
-    
+
     void IGameStateListener.OnFinalize()
     {
         ShowSkillLimitCompatibilityPatch.OnTemplateManagerClosed();
@@ -151,8 +151,8 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
                 }
 
                 AutoAssign.CatchUpAssignedHero(new HeroAutoAssignTarget(hero), template);
+                EducationAutoResolver.ResolvePendingNotification(hero);
             }
         }
     }
-    
 }
