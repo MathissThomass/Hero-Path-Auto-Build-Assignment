@@ -80,7 +80,7 @@ internal static class PerkCapRules
         }
 
         var alternative = perk.AlternativePerk;
-        return alternative == null || !target.GetPerkValue(alternative);
+        return alternative == null || !target.IsPerkSelected(alternative);
     }
 
     private static bool GrantsBlockedBonus(IAutoAssignTarget target, PerkObject perk)

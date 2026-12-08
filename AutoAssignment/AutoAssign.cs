@@ -98,7 +98,7 @@ public static class AutoAssign
         var handled = new HashSet<PerkObject>();
 
         bool IsTaken(PerkObject? candidate) =>
-            candidate != null && (handled.Contains(candidate) || target.GetPerkValue(candidate));
+            candidate != null && (handled.Contains(candidate) || target.IsPerkSelected(candidate));
 
         bool InTemplate(PerkObject? candidate) => candidate != null && templatePerkIds.Contains(candidate.StringId);
 
