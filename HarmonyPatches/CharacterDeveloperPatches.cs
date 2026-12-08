@@ -24,7 +24,7 @@ internal static class CharacterDeveloperPatches
     {
         if (RefreshCharacterSelectorMethod == null)
         {
-            TM_Log.Error("CharacterDeveloperVM.RefreshCharacterSelector not found, selector refresh skipped.", true);
+            TM_Log.Error("CharacterDeveloperVM.RefreshCharacterSelector not found, selector refresh skipped.");
             return;
         }
 
