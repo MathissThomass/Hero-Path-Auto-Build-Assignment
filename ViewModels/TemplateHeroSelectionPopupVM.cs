@@ -32,7 +32,6 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private readonly string _importPerksTitle;
     
     private Hero? _pinnedHero;
-    private bool _isHeroDetailsPinned;
     
 
     public TemplateHeroSelectionPopupVM()
@@ -142,7 +141,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
                 }
             }
 
-            if (_isHeroDetailsPinned && _pinnedHero == hero)
+            if (_pinnedHero == hero)
             {
                 HoveredHeroDetails = BuildHeroDetails(hero);
             }
@@ -169,7 +168,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     
     private void OnHeroHovered(Hero? hero)
     {
-        if (_isHeroDetailsPinned)
+        if (_pinnedHero == hero)
         {
             return;
         }
@@ -187,14 +186,14 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     
     private void OnHeroDetailsPinned(Hero hero)
     {
-        if (_isHeroDetailsPinned && _pinnedHero == hero)
+        if (_pinnedHero == hero)
         {
             ClearHeroDetailsPin();
             return;
         }
 
         _pinnedHero = hero;
-        IsDetailsHeroPinned = true;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
         HoveredHeroDetails = BuildHeroDetails(hero);
         UpdatePinnedHeroDetailsFlags();
     }
@@ -207,8 +206,13 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private void ClearHeroDetailsPin()
     {
+        if (_pinnedHero == null)
+        {
+            return;
+        }
+
         _pinnedHero = null;
-        IsDetailsHeroPinned = false;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
         UpdatePinnedHeroDetailsFlags();
     }
 
@@ -327,17 +331,5 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     [DataSourceProperty]
     public bool IsDetailsVisible => _hoveredHeroDetails != null;
     
-    [DataSourceProperty]
-    public bool IsDetailsHeroPinned
-    {
-        get => _isHeroDetailsPinned;
-        set
-        {
-            if (value != _isHeroDetailsPinned)
-            {
-                _isHeroDetailsPinned = value;
-                OnPropertyChanged();
-            }
-        }
-    }
+    [DataSourceProperty] public bool IsDetailsHeroPinned => _pinnedHero != null;
 }
