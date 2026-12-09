@@ -12,41 +12,25 @@ public class TemplateManagerSkillVM : ViewModel
 {
     public SkillObject Skill { get; }
 
-    private string _nameText;
-    private string _skillId;
-    private MBBindingList<TemplateManagerPerkVM> _perks;
-    private TemplateManagerCharacter _template;
+    private readonly TemplateManagerCharacter _template;
+    private readonly Action<TemplateManagerSkillVM> _onSkillSelection;
     private bool _isInspected;
-    private int _fullLearningRateLevel;
-    private bool _canLearnSkill;
-    private int _level;
-    private int _maxLevel;
     private float _skillPriority;
     private int _numOfUnopenedPerks;
-    private readonly Action<TemplateManagerSkillVM> _onSkillSelection;
 
     public TemplateManagerSkillVM(SkillObject skillObject, TemplateManagerCharacter template, float skillPriority,
         Action<TemplateManagerSkillVM> onSkillSelection)
     {
-        _perks = new MBBindingList<TemplateManagerPerkVM>();
         _template = template;
         _onSkillSelection = onSkillSelection;
         Skill = skillObject;
         _skillPriority = TemplateManagerCharacter.ClampSkillPriority(skillPriority);
         SkillId = skillObject.StringId;
         NameText = skillObject.Name.ToString();
-        InitializeFromTemplate();
+        MaxLevel = CharacterUtils.GetMaxSkillLevel(skillObject);
         RefreshPerks();
         RefreshNumOfUnopenedPerks();
-    }
-
-    private void InitializeFromTemplate()
-    {
-        var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
-        CanLearnSkill = true;
-        FullLearningRateLevel = maxSkillLevel;
-        Level = maxSkillLevel;
-        MaxLevel = maxSkillLevel;
+    
     }
 
     public void RefreshSkillPerksState()
@@ -138,48 +122,21 @@ public class TemplateManagerSkillVM : ViewModel
     {
         return _template.GetPerkValue(perk);
     }
+    
+    [DataSourceProperty] public MBBindingList<TemplateManagerPerkVM> Perks { get; } = new();
 
-    [DataSourceProperty]
-    public MBBindingList<TemplateManagerPerkVM> Perks
-    {
-        get => _perks;
-        set
-        {
-            if (value != _perks)
-            {
-                _perks = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
+    [DataSourceProperty] public string NameText { get; }
 
-    [DataSourceProperty]
-    public int FullLearningRateLevel
-    {
-        get => _fullLearningRateLevel;
-        set
-        {
-            if (value != _fullLearningRateLevel)
-            {
-                _fullLearningRateLevel = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
+    [DataSourceProperty] public string SkillId { get; }
 
-    [DataSourceProperty]
-    public bool CanLearnSkill
-    {
-        get => _canLearnSkill;
-        set
-        {
-            if (value != _canLearnSkill)
-            {
-                _canLearnSkill = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
+    [DataSourceProperty] public int MaxLevel { get; }
+
+    // The template perk bar always shows the skill at the highest level it covers.
+    [DataSourceProperty] public int Level => MaxLevel;
+
+    [DataSourceProperty] public int FullLearningRateLevel => MaxLevel;
+
+    [DataSourceProperty] public bool CanLearnSkill => true;
 
     [DataSourceProperty]
     public bool IsInspected
@@ -190,62 +147,6 @@ public class TemplateManagerSkillVM : ViewModel
             if (value != _isInspected)
             {
                 _isInspected = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string NameText
-    {
-        get => _nameText;
-        set
-        {
-            if (value != _nameText)
-            {
-                _nameText = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public string SkillId
-    {
-        get => _skillId;
-        set
-        {
-            if (value != _skillId)
-            {
-                _skillId = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int Level
-    {
-        get => _level;
-        set
-        {
-            if (value != _level)
-            {
-                _level = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public int MaxLevel
-    {
-        get => _maxLevel;
-        set
-        {
-            if (value != _maxLevel)
-            {
-                _maxLevel = value;
                 OnPropertyChangedWithValue(value);
             }
         }
