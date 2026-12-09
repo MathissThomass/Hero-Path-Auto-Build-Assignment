@@ -1,0 +1,19 @@
+<Prefab>
+    <Parameters>
+        <Parameter Name="ButtonBrush" DefaultValue="ButtonBrush2"/>
+        <Parameter Name="ButtonText" DefaultValue=""/>
+        <Parameter Name="ButtonAction" DefaultValue=""/>
+        <Parameter Name="IsEnabled" DefaultValue="true"/>
+    </Parameters>
+
+    <Window>
+        <ButtonWidget DoNotPassEventsToChildren="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
+                      SuggestedWidth="180" SuggestedHeight="40" Brush="*ButtonBrush"
+                      IsEnabled="*IsEnabled" Command.Click="*ButtonAction">
+            <Children>
+                <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
+                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20" Text="*ButtonText"/>
+            </Children>
+        </ButtonWidget>
+    </Window>
+</Prefab>

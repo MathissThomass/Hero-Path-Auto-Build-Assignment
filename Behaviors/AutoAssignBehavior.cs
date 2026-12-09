@@ -1,8 +1,7 @@
-﻿using HeroPathAutoBuildAssignment.Data;
+﻿using HeroPathAutoBuildAssignment.AutoAssignment;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
-using MCM.Abstractions.Base.Global;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.Core;
@@ -16,67 +15,49 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         CampaignEvents.HeroGainedSkill.AddNonSerializedListener(this, OnHeroGainedSkill);
         CampaignEvents.HeroLevelledUp.AddNonSerializedListener(this, OnHeroLevelledUp);
         CampaignEvents.OnGameLoadFinishedEvent.AddNonSerializedListener(this, OnGameLoadFinished);
+        CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
         CampaignEvents.HeroKilledEvent.AddNonSerializedListener(this, OnHeroDied);
     }
 
+    // Nothing is saved with the campaign: templates and hero assignments are stored in files (see TemplateSaveManager).
     public override void SyncData(IDataStore dataStore)
     {
     }
 
-    private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change = 1, bool shouldNotify = true)
+    private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change, bool shouldNotify)
     {
-        if (hero.Clan == Clan.PlayerClan)
+        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        if (heroTemplate == null)
         {
-            var templateList = TemplateStore.Instance.TemplateList;
-            var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, templateList);
-
-            if (heroTemplate == null)
-            {
-                return;
-            }
-
-            var skillLvl = hero.GetSkillValue(skill);
-
-            var remainder = skillLvl % 25;
-            bool isPerkGained = remainder <= change || remainder == 0;
-            if (isPerkGained)
-            {
-                var initialLvl = skillLvl - change;
-                var target = new HeroAutoAssignTarget(hero);
-                AutoAssign.AutoAssignPerkPoint(target, heroTemplate, skill, initialLvl);
-            }
+            return;
         }
+
+        var skillLevelAfterGain = hero.GetSkillValue(skill);
+        var skillLevelBeforeGain = skillLevelAfterGain - change;
+        AutoAssign.AutoAssignPerkPoint(new HeroAutoAssignTarget(hero), heroTemplate, skill, skillLevelBeforeGain);
     }
 
-    private static void OnHeroLevelledUp(Hero hero, bool shouldNotify = true)
+    private static void OnHeroLevelledUp(Hero hero, bool shouldNotify)
     {
-        if (hero.Clan == Clan.PlayerClan)
+        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        if (heroTemplate == null)
         {
-            var templateList = TemplateStore.Instance.TemplateList;
-            var heroTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, templateList);
-            var settings = GlobalSettings<HeroPathSettings>.Instance;
-            var target = new HeroAutoAssignTarget(hero);
-
-            if (heroTemplate == null || settings == null)
-            {
-                return;
-            }
-            
-            if (settings.AttributAutomaticAssignment && hero.HeroDeveloper.UnspentAttributePoints > 0)
-            {
-                AutoAssign.AutoAssignAttributPoint(target, heroTemplate);
-            }
-
-            if (settings.FocusAutomaticAssignment && hero.HeroDeveloper.UnspentFocusPoints > 0)
-            {
-                AutoAssign.AutoAssignFocusPoint(target, heroTemplate);
-            }
+            return;
         }
+
+        AutoAssign.AssignAttributeAndFocusPoints(new HeroAutoAssignTarget(hero), heroTemplate);
+    }
+    
+    private static void OnSessionLaunched(CampaignGameStarter campaignGameStarter)
+    {
+        TemplateStore.Instance.LoadFromDisk();
     }
 
     private static void OnGameLoadFinished()
     {
-        TemplateSaveManager.ConvertLegacySkillPriorities();
+        // Back up before the migration, which may rewrite the template files.
+        TemplateBackupManager.CreateBackup();
+        LegacyTemplateMigration.ConvertSkillPriorities();
         TemplateStore.Instance.LoadFromDisk();
     }
 
@@ -88,6 +69,14 @@ public class AutoAssignBehavior : CampaignBehaviorBase
             return;
         }
 
-        TemplateSaveManager.RemoveHeroFromTemplate(victim);
+        TemplateStore.Instance.UnassignHero(victim);
+    }
+
+    internal static TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
+    {
+        // The clan is checked first because these events are raised for any hero of the game.
+        return hero.Clan == Clan.PlayerClan
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
+            : null;
     }
 }

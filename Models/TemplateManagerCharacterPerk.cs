@@ -1,17 +1,10 @@
 ﻿namespace HeroPathAutoBuildAssignment.Models;
 
-public class TemplateManagerCharacterPerk
+public class TemplateManagerCharacterPerk(string perkStringId, string belongToSkillStringId, bool enable)
 {
-    public string StringId { set; get; }
+    public string StringId { set; get; } = perkStringId;
 
-    public string BelongToSkillStringId { set; get; }
+    public string BelongToSkillStringId { set; get; } = belongToSkillStringId;
 
-    public bool Enable { set; get; }
-
-    public TemplateManagerCharacterPerk(string perkStringId, string belongToSkillStringId,  bool enable)
-    {
-        StringId = perkStringId;
-        BelongToSkillStringId = belongToSkillStringId;
-        Enable = enable;
-    }
+    public bool Enable { set; get; } = enable;
 }

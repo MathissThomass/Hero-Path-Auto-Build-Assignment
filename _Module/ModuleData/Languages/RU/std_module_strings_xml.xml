@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Русский"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Шаблоны"/>
+        <string id="set_skill_priority_text" text="Установить приоритет этого навыка:"/>
+        <string id="import_perk_text" text="Импортировать навыки"/>
+        <string id="clear_all_perks_text" text="Сбросить все перки"/>
+        <string id="clear_all_skill_perk_text" text="Сбросить перки этого навыка"/>
+        <string id="template_list_title" text="Список шаблонов"/>
+        <string id="delete_current_text" text="Удалить текущий"/>
+        <string id="create_new_text" text="Создать"/>
+        <string id="duplicate_current_template_text" text="Дублировать текущий шаблон"/>
+        <string id="rename_current_template_text" text="Переименовать текущий шаблон"/>
+        <string id="template_name_already_exists" text="Это имя уже существует"/>
+        <string id="assign_to_hero_text" text="Назначить герою"/>
+        <string id="new_created_template_text" text="Новый шаблон создан"/>
+        <string id="new_template_inquiry_title" text="Введите название шаблона"/>
+        <string id="new_template_inquiry_text" text="Название нового шаблона:"/>
+        <string id="delete_template_inquiry_title" text="Удалить текущий шаблон"/>
+        <string id="delete_template_inquiry_text" text="Вы уверены, что хотите удалить текущий шаблон?"/>
+        <string id="unsaved_inquiry_title" text="Есть несохранённый шаблон"/>
+        <string id="unsaved_inquiry_text" text="Вы уверены, что хотите продолжить?"/>
+        <string id="unsaved_inquiry_continue_text" text="Продолжить"/>
+        <string id="hero_template_text" text="Шаблон: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Шаблон не назначен"/>
+        <string id="hero_skill_level_focus" text="Уровень: {LEVEL}{newline}Фокус: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="Копия {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="Применить шаблон"/>
+        <string id="templates_force_apply_hint" text="Применяет назначенный герою шаблон, автоматически распределяя доступные очки характеристик, очки фокуса и перки.{newline}Существующие назначения не изменятся, если только не включена опция сброса всех перков при использовании этой кнопки.{newline}Используйте эту кнопку, если автоматическое распределение перестало работать, после сброса характеристик, очков фокуса или перков другим модом, либо чтобы сбросить перки в соответствии с активированными настройками MCM."/>
+        <string id="hero_info_text" text="Уровень {LEVEL} - Возраст {AGE}"/>
+        <string id="education_advice_log" text="Советы по воспитанию для {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Автоматическое распределение характеристик"/>
+        <string id="focus_automatic_assignment_option_title" text="Автоматическое распределение очков фокуса"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Должен ли Hero's Path автоматически распределять очки характеристик героям, которым назначен шаблон?"/>
+        <string id="focus_automatic_assignment_option_hint" text="Должен ли Hero's Path автоматически распределять очки фокуса героям, которым назначен шаблон?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Случайный выбор невыбранных перков"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Должен ли Hero's Path случайным образом выбирать перки для невыбранных вариантов в шаблоне?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Сбрасывать все перки при применении шаблона"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Если включено, нажатие кнопки «Применить шаблон» на экране развития персонажа сбросит все выбранные перки перед применением назначенного шаблона. Это позволит шаблону заменить перки, которые уже были выбраны."/>
+    </strings>
+</base>

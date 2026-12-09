@@ -44,7 +44,6 @@
                                 SuggestedHeight="40"
                                 Brush="ButtonBrush1"
                                 IsVisible="@CanApplyTemplate"
-                                Hint="@ApplyTemplateHint"
                                 Command.Click="ExecuteForceApplyTemplate">
                             <Children>
                                 <HintWidget

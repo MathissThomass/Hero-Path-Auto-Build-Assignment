@@ -13,6 +13,8 @@
                 <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="200"
                             SuggestedHeight="30" Brush="OverlayPopup.ButtonText"
                             HorizontalAlignment="Center" Text="@SetSkillPriorityText"/>
+                
+                <!-- Range -1 to 1: keep in sync with TemplateManagerCharacter.ClampSkillPriority. -->
                 <SliderWidget
                         Id="PrioritySlider" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" MarginLeft="10"
                         SuggestedWidth="180" SuggestedHeight="40" Filler="Filler" VerticalAlignment="Center"

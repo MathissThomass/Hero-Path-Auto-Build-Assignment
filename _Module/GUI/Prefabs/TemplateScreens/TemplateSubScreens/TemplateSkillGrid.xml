@@ -19,58 +19,26 @@
                     </Children>
                 </Widget>
 
-                <!-- Button line to clear perks / chose important Skill / Save -->
+                <!-- Action button row, laid out right to left: Save, Import perks, Clear all perks, Clear this skill perks, skill priority slider -->
                 <ListPanel HeightSizePolicy="CoverChildren" WidthSizePolicy="CoverChildren" HorizontalAlignment="Right"
                            VerticalAlignment="Center" StackLayout.LayoutMethod="HorizontalRightToLeft"
-                           UpdateChildrenStates="true" MarginRight="150">
+                           UpdateChildrenStates="true" MarginRight="50">
                     <Children>
 
-                        <ButtonWidget Id="SaveTemplate" DoNotPassEventsToChildren="true"
-                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="180" SuggestedHeight="40"
-                                      Brush="ButtonBrush2" MarginLeft="50"
-                                      Command.Click="ExecuteSaveTemplate">
-                            <Children>
-                                <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20" Text="@SaveText"/>
-                            </Children>
-                        </ButtonWidget>
-
-                        <ButtonWidget Id="ImportPerk" DoNotPassEventsToChildren="true"
-                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="180" SuggestedHeight="40"
-                                      Brush="@ImportPerkButtonBrushStringId" MarginLeft="50"
-                                      Command.Click="ExecuteOpenHeroSelectionForImportPerks">
-                            <Children>
-                                <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                Text="@ImportPerkText"/>
-                            </Children>
-                        </ButtonWidget>
-
-                        <ButtonWidget Id="ClearAllPerks" DoNotPassEventsToChildren="true"
-                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="180" SuggestedHeight="40"
-                                      Brush="ButtonBrush2" MarginLeft="50"
-                                      Command.Click="ExecuteClearAllPerks">
-                            <Children>
-                                <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                Text="@ClearAllPerksText"/>
-                            </Children>
-                        </ButtonWidget>
-
-                        <ButtonWidget Id="ClearSkillPerks" DoNotPassEventsToChildren="true"
-                                      WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                      SuggestedWidth="180" SuggestedHeight="40"
-                                      Brush="ButtonBrush2" MarginLeft="50"
-                                      Command.Click="ExecuteClearSkillPerks">
-                            <Children>
-                                <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                                                Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                Text="@ClearAllSkillPerkText"/>
-                            </Children>
-                        </ButtonWidget>
+                        <TemplateActionButton Id="SaveTemplate" MarginLeft="50"
+                                              Parameter.ButtonBrush="ButtonBrush1"
+                                              Parameter.ButtonText="@SaveText"
+                                              Parameter.ButtonAction="ExecuteSaveTemplate"/>
+                        <TemplateActionButton Id="ImportPerk" MarginLeft="50"
+                                              Parameter.ButtonBrush="@ImportPerkButtonBrushStringId"
+                                              Parameter.ButtonText="@ImportPerkText"
+                                              Parameter.ButtonAction="ExecuteOpenHeroSelectionForImportPerks"/>
+                        <TemplateActionButton Id="ClearAllPerks" MarginLeft="50"
+                                              Parameter.ButtonText="@ClearAllPerksText"
+                                              Parameter.ButtonAction="ExecuteClearAllPerks"/>
+                        <TemplateActionButton Id="ClearSkillPerks" MarginLeft="50"
+                                              Parameter.ButtonText="@ClearAllSkillPerkText"
+                                              Parameter.ButtonAction="ExecuteClearSkillPerks"/>
 
                         <TemplatePrioritySkillSlider  MarginLeft="50" MarginTop="-30" VerticalAlignment="Center"/>
                         
@@ -106,7 +74,7 @@
                                             ColumnCount="6" MarginLeft="11.558">
                                     <ItemTemplate>
                                         <TemplateSkillGridItem VerticalAlignment="Top" HorizontalAlignment="Center"
-                                                               Parameter.HasExtraSkills="true"/>
+                                                               Parameter.HasExtraSkills="false"/>
                                     </ItemTemplate>
                                 </GridWidget>
                             </Children>

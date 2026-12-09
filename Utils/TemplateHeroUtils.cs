@@ -11,44 +11,31 @@ public static class TemplateHeroUtils
     public static List<HeroSelectionItem> GetHeroSelectionEntries(IEnumerable<TemplateManagerCharacter> allTemplates,
         TemplateManagerCharacter currentTemplate)
     {
-        var result = new List<HeroSelectionItem>();
-
         var clan = Clan.PlayerClan;
-        if (clan == null) return result;
+        if (clan == null) return new List<HeroSelectionItem>();
 
-        var clanHeroes = clan.Heroes.Where(h => h.IsAlive).ToList();
+        var heroesInOtherTemplates = allTemplates
+            .Where(template => template != currentTemplate)
+            .SelectMany(template => template.HeroList)
+            .ToHashSet();
 
-        var heroToTemplate = new Dictionary<Hero, TemplateManagerCharacter>();
-        foreach (var t in allTemplates)
-        {
-            if (t?.HeroList == null) continue;
-            foreach (var h in t.HeroList)
+        return clan.Heroes
+            .Where(hero => hero.IsAlive)
+            .Select(hero =>
             {
-                if (h == null) continue;
-                if (!heroToTemplate.ContainsKey(h))
-                    heroToTemplate[h] = t;
-            }
-        }
-
-        foreach (var hero in clanHeroes)
-        {
-            bool isSelected = currentTemplate != null && currentTemplate.HeroList.Contains(hero);
-            bool inOther = heroToTemplate.TryGetValue(hero, out var ownerTemplate) && ownerTemplate != null &&
-                           ownerTemplate != currentTemplate;
-            bool isEnabled = !inOther || isSelected; // enabled if not in other template, or if it's selected in current
-
-            result.Add(new HeroSelectionItem
-            {
-                Hero = hero,
-                IsEnabled = isEnabled,
-                IsSelected = isSelected
-            });
-        }
-
-        return result;
+                bool isSelected = currentTemplate.HeroList.Contains(hero);
+                return new HeroSelectionItem
+                {
+                    Hero = hero,
+                    // Enabled if the hero is in no other template, or is already selected in the current one.
+                    IsEnabled = isSelected || !heroesInOtherTemplates.Contains(hero),
+                    IsSelected = isSelected
+                };
+            })
+            .ToList();
     }
-    
-    public static List<HeroSelectionItem> GetHeroSelectionEntries()
+
+    public static List<HeroSelectionItem> GetHeroEntriesForPerkImport()
     {
         var result = new List<HeroSelectionItem>();
 
@@ -56,7 +43,7 @@ public static class TemplateHeroUtils
         if (clan == null)
             return result;
 
-        var clanHeroes = clan.Heroes.Where(h => h.IsAlive).ToList();
+        var clanHeroes = clan.Heroes.Where(hero => hero.IsAlive).ToList();
 
         foreach (var hero in clanHeroes)
         {
@@ -71,45 +58,29 @@ public static class TemplateHeroUtils
         return result;
     }
 
-    public static bool IsHeroInOtherTemplate(Hero hero, TemplateManagerCharacter currentTemplate,
-        IEnumerable<TemplateManagerCharacter> allTemplates)
+    public static TemplateManagerCharacter? FindHeroAssignedTemplate(Hero hero,
+        List<TemplateManagerCharacter> templateList)
     {
-        if (hero == null) return false;
-        foreach (var t in allTemplates)
+        foreach (var template in templateList)
         {
-            if (t == null) continue;
-            if (t == currentTemplate) continue;
-            if (t.HeroList != null && t.HeroList.Contains(hero)) return true;
+            if (template.HeroList.Contains(hero))
+            {
+                return template;
+            }
         }
 
-        return false;
+        return null;
     }
 
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)
     {
-        if (hero == null || string.IsNullOrEmpty(hero.StringId))
+        if (hero == null)
         {
             return 0;
         }
 
-        for (int i = 0; i < templates.Count; i++)
-        {
-            var heroList = templates[i].HeroList;
-            if (heroList == null)
-            {
-                continue;
-            }
-
-            foreach (var assignedHero in heroList)
-            {
-                if (assignedHero != null && assignedHero.StringId == hero.StringId)
-                {
-                    return i;
-                }
-            }
-        }
-
-        return 0;
+        int templateIndex = templates.FindIndex(template => template.HeroList.Contains(hero));
+        return templateIndex < 0 ? 0 : templateIndex;
     }
 
     public static void CopyPerksFromHeroToTemplate(TemplateManagerCharacter template, Hero hero)

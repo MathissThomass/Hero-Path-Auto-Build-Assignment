@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Türkçe"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Şablonlar"/>
+        <string id="set_skill_priority_text" text="Bu becerinin önceliğini belirle:"/>
+        <string id="import_perk_text" text="Yetkinlikleri içe aktar"/>
+        <string id="clear_all_perks_text" text="Tüm yetkinlikleri temizle"/>
+        <string id="clear_all_skill_perk_text" text="Bu becerinin yetkinliklerini temizle"/>
+        <string id="template_list_title" text="Şablon listesi"/>
+        <string id="delete_current_text" text="Mevcut olanı sil"/>
+        <string id="create_new_text" text="Yeni oluştur"/>
+        <string id="duplicate_current_template_text" text="Mevcut şablonu çoğalt"/>
+        <string id="rename_current_template_text" text="Mevcut şablonu yeniden adlandır"/>
+        <string id="template_name_already_exists" text="Bu ad zaten kullanılıyor"/>
+        <string id="assign_to_hero_text" text="Kahramana ata"/>
+        <string id="new_created_template_text" text="Yeni şablon oluşturuldu"/>
+        <string id="new_template_inquiry_title" text="Şablon adını gir"/>
+        <string id="new_template_inquiry_text" text="Yeni şablon adı:"/>
+        <string id="delete_template_inquiry_title" text="Mevcut şablonu sil"/>
+        <string id="delete_template_inquiry_text" text="Mevcut şablonu silmek istediğinizden emin misiniz?"/>
+        <string id="unsaved_inquiry_title" text="Kaydedilmemiş bir şablon var"/>
+        <string id="unsaved_inquiry_text" text="Devam etmek istediğinizden emin misiniz?"/>
+        <string id="unsaved_inquiry_continue_text" text="Devam et"/>
+        <string id="hero_template_text" text="Şablon: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Şablon atanmadı"/>
+        <string id="hero_skill_level_focus" text="Seviye: {LEVEL}{newline}Odak: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="{TEMPLATE_NAME} kopyası"/>
+        <string id="templates_force_apply" text="Şablonu uygula"/>
+        <string id="templates_force_apply_hint" text="Kahramana atanmış şablonu uygular ve kullanılabilir nitelik puanlarını, odak puanlarını ve yetkinlikleri otomatik olarak dağıtır.{newline}Bu düğme kullanıldığında tüm yetkinlikleri sıfırlama seçeneği etkin değilse mevcut atamalar değiştirilmez.{newline}Otomatik atama çalışmayı durdurursa, başka bir mod ile nitelikleri, odak puanlarını veya yetkinlikleri sıfırladıktan sonra ya da MCM'de etkinleştirilen seçeneklerle yetkinlikleri sıfırlamak için bu düğmeyi kullanın."/>
+        <string id="hero_info_text" text="Seviye {LEVEL} - Yaş {AGE}"/>
+        <string id="education_advice_log" text="{CHILD_NAME} için eğitim tavsiyesi: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Otomatik nitelik ataması"/>
+        <string id="focus_automatic_assignment_option_title" text="Otomatik odak ataması"/>
+        <string id="attribut_automatic_assignment_option_hint" text="Hero's Path, şablon atadığınız kahramanlara nitelik puanlarını otomatik olarak atasın mı?"/>
+        <string id="focus_automatic_assignment_option_hint" text="Hero's Path, şablon atadığınız kahramanlara odak puanlarını otomatik olarak atasın mı?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Seçilmemiş yetkinlikleri rastgele atama"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path, şablondaki seçilmemiş yetkinlikler için rastgele bir seçim yapsın mı?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Şablonu Uygula ile tüm yetkinlikleri sıfırla"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Etkinleştirildiğinde, Karakter Geliştirici ekranındaki Şablonu Uygula düğmesine tıklamak, atanmış şablon uygulanmadan önce seçili tüm yetkinlikleri sıfırlar. Böylece şablon daha önce seçilmiş yetkinliklerin yerini alabilir."/>
+    </strings>
+</base>

@@ -3,44 +3,44 @@ using System.Collections.Generic;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
+using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
-
-public enum HeroSelectionMode
-{
-    Multiple,
-    Single,
-    Close
-}
 
 public class TemplateHeroSelectionPopupVM : ViewModel
 {
     private MBBindingList<HeroSelectionItemVM> _heroItemList;
     private TemplateManagerCharacter? _currentTemplate;
 
-    private HeroSelectionMode _currentMode = HeroSelectionMode.Close;
+    private HeroSelectionMode _currentMode;
     public HeroSelectionMode CurrentMode => _currentMode;
     private Hero? _selectedHero;
     private Action<Hero>? _onHeroConfirmed;
     public event Action? ModeChanged;
-    
+    private HeroDetailsVM? _hoveredHeroDetails;
+    private readonly ITeleportationCampaignBehavior _teleportationBehavior;
+    private List<TemplateManagerCharacter>? _templateList;
+
     private bool _isConfirmEnabled;
     private bool _isConfirmButtonVisible;
     private bool _isHeroListOpen;
 
     private string _heroSelectionTitle;
-    private string _AssignToHeroTitle;
-    private string _ImportPerksTitle;
-    
+    private readonly string _assignToHeroTitle;
+    private readonly string _importPerksTitle;
+
+    private Hero? _pinnedHero;
+
 
     public TemplateHeroSelectionPopupVM()
     {
         _heroItemList = new MBBindingList<HeroSelectionItemVM>();
-        _AssignToHeroTitle = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
-        _ImportPerksTitle = new TextObject("{=import_perk_text}Import perks").ToString();
+        _assignToHeroTitle = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
+        _importPerksTitle = new TextObject("{=import_perk_text}Import perks").ToString();
         _currentMode = HeroSelectionMode.Close;
+        _teleportationBehavior = Campaign.Current.GetCampaignBehavior<ITeleportationCampaignBehavior>();
     }
 
     public void OpenForTemplate(TemplateManagerCharacter template, List<TemplateManagerCharacter> templateList)
@@ -51,7 +51,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _onHeroConfirmed = null;
         IsConfirmEnabled = false;
         IsConfirmButtonVisible = false;
-        HeroSelectionTitle = _AssignToHeroTitle;
+        HeroSelectionTitle = _assignToHeroTitle;
         RefreshItemListForTemplate(templateList);
     }
 
@@ -63,7 +63,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _onHeroConfirmed = onHeroConfirmed;
         IsConfirmEnabled = false;
         IsConfirmButtonVisible = true;
-        HeroSelectionTitle = _ImportPerksTitle;
+        HeroSelectionTitle = _importPerksTitle;
         RefreshItemList();
     }
 
@@ -75,8 +75,10 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _onHeroConfirmed = null;
         IsConfirmEnabled = false;
         IsConfirmButtonVisible = false;
+        HoveredHeroDetails = null;
         HeroItemList.Clear();
-        OnPropertyChanged("HeroItemList");
+        ClearHeroDetailsPin();
+        OnPropertyChanged(nameof(HeroItemList));
     }
 
     private void SetMode(HeroSelectionMode mode)
@@ -90,41 +92,58 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         OnPropertyChanged(nameof(CurrentMode));
         ModeChanged?.Invoke();
     }
-    
+
+    public void SetTemplateList(List<TemplateManagerCharacter> templateList)
+    {
+        _templateList = templateList;
+    }
+
     public void RefreshItemListForTemplate(List<TemplateManagerCharacter> templateList)
     {
-        HeroItemList.Clear();
-        var list = TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate);
-        foreach (var heroSelectionItem in list)
-        {
-            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected));
-        }
-        OnPropertyChanged("HeroItemList");
+        var entries = _currentTemplate != null
+            ? TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate)
+            : new List<HeroSelectionItem>();
+        ReplaceHeroItems(entries);
     }
 
     private void RefreshItemList()
     {
-        HeroItemList.Clear();
-        var list = TemplateHeroUtils.GetHeroSelectionEntries();
-        foreach (var heroSelectionItem in list)
-        {
-            HeroItemList.Add(new HeroSelectionItemVM(heroSelectionItem.Hero, heroSelectionItem.IsEnabled, heroSelectionItem.IsSelected, OnHeroSelected));
+        ReplaceHeroItems(TemplateHeroUtils.GetHeroEntriesForPerkImport());
+    }
 
+    private void ReplaceHeroItems(IEnumerable<HeroSelectionItem> entries)
+    {
+        ClearHeroDetailsPin();
+        HeroItemList.Clear();
+        HoveredHeroDetails = null;
+        foreach (var entry in entries)
+        {
+            HeroItemList.Add(new HeroSelectionItemVM(entry.Hero, entry.IsEnabled, entry.IsSelected, OnHeroSelected,
+                OnHeroHovered, OnHeroDetailsPinned));
         }
-        OnPropertyChanged("HeroItemList");
+
+        OnPropertyChanged(nameof(HeroItemList));
     }
 
     private void OnHeroSelected(bool isSelected, Hero hero)
     {
         if (CurrentMode == HeroSelectionMode.Multiple)
         {
-            if (isSelected)
+            if (_currentTemplate != null)
             {
-                _currentTemplate.HeroList.Add(hero);
+                if (isSelected)
+                {
+                    _currentTemplate.HeroList.Add(hero);
+                }
+                else
+                {
+                    _currentTemplate.HeroList.Remove(hero);
+                }
             }
-            else
+
+            if (_pinnedHero == hero)
             {
-                _currentTemplate.HeroList.Remove(hero);
+                HoveredHeroDetails = BuildHeroDetails(hero);
             }
 
             return;
@@ -147,6 +166,64 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         IsConfirmEnabled = _selectedHero != null;
     }
 
+    private void OnHeroHovered(Hero? hero)
+    {
+        if (_pinnedHero != null)
+        {
+            return;
+        }
+
+        HoveredHeroDetails = hero != null ? BuildHeroDetails(hero) : null;
+    }
+
+    private HeroDetailsVM BuildHeroDetails(Hero hero)
+    {
+        var assignedTemplate = _templateList != null
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, _templateList)
+            : null;
+        return new HeroDetailsVM(hero, _teleportationBehavior, assignedTemplate);
+    }
+
+    private void OnHeroDetailsPinned(Hero hero)
+    {
+        if (_pinnedHero == hero)
+        {
+            ClearHeroDetailsPin();
+            return;
+        }
+
+        _pinnedHero = hero;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
+        HoveredHeroDetails = BuildHeroDetails(hero);
+        UpdatePinnedHeroDetailsFlags();
+    }
+
+    private void ExecuteUnpin()
+    {
+        ClearHeroDetailsPin();
+        HoveredHeroDetails = null;
+    }
+
+    private void ClearHeroDetailsPin()
+    {
+        if (_pinnedHero == null)
+        {
+            return;
+        }
+
+        _pinnedHero = null;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
+        UpdatePinnedHeroDetailsFlags();
+    }
+
+    private void UpdatePinnedHeroDetailsFlags()
+    {
+        foreach (var item in HeroItemList)
+        {
+            item.IsHeroDetailsPinned = _pinnedHero != null && item.Hero == _pinnedHero;
+        }
+    }
+
     private void ExecuteConfirmSelection()
     {
         if (!IsConfirmEnabled || _selectedHero == null)
@@ -166,7 +243,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             if (value != _heroItemList)
             {
                 _heroItemList = value;
-                OnPropertyChanged("HeroItemList");
+                OnPropertyChanged();
             }
         }
     }
@@ -180,7 +257,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             if (value != _isConfirmEnabled)
             {
                 _isConfirmEnabled = value;
-                OnPropertyChanged("IsConfirmEnabled");
+                OnPropertyChanged();
             }
         }
     }
@@ -195,16 +272,13 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             if (value != _isConfirmButtonVisible)
             {
                 _isConfirmButtonVisible = value;
-                OnPropertyChanged("IsConfirmButtonVisible");
+                OnPropertyChanged();
             }
         }
     }
 
     [DataSourceProperty]
-    public string ConfirmButtonBrushStringId
-    {
-        get { return _isConfirmEnabled ? "ButtonBrush1" : "ButtonBrush2"; }
-    }
+    public string ConfirmButtonBrushStringId => _isConfirmEnabled ? "ButtonBrush1" : "ButtonBrush2";
 
     [DataSourceProperty]
     public string HeroSelectionTitle
@@ -216,15 +290,15 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             if (value != _heroSelectionTitle)
             {
                 _heroSelectionTitle = value;
-                OnPropertyChanged("HeroSelectionTitle");
+                OnPropertyChanged();
             }
         }
     }
 
     [DataSourceProperty]
-    public string ConfirmSelectionText { get; set; } =
-        new TextObject("{=import_perk_text}Import perk").ToString();
-    
+    public string ConfirmSelectionText { get; } =
+        new TextObject("{=import_perk_text}Import perks").ToString();
+
     [DataSourceProperty]
     public bool IsHeroListOpen
     {
@@ -234,8 +308,27 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             if (_isHeroListOpen != value)
             {
                 _isHeroListOpen = value;
-                OnPropertyChanged("IsHeroListOpen");
+                OnPropertyChanged();
             }
         }
     }
+
+    [DataSourceProperty]
+    public HeroDetailsVM? HoveredHeroDetails
+    {
+        get => _hoveredHeroDetails;
+        set
+        {
+            if (value != _hoveredHeroDetails)
+            {
+                _hoveredHeroDetails = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsDetailsVisible));
+            }
+        }
+    }
+
+    [DataSourceProperty] public bool IsDetailsVisible => _hoveredHeroDetails != null;
+
+    [DataSourceProperty] public bool IsDetailsHeroPinned => _pinnedHero != null;
 }

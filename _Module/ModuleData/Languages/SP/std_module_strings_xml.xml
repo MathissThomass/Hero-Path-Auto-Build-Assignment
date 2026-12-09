@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Español (LA)"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Plantillas"/>
+        <string id="set_skill_priority_text" text="Establecer la prioridad de esta habilidad:"/>
+        <string id="import_perk_text" text="Importar ventajas"/>
+        <string id="clear_all_perks_text" text="Borrar todas las ventajas"/>
+        <string id="clear_all_skill_perk_text" text="Borrar las ventajas de esta habilidad"/>
+        <string id="template_list_title" text="Lista de plantillas"/>
+        <string id="delete_current_text" text="Eliminar la actual"/>
+        <string id="create_new_text" text="Crear nueva"/>
+        <string id="duplicate_current_template_text" text="Duplicar plantilla actual"/>
+        <string id="rename_current_template_text" text="Cambiar nombre de la plantilla actual"/>
+        <string id="template_name_already_exists" text="El nombre ya existe"/>
+        <string id="assign_to_hero_text" text="Asignar al héroe"/>
+        <string id="new_created_template_text" text="Nueva plantilla creada"/>
+        <string id="new_template_inquiry_title" text="Introduce el nombre de la plantilla"/>
+        <string id="new_template_inquiry_text" text="Nombre de la nueva plantilla:"/>
+        <string id="delete_template_inquiry_title" text="Eliminar plantilla actual"/>
+        <string id="delete_template_inquiry_text" text="¿Seguro que quieres eliminar la plantilla actual?"/>
+        <string id="unsaved_inquiry_title" text="Hay una plantilla sin guardar"/>
+        <string id="unsaved_inquiry_text" text="¿Seguro que quieres continuar?"/>
+        <string id="unsaved_inquiry_continue_text" text="Continuar"/>
+        <string id="hero_template_text" text="Plantilla: {TEMPLATE}"/>
+        <string id="hero_template_none" text="No hay ninguna plantilla asignada"/>
+        <string id="hero_skill_level_focus" text="Nivel: {LEVEL}{newline}Enfoque: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="Duplicar {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="Aplicar plantilla"/>
+        <string id="templates_force_apply_hint" text="Aplica la plantilla asignada al héroe distribuyendo automáticamente los puntos de atributo, los puntos de enfoque y las ventajas disponibles.{newline}Las asignaciones existentes no cambiarán, a menos que esté activada la opción para restablecer todas las ventajas al usar este botón.{newline}Usa este botón si la asignación automática deja de funcionar, después de restablecer atributos, puntos de enfoque o ventajas con otro mod, o para restablecer ventajas según las opciones activadas en el MCM."/>
+        <string id="hero_info_text" text="Nivel {LEVEL} - Edad {AGE}"/>
+        <string id="education_advice_log" text="Consejos de educación para {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Asignación automática de atributos"/>
+        <string id="focus_automatic_assignment_option_title" text="Asignación automática de enfoque"/>
+        <string id="attribut_automatic_assignment_option_hint" text="¿Hero's Path debe asignar automáticamente puntos de atributo a los héroes a los que les hayas asignado una plantilla?"/>
+        <string id="focus_automatic_assignment_option_hint" text="¿Hero's Path debe asignar automáticamente puntos de enfoque a los héroes a los que les hayas asignado una plantilla?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Asignación aleatoria de ventajas no seleccionadas"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="¿Hero's Path debe elegir aleatoriamente una opción para las ventajas no seleccionadas de la plantilla?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Restablecer todas las ventajas al aplicar la plantilla"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Cuando está activada, al pulsar el botón Aplicar plantilla en la pantalla de desarrollo del personaje se restablecerán todas las ventajas seleccionadas antes de aplicar la plantilla asignada. Esto permite que la plantilla sustituya ventajas que ya estaban seleccionadas."/>
+    </strings>
+</base>

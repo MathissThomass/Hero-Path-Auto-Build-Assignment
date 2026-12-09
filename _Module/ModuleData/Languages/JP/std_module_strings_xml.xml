@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="日本語"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="テンプレート"/>
+        <string id="set_skill_priority_text" text="このスキルの優先度を設定："/>
+        <string id="import_perk_text" text="パークをインポート"/>
+        <string id="clear_all_perks_text" text="すべてのパークをクリア"/>
+        <string id="clear_all_skill_perk_text" text="このスキルのパークをクリア"/>
+        <string id="template_list_title" text="テンプレート一覧"/>
+        <string id="delete_current_text" text="現在のテンプレートを削除"/>
+        <string id="create_new_text" text="新規作成"/>
+        <string id="duplicate_current_template_text" text="現在のテンプレートを複製"/>
+        <string id="rename_current_template_text" text="現在のテンプレート名を変更"/>
+        <string id="template_name_already_exists" text="この名前は既に使用されています"/>
+        <string id="assign_to_hero_text" text="英雄に割り当て"/>
+        <string id="new_created_template_text" text="新しいテンプレートを作成しました"/>
+        <string id="new_template_inquiry_title" text="テンプレート名を入力"/>
+        <string id="new_template_inquiry_text" text="新しいテンプレート名："/>
+        <string id="delete_template_inquiry_title" text="現在のテンプレートを削除"/>
+        <string id="delete_template_inquiry_text" text="本当に現在のテンプレートを削除しますか？"/>
+        <string id="unsaved_inquiry_title" text="未保存のテンプレートがあります"/>
+        <string id="unsaved_inquiry_text" text="本当に続行しますか？"/>
+        <string id="unsaved_inquiry_continue_text" text="続行"/>
+        <string id="hero_template_text" text="テンプレート：{TEMPLATE}"/>
+        <string id="hero_template_none" text="テンプレート未割り当て"/>
+        <string id="hero_skill_level_focus" text="レベル：{LEVEL}{newline}集中力：{FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="{TEMPLATE_NAME}を複製"/>
+        <string id="templates_force_apply" text="テンプレートを適用"/>
+        <string id="templates_force_apply_hint" text="英雄に割り当てられたテンプレートを適用し、利用可能な能力値ポイント、集中力ポイント、パークを自動的に割り当てます。{newline}このボタンの使用時にすべてのパークをリセットするオプションが有効でない限り、既存の割り当ては変更されません。{newline}自動割り当てが機能しなくなった場合や、別のMODで能力値、集中力ポイント、パークをリセットした後、またはMCMで有効にしたオプションに従ってパークをリセットする場合に使用してください。"/>
+        <string id="hero_info_text" text="レベル {LEVEL} - 年齢 {AGE}"/>
+        <string id="education_advice_log" text="{CHILD_NAME}への教育アドバイス：{TITLES}。"/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="能力値の自動割り当て"/>
+        <string id="focus_automatic_assignment_option_title" text="集中力ポイントの自動割り当て"/>
+        <string id="attribut_automatic_assignment_option_hint" text="テンプレートを割り当てた英雄に、Hero's Pathが能力値ポイントを自動的に割り当てますか？"/>
+        <string id="focus_automatic_assignment_option_hint" text="テンプレートを割り当てた英雄に、Hero's Pathが集中力ポイントを自動的に割り当てますか？"/>
+        <string id="unselected_perk_random_assignment_option_title" text="未選択パークのランダム割り当て"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="テンプレート内で未選択のパークについて、Hero's Pathがランダムに選択しますか？"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="テンプレート適用時にすべてのパークをリセット"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="有効にすると、キャラクター開発画面で「テンプレートを適用」をクリックした際、割り当てられたテンプレートを適用する前に、現在選択されているすべてのパークをリセットします。これにより、テンプレートで既存の選択を置き換えられます。"/>
+    </strings>
+</base>

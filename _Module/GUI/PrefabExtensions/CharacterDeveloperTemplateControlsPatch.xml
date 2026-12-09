@@ -1,7 +1,1 @@
-﻿<CharacterDeveloperTemplateControls
-        WidthSizePolicy="CoverChildren"
-        HeightSizePolicy="CoverChildren"
-        HorizontalAlignment="Right"
-        VerticalAlignment="Top"
-        MarginRight="30"
-        MarginTop="30" />
+﻿<CharacterDeveloperTemplateControls />

@@ -6,46 +6,48 @@ using TaleWorlds.ObjectSystem;
 
 namespace HeroPathAutoBuildAssignment.Utils;
 
+/// <summary>
+/// Remembers the perks each hero had before "Apply Template" clears them (option "Reset all perks using Apply Template"),
+/// so that cancelling or resetting the Character Developer screen gives them back.
+/// Lifecycle: <see cref="TakeAndClear"/> on apply, then <see cref="Restore"/> on cancel or reset, or <see cref="Discard"/> once the screen is confirmed.
+/// </summary>
 internal static class PerkSnapshot
 {
-    private static Hero? _hero;
-    private static List<PerkObject>? _perks;
+    private static readonly Dictionary<Hero, List<PerkObject>> PerksByHero = new();
 
+    // Only the first clear of each hero is recorded, so applying twice before leaving the screen still restores the original perks.
     public static void TakeAndClear(Hero hero)
     {
-        if (_hero != hero)
+        if (!PerksByHero.ContainsKey(hero))
         {
-            Restore();
-        }
-        
-        if (_hero != hero || _perks == null)
-        {
-            _hero = hero;
-            _perks = MBObjectManager.Instance.GetObjectTypeList<PerkObject>()
-                .Where(p => hero.GetPerkValue(p))
+            PerksByHero[hero] = PerkObject.All
+                .Where(hero.GetPerkValue)
                 .ToList();
         }
 
         hero.ClearPerks();
     }
 
-    public static void Restore()
+    public static bool Restore()
     {
-        if (_hero == null || _perks == null)
-            return;
+        if (PerksByHero.Count == 0)
+            return false;
 
-        foreach (var perk in _perks)
+        foreach (var heroPerks in PerksByHero)
         {
-            if (!_hero.GetPerkValue(perk))
-                _hero.HeroDeveloper.AddPerk(perk);
+            foreach (var perk in heroPerks.Value)
+            {
+                if (!heroPerks.Key.GetPerkValue(perk))
+                    heroPerks.Key.HeroDeveloper.AddPerk(perk);
+            }
         }
 
         Discard();
+        return true;
     }
 
     public static void Discard()
     {
-        _hero = null;
-        _perks = null;
+        PerksByHero.Clear();
     }
 }

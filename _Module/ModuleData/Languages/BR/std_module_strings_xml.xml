@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<base xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" type="string">
+    <tags>
+        <tag language="Português (BR)"/>
+    </tags>
+    <strings>
+        <string id="templates_title" text="Modelos"/>
+        <string id="set_skill_priority_text" text="Definir a prioridade desta habilidade:"/>
+        <string id="import_perk_text" text="Importar vantagens"/>
+        <string id="clear_all_perks_text" text="Limpar todas as vantagens"/>
+        <string id="clear_all_skill_perk_text" text="Limpar as vantagens desta habilidade"/>
+        <string id="template_list_title" text="Lista de modelos"/>
+        <string id="delete_current_text" text="Excluir o atual"/>
+        <string id="create_new_text" text="Criar novo"/>
+        <string id="duplicate_current_template_text" text="Duplicar modelo atual"/>
+        <string id="rename_current_template_text" text="Renomear modelo atual"/>
+        <string id="template_name_already_exists" text="Este nome já existe"/>
+        <string id="assign_to_hero_text" text="Atribuir ao herói"/>
+        <string id="new_created_template_text" text="Novo modelo criado"/>
+        <string id="new_template_inquiry_title" text="Digite o nome do modelo"/>
+        <string id="new_template_inquiry_text" text="Nome do novo modelo:"/>
+        <string id="delete_template_inquiry_title" text="Excluir modelo atual"/>
+        <string id="delete_template_inquiry_text" text="Tem certeza de que deseja excluir o modelo atual?"/>
+        <string id="unsaved_inquiry_title" text="Há um modelo com alterações não salvas"/>
+        <string id="unsaved_inquiry_text" text="Tem certeza de que deseja continuar?"/>
+        <string id="unsaved_inquiry_continue_text" text="Continuar"/>
+        <string id="hero_template_text" text="Modelo: {TEMPLATE}"/>
+        <string id="hero_template_none" text="Nenhum modelo atribuído"/>
+        <string id="hero_skill_level_focus" text="Nível: {LEVEL}{newline}Foco: {FOCUS}/{MAX}"/>
+        <string id="duplicate_template_name" text="Duplicar {TEMPLATE_NAME}"/>
+        <string id="templates_force_apply" text="Aplicar modelo"/>
+        <string id="templates_force_apply_hint" text="Aplica o modelo atribuído ao herói, distribuindo automaticamente os pontos de atributo, pontos de foco e vantagens disponíveis.{newline}As atribuições existentes não serão alteradas, a menos que a opção de redefinir todas as vantagens ao usar este botão esteja ativada.{newline}Use este botão se a atribuição automática parar de funcionar, após redefinir atributos, pontos de foco ou vantagens com outro mod, ou para redefinir vantagens conforme as opções ativadas no MCM."/>
+        <string id="hero_info_text" text="Nível {LEVEL} - Idade {AGE}"/>
+        <string id="education_advice_log" text="Conselhos de educação para {CHILD_NAME}: {TITLES}."/>
+
+        <!-- Settings string-->
+        <string id="attribut_automatic_assignment_option_title" text="Atribuição automática de atributos"/>
+        <string id="focus_automatic_assignment_option_title" text="Atribuição automática de foco"/>
+        <string id="attribut_automatic_assignment_option_hint" text="O Hero's Path deve atribuir automaticamente pontos de atributo aos heróis para os quais você definiu um modelo?"/>
+        <string id="focus_automatic_assignment_option_hint" text="O Hero's Path deve atribuir automaticamente pontos de foco aos heróis para os quais você definiu um modelo?"/>
+        <string id="unselected_perk_random_assignment_option_title" text="Atribuição aleatória de vantagens não selecionadas"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="O Hero's Path deve escolher aleatoriamente uma opção para as vantagens não selecionadas no modelo?"/>
+        <string id="reset_all_perks_on_force_apply_template_title" text="Redefinir todas as vantagens ao aplicar o modelo"/>
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Quando ativado, clicar no botão Aplicar modelo na tela de desenvolvimento do personagem redefinirá todas as vantagens selecionadas antes de aplicar o modelo atribuído. Isso permite que o modelo substitua vantagens que já estavam selecionadas."/>
+    </strings>
+</base>
