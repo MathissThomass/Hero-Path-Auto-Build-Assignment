@@ -16,6 +16,6 @@ internal static class EducationCampaignBehaviorPatches
     [HarmonyPatch("ShowEducationNotification")]
     private static bool BeforeShowEducationNotification(Hero child)
     {
-        return !EducationAutoResolver.ResolveFromNotification(child);
+        return !EducationAutoResolver.TryResolveInsteadOfNotification(child);
     }
 }

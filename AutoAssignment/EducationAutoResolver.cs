@@ -64,7 +64,7 @@ public static class EducationAutoResolver
     }
 
     // Returns false when the stage could not be resolved, so the vanilla notification is still shown as a fallback.
-    internal static bool ResolveFromNotification(Hero child)
+    internal static bool TryResolveInsteadOfNotification(Hero child)
     {
         var template = AutoAssignBehavior.FindPlayerClanHeroTemplate(child);
         return template != null && ResolveCurrentStage(child, template);
