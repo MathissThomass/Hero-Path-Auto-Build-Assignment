@@ -95,27 +95,9 @@ public class TemplateManagerSkillVM : ViewModel
     private void OnPerkSelectedChange(PerkObject perk, bool selected, TemplateManagerPerkVM perkVM)
     {
         _template.SetPerkValue(perk, selected);
-        if (perk.AlternativePerk != null)
-        {
-            RefreshAlternativePerkState(perk.StringId);
-        }
-
         perkVM.RefreshState();
+        Perks.FirstOrDefault(alternativeVm => alternativeVm.Perk == perk.AlternativePerk)?.RefreshState();
         RefreshNumOfUnopenedPerks();
-    }
-
-    private void RefreshAlternativePerkState(string perkStringId)
-    {
-        if (string.IsNullOrEmpty(perkStringId)) return;
-
-        foreach (var perkVM in Perks)
-        {
-            if (perkVM?.Perk.AlternativePerk == null) continue;
-            if (string.IsNullOrEmpty(perkVM.Perk.AlternativePerk.StringId)) continue;
-            if (perkVM.Perk.AlternativePerk.StringId != perkStringId) continue;
-            perkVM.RefreshState();
-            return;
-        }
     }
 
     private bool IsPerkSelected(PerkObject perk)
