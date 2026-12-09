@@ -43,8 +43,7 @@ public class TemplateManagerVM : ViewModel
 
         _templateOrderAtOpen = new List<TemplateManagerCharacter>(_templateManagerCharacterList);
 
-        _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
-        _heroSelectionPopupVm.SetTemplateList(_templateManagerCharacterList);
+        _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM(_templateManagerCharacterList);
 
         int selectedIndex = TemplateHeroUtils.FindTemplateIndexForHero(_templateManagerCharacterList,
             templateManagerState.SelectedHero);
@@ -270,7 +269,7 @@ public class TemplateManagerVM : ViewModel
         }
 
         var currentTemplate = currentTemplateListItemVm.TemplateCharacter;
-        _heroSelectionPopupVm.OpenForTemplate(currentTemplate, _templateManagerCharacterList);
+        _heroSelectionPopupVm.OpenForTemplate(currentTemplate);
     }
 
     private void OnExecuteOpenHeroSelectionForImportPerks()
