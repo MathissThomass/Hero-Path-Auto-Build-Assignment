@@ -12,9 +12,6 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
-    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
-
-    private TemplateManagerCharacter TemplateCharacter { get; }
     private readonly List<TemplateManagerCharacter> _allTemplates;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
@@ -23,11 +20,14 @@ public class TemplateManagerSkillGridVM : ViewModel
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private MBBindingList<TemplateManagerSkillVM> _skillsVM;
     private TemplateManagerSkillVM _currentSkillVM;
-
-    private float _skillPriorityValue = 0f;
+    private float _skillPriorityValue;
 
     // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
+
+    private TemplateManagerCharacter TemplateCharacter { get; }
+
+    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
 
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
         List<TemplateManagerCharacter> allTemplates, Action<TemplateManagerCharacter> onSaveTemplate,
