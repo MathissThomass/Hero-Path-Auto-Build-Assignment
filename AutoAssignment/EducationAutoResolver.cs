@@ -164,20 +164,24 @@ public static class EducationAutoResolver
         return score;
     }
 
-    // Same rule as attribute assignment: the attribute takes the weight of its best skill, not a sum over its skills.
+    // Same rule as attribute assignment: the attribute takes the average of its skills, so it does not win just because it has more skills.
     private static double GetAttributePriorityFactor(TemplateManagerCharacter template, CharacterAttribute attribute)
     {
-        var bestFactor = 0.0;
+        var factorSum = 0.0;
+        var skillCount = 0;
 
         foreach (var templateSkill in template.SkillList)
         {
-            if (AutoAssign.GetAttributesFromSkill(templateSkill.Skill).Contains(attribute))
+            if (!AutoAssign.GetAttributesFromSkill(templateSkill.Skill).Contains(attribute))
             {
-                bestFactor = Math.Max(bestFactor, AutoAssign.CalculatePriorityFactor(templateSkill.SkillPriority));
+                continue;
             }
+
+            factorSum += AutoAssign.CalculatePriorityFactor(templateSkill.SkillPriority);
+            skillCount++;
         }
 
-        return bestFactor;
+        return skillCount == 0 ? 0.0 : factorSum / skillCount;
     }
 
     private static bool TryGetPendingNotification(Hero hero, out EducationMapNotification? notification)
