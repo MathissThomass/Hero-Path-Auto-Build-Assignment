@@ -59,7 +59,7 @@ public class TemplateListVM : ViewModel
 
         if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
         {
-            _heroSelectionPopupVm.RefreshItemListForTemplate();
+            _heroSelectionPopupVm.RefreshItemListForTemplate(_templateManagerCharacterList);
         }
 
         OnPropertyChanged(nameof(ListItemVM));
@@ -155,7 +155,8 @@ public class TemplateListVM : ViewModel
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {
-                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.TemplateCharacter);
+                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.TemplateCharacter,
+                    _templateManagerCharacterList);
             }
         }
     }

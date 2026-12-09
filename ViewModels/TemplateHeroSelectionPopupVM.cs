@@ -21,7 +21,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     public event Action? ModeChanged;
     private HeroDetailsVM? _hoveredHeroDetails;
     private readonly ITeleportationCampaignBehavior _teleportationBehavior;
-    private readonly List<TemplateManagerCharacter> _templateList;
+    private List<TemplateManagerCharacter>? _templateList;
 
     private bool _isConfirmEnabled;
     private bool _isConfirmButtonVisible;
@@ -34,9 +34,8 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private Hero? _pinnedHero;
 
 
-    public TemplateHeroSelectionPopupVM(List<TemplateManagerCharacter> templateList)
+    public TemplateHeroSelectionPopupVM()
     {
-        _templateList = templateList;
         _heroItemList = new MBBindingList<HeroSelectionItemVM>();
         _assignToHeroTitle = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
         _importPerksTitle = new TextObject("{=import_perk_text}Import perks").ToString();
@@ -44,7 +43,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _teleportationBehavior = Campaign.Current.GetCampaignBehavior<ITeleportationCampaignBehavior>();
     }
 
-    public void OpenForTemplate(TemplateManagerCharacter template)
+    public void OpenForTemplate(TemplateManagerCharacter template, List<TemplateManagerCharacter> templateList)
     {
         _currentTemplate = template;
         SetMode(HeroSelectionMode.Multiple);
@@ -53,7 +52,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         IsConfirmEnabled = false;
         IsConfirmButtonVisible = false;
         HeroSelectionTitle = _assignToHeroTitle;
-        RefreshItemListForTemplate();
+        RefreshItemListForTemplate(templateList);
     }
 
     public void OpenForSingleHeroSelection(
@@ -94,11 +93,17 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         ModeChanged?.Invoke();
     }
 
-    public void RefreshItemListForTemplate()
+    public void SetTemplateList(List<TemplateManagerCharacter> templateList)
+    {
+        _templateList = templateList;
+    }
+
+    public void RefreshItemListForTemplate(List<TemplateManagerCharacter> templateList)
     {
         var entries = _currentTemplate != null
-            ? TemplateHeroUtils.GetHeroSelectionEntries(_templateList, _currentTemplate)
+            ? TemplateHeroUtils.GetHeroSelectionEntries(templateList, _currentTemplate)
             : new List<HeroSelectionItem>();
+        ReplaceHeroItems(entries);
     }
 
     private void RefreshItemList()
@@ -173,7 +178,9 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private HeroDetailsVM BuildHeroDetails(Hero hero)
     {
-        var assignedTemplate = TemplateHeroUtils.FindHeroAssignedTemplate(hero, _templateList);
+        var assignedTemplate = _templateList != null
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, _templateList)
+            : null;
         return new HeroDetailsVM(hero, _teleportationBehavior, assignedTemplate);
     }
 
