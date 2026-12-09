@@ -112,7 +112,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         var currentHero = CurrentHero;
         return currentHero == null
             ? null
-            : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
+            : TemplateHeroUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
     }
 
     [DataSourceMethod]

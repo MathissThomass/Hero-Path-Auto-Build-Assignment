@@ -108,7 +108,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private void RefreshItemList()
     {
-        ReplaceHeroItems(TemplateHeroUtils.GetHeroSelectionEntries());
+        ReplaceHeroItems(TemplateHeroUtils.GetHeroEntriesForPerkImport());
     }
 
     private void ReplaceHeroItems(IEnumerable<HeroSelectionItem> entries)
@@ -179,7 +179,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private HeroDetailsVM BuildHeroDetails(Hero hero)
     {
         var assignedTemplate = _templateList != null
-            ? CharacterUtils.FindHeroAssignedTemplate(hero, _templateList)
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, _templateList)
             : null;
         return new HeroDetailsVM(hero, _teleportationBehavior, assignedTemplate);
     }

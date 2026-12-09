@@ -35,7 +35,7 @@ public static class TemplateHeroUtils
             .ToList();
     }
 
-    public static List<HeroSelectionItem> GetHeroSelectionEntries()
+    public static List<HeroSelectionItem> GetHeroEntriesForPerkImport()
     {
         var result = new List<HeroSelectionItem>();
 
@@ -58,6 +58,20 @@ public static class TemplateHeroUtils
         return result;
     }
 
+    public static TemplateManagerCharacter? FindHeroAssignedTemplate(Hero hero,
+        List<TemplateManagerCharacter> templateList)
+    {
+        foreach (var template in templateList)
+        {
+            if (template.HeroList.Contains(hero))
+            {
+                return template;
+            }
+        }
+
+        return null;
+    }
+    
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)
     {
         if (hero == null)

@@ -86,20 +86,6 @@ public static class CharacterUtils
         return skills;
     }
 
-    public static TemplateManagerCharacter? FindHeroAssignedTemplate(Hero hero,
-        List<TemplateManagerCharacter> templateList)
-    {
-        foreach (var template in templateList)
-        {
-            if (template.HeroList.Contains(hero))
-            {
-                return template;
-            }
-        }
-
-        return null;
-    }
-
     public static CharacterAttribute? GetAttributeFromSkill(SkillObject skill)
     {
         return SkillToAttribute.TryGetValue(skill, out var attribute)

@@ -70,7 +70,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
     {
         // The clan is checked first because these events are raised for any hero of the game.
         return hero.Clan == Clan.PlayerClan
-            ? CharacterUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
             : null;
     }
 }
