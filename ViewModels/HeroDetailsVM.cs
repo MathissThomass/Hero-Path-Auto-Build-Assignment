@@ -37,11 +37,12 @@ public class HeroDetailsVM : ViewModel
         UseVanillaSkillGrid = !UseWarSailsSkillGrid;
 
         var skills = CharacterUtils.GetSkillsInGridOrder();
-        AttributesVm = BuildAttributeHeaders(hero, skills);
+        AttributesVm = BuildAttributeHeaders(hero, skills, UseWarSailsSkillGrid);
         SkillsVm = BuildSkillOverviews(hero, skills);
     }
-    
-    private MBBindingList<HeroAttributeHeaderVM> BuildAttributeHeaders(Hero hero, IReadOnlyList<SkillObject> skills)
+
+    private MBBindingList<HeroAttributeHeaderVM> BuildAttributeHeaders(Hero hero, IReadOnlyList<SkillObject> skills,
+        bool useWarSailsSkillGrid)
     {
         var attributeHeaders = new MBBindingList<HeroAttributeHeaderVM>();
 
@@ -55,7 +56,7 @@ public class HeroDetailsVM : ViewModel
             }
         }
 
-        if (UseWarSailsSkillGrid)
+        if (useWarSailsSkillGrid)
         {
             attributeHeaders.Add(new HeroAttributeHeaderVM());
         }
