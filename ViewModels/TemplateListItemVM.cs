@@ -54,7 +54,7 @@ public class TemplateListItemVM : ViewModel
         _onDropped(draggedItem, this);
     }
 
-    private void OnTemplateSelected()
+    private void ExecuteSelectTemplate()
     {
         IsInspected = true;
         _onTemplateSelection(this);

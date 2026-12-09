@@ -22,7 +22,7 @@
                     </Children>
                 </ListPanel>
                 <ButtonWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                              Command.Click="OnTemplateSelected" Brush="Clan.Item.Tuple"
+                              Command.Click="ExecuteSelectTemplate" Brush="Clan.Item.Tuple"
                               DoNotPassEventsToChildren="true" IsSelected="@IsInspected"
                               AcceptDrag="true" DragWidget="DragGhost">
                     <Children>
