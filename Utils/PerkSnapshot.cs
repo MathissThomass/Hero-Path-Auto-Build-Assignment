@@ -7,23 +7,20 @@ using TaleWorlds.ObjectSystem;
 namespace HeroPathAutoBuildAssignment.Utils;
 
 /// <summary>
-/// Remembers the perks a hero had before "Apply Template" clears them (option "Reset all perks using Apply Template"),
+/// Remembers the perks each hero had before "Apply Template" clears them (option "Reset all perks using Apply Template"),
 /// so that cancelling or resetting the Character Developer screen gives them back.
 /// Lifecycle: <see cref="TakeAndClear"/> on apply, then <see cref="Restore"/> on cancel or reset, or <see cref="Discard"/> once the screen is confirmed.
 /// </summary>
 internal static class PerkSnapshot
 {
-    private static Hero? _snapshotHero;
-    private static List<PerkObject>? _snapshotPerks;
+    private static readonly Dictionary<Hero, List<PerkObject>> PerksByHero = new();
 
-    // Only the first clear is recorded, so applying twice before leaving the screen still restores the original perks.
+    // Only the first clear of each hero is recorded, so applying twice before leaving the screen still restores the original perks.
     public static void TakeAndClear(Hero hero)
     {
-        if (_snapshotHero != hero)
+        if (!PerksByHero.ContainsKey(hero))
         {
-            Restore();
-            _snapshotHero = hero;
-            _snapshotPerks = PerkObject.All
+            PerksByHero[hero] = PerkObject.All
                 .Where(hero.GetPerkValue)
                 .ToList();
         }
@@ -33,13 +30,16 @@ internal static class PerkSnapshot
 
     public static bool Restore()
     {
-        if (_snapshotHero == null || _snapshotPerks == null)
+        if (PerksByHero.Count == 0)
             return false;
 
-        foreach (var perk in _snapshotPerks)
+        foreach (var heroPerks in PerksByHero)
         {
-            if (!_snapshotHero.GetPerkValue(perk))
-                _snapshotHero.HeroDeveloper.AddPerk(perk);
+            foreach (var perk in heroPerks.Value)
+            {
+                if (!heroPerks.Key.GetPerkValue(perk))
+                    heroPerks.Key.HeroDeveloper.AddPerk(perk);
+            }
         }
 
         Discard();
@@ -48,7 +48,6 @@ internal static class PerkSnapshot
 
     public static void Discard()
     {
-        _snapshotHero = null;
-        _snapshotPerks = null;
+        PerksByHero.Clear();
     }
 }
