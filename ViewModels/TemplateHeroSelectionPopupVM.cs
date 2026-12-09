@@ -168,7 +168,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private void OnHeroHovered(Hero? hero)
     {
-        if (_pinnedHero == hero)
+        if (_pinnedHero != null)
         {
             return;
         }
