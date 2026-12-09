@@ -11,13 +11,12 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 public class TemplateManagerSkillVM : ViewModel
 {
     public SkillObject Skill { get; }
-    
+
     private string _nameText;
     private string _skillId;
     private MBBindingList<TemplateManagerPerkVM> _perks;
     private TemplateManagerCharacter _template;
     private bool _isInspected;
-    private float _learningRate;
     private int _fullLearningRateLevel;
     private bool _canLearnSkill;
     private int _level;
@@ -40,22 +39,23 @@ public class TemplateManagerSkillVM : ViewModel
         RefreshPerks();
         RefreshNumOfUnopenedPerks();
     }
-    
+
     private void InitializeFromTemplate()
     {
         var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(Skill);
         CanLearnSkill = true;
-        FullLearningRateLevel  = maxSkillLevel;
+        FullLearningRateLevel = maxSkillLevel;
         Level = maxSkillLevel;
         MaxLevel = maxSkillLevel;
     }
-    
+
     public void RefreshSkillPerksState()
     {
         foreach (var perkVM in Perks)
         {
             perkVM.RefreshState();
         }
+
         RefreshNumOfUnopenedPerks();
     }
 
@@ -80,7 +80,6 @@ public class TemplateManagerSkillVM : ViewModel
             if (perk.AlternativePerk == null)
             {
                 altType = TemplateManagerPerkVM.PerkAlternativeType.NoAlternative;
-
             }
             else
             {
@@ -88,11 +87,11 @@ public class TemplateManagerSkillVM : ViewModel
                     ? TemplateManagerPerkVM.PerkAlternativeType.FirstAlternative
                     : TemplateManagerPerkVM.PerkAlternativeType.SecondAlternative;
             }
-            
+
             Perks.Add(new TemplateManagerPerkVM(perk, altType, IsPerkSelected, OnPerkSelectedChange));
         }
     }
-    
+
     private void RefreshNumOfUnopenedPerks()
     {
         int num = 0;
@@ -105,6 +104,7 @@ public class TemplateManagerSkillVM : ViewModel
                 num++;
             }
         }
+
         NumOfUnopenedPerks = num;
     }
 
@@ -115,6 +115,7 @@ public class TemplateManagerSkillVM : ViewModel
         {
             RefreshAlternativePerkState(perk.StringId);
         }
+
         perkVM.RefreshState();
         RefreshNumOfUnopenedPerks();
     }
@@ -122,7 +123,7 @@ public class TemplateManagerSkillVM : ViewModel
     private void RefreshAlternativePerkState(string perkStringId)
     {
         if (string.IsNullOrEmpty(perkStringId)) return;
-        
+
         foreach (var perkVM in Perks)
         {
             if (perkVM?.Perk.AlternativePerk == null) continue;
@@ -137,7 +138,7 @@ public class TemplateManagerSkillVM : ViewModel
     {
         return _template.GetPerkValue(perk);
     }
-    
+
     [DataSourceProperty]
     public MBBindingList<TemplateManagerPerkVM> Perks
     {
@@ -175,20 +176,6 @@ public class TemplateManagerSkillVM : ViewModel
             if (value != _canLearnSkill)
             {
                 _canLearnSkill = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public float LearningRate
-    {
-        get => _learningRate;
-        set
-        {
-            if (value != _learningRate)
-            {
-                _learningRate = value;
                 OnPropertyChangedWithValue(value);
             }
         }
@@ -281,11 +268,9 @@ public class TemplateManagerSkillVM : ViewModel
         }
     }
 
-    [DataSourceProperty]
-    public string SkillPriorityText => _skillPriority.ToString("0.##");
+    [DataSourceProperty] public string SkillPriorityText => _skillPriority.ToString("0.##");
 
-    [DataSourceProperty]
-    public bool HasSkillPriority => _skillPriority != 0f;
+    [DataSourceProperty] public bool HasSkillPriority => _skillPriority != 0f;
 
     [DataSourceProperty]
     public int NumOfUnopenedPerks

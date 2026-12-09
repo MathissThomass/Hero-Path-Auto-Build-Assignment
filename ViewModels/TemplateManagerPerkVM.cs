@@ -26,7 +26,7 @@ public class TemplateManagerPerkVM : ViewModel
         FirstAlternative,
         SecondAlternative
     }
-    
+
     public readonly PerkObject Perk;
     private readonly Concept? _perkConceptObj;
     private PerkStates _currentState = PerkStates.None;
@@ -35,12 +35,12 @@ public class TemplateManagerPerkVM : ViewModel
     private int _level;
     private int _alternativeType;
     private int _perkState = -1;
-    private bool _isTutorialHighlightEnabled;
     readonly Action<PerkObject, bool, TemplateManagerPerkVM> _onPerkSelectedChange;
     private readonly Func<PerkObject, bool> _getIsPerkSelected;
     private bool HasAlternativeAndSelected => Perk.AlternativePerk != null && _getIsPerkSelected(Perk.AlternativePerk);
 
-    public TemplateManagerPerkVM(PerkObject perk, PerkAlternativeType alternativeType, Func<PerkObject, bool> getIsPerkSelected,
+    public TemplateManagerPerkVM(PerkObject perk, PerkAlternativeType alternativeType,
+        Func<PerkObject, bool> getIsPerkSelected,
         Action<PerkObject, bool, TemplateManagerPerkVM> onPerkSelectedChange)
     {
         AlternativeType = (int)alternativeType;
@@ -50,10 +50,10 @@ public class TemplateManagerPerkVM : ViewModel
         Level = (int)perk.RequiredSkillValue;
         Hint = new BasicTooltipViewModel(() => CampaignUIHelper.GetPerkEffectText(perk, true));
         _perkConceptObj = Concept.All.SingleOrDefault(c => c.StringId == "str_game_objects_perks");
-        _getIsPerkSelected =  getIsPerkSelected;
+        _getIsPerkSelected = getIsPerkSelected;
         RefreshState();
     }
-    
+
     public void RefreshState()
     {
         bool isSelected = _getIsPerkSelected(Perk);
@@ -62,11 +62,13 @@ public class TemplateManagerPerkVM : ViewModel
             CurrentState = PerkStates.EarnedAndActive;
             return;
         }
+
         if (Perk.AlternativePerk != null && _getIsPerkSelected(Perk.AlternativePerk))
         {
             CurrentState = PerkStates.EarnedAndNotActive;
             return;
         }
+
         CurrentState = PerkStates.EarnedButNotSelected;
     }
 
@@ -82,7 +84,7 @@ public class TemplateManagerPerkVM : ViewModel
             }
         }
     }
-    
+
     private void ExecuteShowPerkConcept()
     {
         if (_perkConceptObj != null)
@@ -97,20 +99,6 @@ public class TemplateManagerPerkVM : ViewModel
         {
             bool currentlySelected = _getIsPerkSelected(Perk);
             _onPerkSelectedChange(Perk, !currentlySelected, this);
-        }
-    }
-    
-    [DataSourceProperty]
-    public bool IsTutorialHighlightEnabled
-    {
-        get => _isTutorialHighlightEnabled;
-        set
-        {
-            if (value != _isTutorialHighlightEnabled)
-            {
-                _isTutorialHighlightEnabled = value;
-                OnPropertyChangedWithValue(value);
-            }
         }
     }
 
