@@ -103,9 +103,10 @@ public class TemplateManagerVM : ViewModel
     {
         TemplateBackupManager.CreateBackup();
 
+        // Saved directly: the screen closes right after, so the template list is not rebuilt for each saved template.
         foreach (var template in _templateManagerCharacterList)
         {
-            _skillGridByTemplate[template].SaveUsingCurrentName();
+            TemplateSaveManager.SaveTemplate(template);
         }
 
         TemplateOrderStore.Save(_templateManagerCharacterList.Select(template => template.Name));

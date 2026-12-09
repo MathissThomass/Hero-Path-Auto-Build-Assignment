@@ -43,6 +43,8 @@ public static class TemplateSaveManager
     {
         var dto = TemplateCharacterDto.FromModel(template);
         SaveTemplate(dto);
+        // The saved file is the new reference for unsaved changes detection.
+        template.UpdateSavedStateSnapshot();
     }
 
     private static TemplateCharacterDto LoadTemplateFromFile(string filePath)
