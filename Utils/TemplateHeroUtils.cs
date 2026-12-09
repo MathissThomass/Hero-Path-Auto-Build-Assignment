@@ -43,7 +43,7 @@ public static class TemplateHeroUtils
         if (clan == null)
             return result;
 
-        var clanHeroes = clan.Heroes.Where(h => h.IsAlive).ToList();
+        var clanHeroes = clan.Heroes.Where(hero => hero.IsAlive).ToList();
 
         foreach (var hero in clanHeroes)
         {
@@ -71,7 +71,7 @@ public static class TemplateHeroUtils
 
         return null;
     }
-    
+
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)
     {
         if (hero == null)

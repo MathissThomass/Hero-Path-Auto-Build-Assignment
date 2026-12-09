@@ -137,7 +137,7 @@ public class TemplateListVM : ViewModel
             _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
         }
 
-        var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
+        var index = _listItemVm.FindIndex(listItem => listItem.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
         _templateManagerCharacterList[index].IsNameConfirmed = true;
@@ -176,7 +176,7 @@ public class TemplateListVM : ViewModel
 
     private string GenerateUniqueName(string baseName)
     {
-        var existingNames = _templateManagerCharacterList.Select(t => t.Name).ToList();
+        var existingNames = _templateManagerCharacterList.Select(template => template.Name).ToList();
 
         if (!existingNames.Contains(baseName))
         {
