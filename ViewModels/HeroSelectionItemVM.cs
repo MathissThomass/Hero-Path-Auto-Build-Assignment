@@ -9,16 +9,13 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class HeroSelectionItemVM : ViewModel
 {
-    private bool _isEnabled;
-    private bool _isSelected;
-    private string _nameText;
-    private CharacterImageIdentifierVM _visual;
     public readonly Hero Hero;
     private readonly Action<bool, Hero> _onHeroSelected;
     private readonly Action<Hero?> _onHeroHovered;
     private readonly Action<Hero> _onHeroDetailsPinned;
+    private bool _isEnabled;
+    private bool _isSelected;
     private bool _isHeroDetailsPinned;
-    private bool _isChild;
 
     public HeroSelectionItemVM(Hero hero, bool isEnabled, bool isSelected, Action<bool, Hero> onHeroSelected,
         Action<Hero?> onHeroHovered, Action<Hero> onHeroDetailsPinned)
@@ -26,8 +23,8 @@ public class HeroSelectionItemVM : ViewModel
         Hero = hero;
         _isEnabled = isEnabled;
         _isSelected = isSelected;
-        _nameText = hero.Name.ToString();
-        _visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
+        NameText = hero.Name.ToString();
+        Visual = new CharacterImageIdentifierVM(CampaignUIHelper.GetCharacterCode(Hero.CharacterObject, true));
         _onHeroSelected = onHeroSelected;
         _onHeroHovered = onHeroHovered;
         _onHeroDetailsPinned = onHeroDetailsPinned;
@@ -52,6 +49,12 @@ public class HeroSelectionItemVM : ViewModel
     
     private void ExecutePinHeroDetails() => _onHeroDetailsPinned(Hero);
 
+    [DataSourceProperty] public string NameText { get; }
+
+    [DataSourceProperty] public CharacterImageIdentifierVM Visual { get; }
+
+    [DataSourceProperty] public bool IsChild { get; }
+    
     [DataSourceProperty]
     public bool IsEnabled
     {
@@ -79,34 +82,6 @@ public class HeroSelectionItemVM : ViewModel
             }
         }
     }
-
-    [DataSourceProperty]
-    public string NameText
-    {
-        get => _nameText;
-        set
-        {
-            if (value != _nameText)
-            {
-                _nameText = value;
-                OnPropertyChanged();
-            }
-        }
-    }
-
-    [DataSourceProperty]
-    public CharacterImageIdentifierVM Visual
-    {
-        get => _visual;
-        set
-        {
-            if (value != _visual)
-            {
-                _visual = value;
-                OnPropertyChanged();
-            }
-        }
-    }
     
     [DataSourceProperty]
     public bool IsHeroDetailsPinned
@@ -118,20 +93,6 @@ public class HeroSelectionItemVM : ViewModel
             {
                 _isHeroDetailsPinned = value;
                 OnPropertyChanged();
-            }
-        }
-    }
-    
-    [DataSourceProperty]
-    public bool IsChild
-    {
-        get => _isChild;
-        set
-        {
-            if (value != _isChild)
-            {
-                _isChild = value;
-                OnPropertyChangedWithValue(value);
             }
         }
     }
