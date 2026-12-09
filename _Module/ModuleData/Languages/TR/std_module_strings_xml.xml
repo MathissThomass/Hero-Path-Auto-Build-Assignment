@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Hero's Path, şablon atadığınız kahramanlara nitelik puanlarını otomatik olarak atasın mı?"/>
         <string id="focus_automatic_assignment_option_hint" text="Hero's Path, şablon atadığınız kahramanlara odak puanlarını otomatik olarak atasın mı?"/>
         <string id="unselected_perk_random_assignment_option_title" text="Seçilmemiş yetkinlikleri rastgele atama"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path, şablondaki seçilmemiş yetkinlikler için rastgele bir seçim yapsın mı?"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path, şablondaki seçilmemiş yetkinlikler için rastgele bir seçim yapsın mı?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Şablonu Uygula ile tüm yetkinlikleri sıfırla"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Etkinleştirildiğinde, Karakter Geliştirici ekranındaki Şablonu Uygula düğmesine tıklamak, atanmış şablon uygulanmadan önce seçili tüm yetkinlikleri sıfırlar. Böylece şablon daha önce seçilmiş yetkinliklerin yerini alabilir."/>
     </strings>

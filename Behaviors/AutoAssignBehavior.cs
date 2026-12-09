@@ -15,6 +15,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         CampaignEvents.HeroGainedSkill.AddNonSerializedListener(this, OnHeroGainedSkill);
         CampaignEvents.HeroLevelledUp.AddNonSerializedListener(this, OnHeroLevelledUp);
         CampaignEvents.OnGameLoadFinishedEvent.AddNonSerializedListener(this, OnGameLoadFinished);
+        CampaignEvents.OnSessionLaunchedEvent.AddNonSerializedListener(this, OnSessionLaunched);
         CampaignEvents.HeroKilledEvent.AddNonSerializedListener(this, OnHeroDied);
     }
 
@@ -46,6 +47,11 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
         AutoAssign.AssignAttributeAndFocusPoints(new HeroAutoAssignTarget(hero), heroTemplate);
     }
+    
+    private static void OnSessionLaunched(CampaignGameStarter campaignGameStarter)
+    {
+        TemplateStore.Instance.LoadFromDisk();
+    }
 
     private static void OnGameLoadFinished()
     {
@@ -70,7 +76,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
     {
         // The clan is checked first because these events are raised for any hero of the game.
         return hero.Clan == Clan.PlayerClan
-            ? CharacterUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
             : null;
     }
 }

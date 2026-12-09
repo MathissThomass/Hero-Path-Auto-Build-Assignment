@@ -35,7 +35,7 @@ public static class TemplateHeroUtils
             .ToList();
     }
 
-    public static List<HeroSelectionItem> GetHeroSelectionEntries()
+    public static List<HeroSelectionItem> GetHeroEntriesForPerkImport()
     {
         var result = new List<HeroSelectionItem>();
 
@@ -43,7 +43,7 @@ public static class TemplateHeroUtils
         if (clan == null)
             return result;
 
-        var clanHeroes = clan.Heroes.Where(h => h.IsAlive).ToList();
+        var clanHeroes = clan.Heroes.Where(hero => hero.IsAlive).ToList();
 
         foreach (var hero in clanHeroes)
         {
@@ -56,6 +56,20 @@ public static class TemplateHeroUtils
         }
 
         return result;
+    }
+
+    public static TemplateManagerCharacter? FindHeroAssignedTemplate(Hero hero,
+        List<TemplateManagerCharacter> templateList)
+    {
+        foreach (var template in templateList)
+        {
+            if (template.HeroList.Contains(hero))
+            {
+                return template;
+            }
+        }
+
+        return null;
     }
 
     public static int FindTemplateIndexForHero(List<TemplateManagerCharacter> templates, Hero? hero)

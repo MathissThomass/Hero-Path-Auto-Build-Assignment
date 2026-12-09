@@ -34,7 +34,8 @@ internal static class TemplateOrderStore
     public static void Rename(string oldName, string newName)
     {
         var order = Load();
-        var index = order.FindIndex(n => string.Equals(n, oldName, StringComparison.OrdinalIgnoreCase));
+        var index = order.FindIndex(templateName =>
+            string.Equals(templateName, oldName, StringComparison.OrdinalIgnoreCase));
         if (index < 0)
         {
             return;
@@ -47,7 +48,7 @@ internal static class TemplateOrderStore
     public static void Remove(string name)
     {
         var order = Load();
-        if (order.RemoveAll(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)) > 0)
+        if (order.RemoveAll(templateName => string.Equals(templateName, name, StringComparison.OrdinalIgnoreCase)) > 0)
         {
             Save(order);
         }
@@ -66,11 +67,12 @@ internal static class TemplateOrderStore
         }
 
         return templates
-            .OrderBy(t => positions.TryGetValue(t.Name, out var p) ? p : int.MaxValue)
-            .ThenBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
+            .OrderBy(template =>
+                positions.TryGetValue(template.Name, out var savedPosition) ? savedPosition : int.MaxValue)
+            .ThenBy(template => template.Name, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
     }
-    
+
     private static List<string> Load()
     {
         try

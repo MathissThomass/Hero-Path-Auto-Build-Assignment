@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Должен ли Hero's Path автоматически распределять очки характеристик героям, которым назначен шаблон?"/>
         <string id="focus_automatic_assignment_option_hint" text="Должен ли Hero's Path автоматически распределять очки фокуса героям, которым назначен шаблон?"/>
         <string id="unselected_perk_random_assignment_option_title" text="Случайный выбор невыбранных перков"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Должен ли Hero's Path случайным образом выбирать перки для невыбранных вариантов в шаблоне?"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Должен ли Hero's Path случайным образом выбирать перки для невыбранных вариантов в шаблоне?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Сбрасывать все перки при применении шаблона"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Если включено, нажатие кнопки «Применить шаблон» на экране развития персонажа сбросит все выбранные перки перед применением назначенного шаблона. Это позволит шаблону заменить перки, которые уже были выбраны."/>
     </strings>

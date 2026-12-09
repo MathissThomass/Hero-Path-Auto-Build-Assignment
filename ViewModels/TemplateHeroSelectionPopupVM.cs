@@ -22,7 +22,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private HeroDetailsVM? _hoveredHeroDetails;
     private readonly ITeleportationCampaignBehavior _teleportationBehavior;
     private List<TemplateManagerCharacter>? _templateList;
-    
+
     private bool _isConfirmEnabled;
     private bool _isConfirmButtonVisible;
     private bool _isHeroListOpen;
@@ -30,10 +30,9 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     private string _heroSelectionTitle;
     private readonly string _assignToHeroTitle;
     private readonly string _importPerksTitle;
-    
+
     private Hero? _pinnedHero;
-    private bool _isHeroDetailsPinned;
-    
+
 
     public TemplateHeroSelectionPopupVM()
     {
@@ -93,12 +92,12 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         OnPropertyChanged(nameof(CurrentMode));
         ModeChanged?.Invoke();
     }
-    
+
     public void SetTemplateList(List<TemplateManagerCharacter> templateList)
     {
         _templateList = templateList;
     }
-    
+
     public void RefreshItemListForTemplate(List<TemplateManagerCharacter> templateList)
     {
         var entries = _currentTemplate != null
@@ -109,9 +108,9 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private void RefreshItemList()
     {
-        ReplaceHeroItems(TemplateHeroUtils.GetHeroSelectionEntries());
+        ReplaceHeroItems(TemplateHeroUtils.GetHeroEntriesForPerkImport());
     }
-    
+
     private void ReplaceHeroItems(IEnumerable<HeroSelectionItem> entries)
     {
         ClearHeroDetailsPin();
@@ -142,7 +141,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
                 }
             }
 
-            if (_isHeroDetailsPinned && _pinnedHero == hero)
+            if (_pinnedHero == hero)
             {
                 HoveredHeroDetails = BuildHeroDetails(hero);
             }
@@ -166,39 +165,39 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
         IsConfirmEnabled = _selectedHero != null;
     }
-    
+
     private void OnHeroHovered(Hero? hero)
     {
-        if (_isHeroDetailsPinned)
+        if (_pinnedHero != null)
         {
             return;
         }
 
         HoveredHeroDetails = hero != null ? BuildHeroDetails(hero) : null;
     }
-    
+
     private HeroDetailsVM BuildHeroDetails(Hero hero)
     {
         var assignedTemplate = _templateList != null
-            ? CharacterUtils.FindHeroAssignedTemplate(hero, _templateList)
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, _templateList)
             : null;
         return new HeroDetailsVM(hero, _teleportationBehavior, assignedTemplate);
     }
-    
+
     private void OnHeroDetailsPinned(Hero hero)
     {
-        if (_isHeroDetailsPinned && _pinnedHero == hero)
+        if (_pinnedHero == hero)
         {
             ClearHeroDetailsPin();
             return;
         }
 
         _pinnedHero = hero;
-        IsDetailsHeroPinned = true;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
         HoveredHeroDetails = BuildHeroDetails(hero);
         UpdatePinnedHeroDetailsFlags();
     }
-    
+
     private void ExecuteUnpin()
     {
         ClearHeroDetailsPin();
@@ -207,8 +206,13 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     private void ClearHeroDetailsPin()
     {
+        if (_pinnedHero == null)
+        {
+            return;
+        }
+
         _pinnedHero = null;
-        IsDetailsHeroPinned = false;
+        OnPropertyChanged(nameof(IsDetailsHeroPinned));
         UpdatePinnedHeroDetailsFlags();
     }
 
@@ -292,9 +296,9 @@ public class TemplateHeroSelectionPopupVM : ViewModel
     }
 
     [DataSourceProperty]
-    public string ConfirmSelectionText { get; set; } =
+    public string ConfirmSelectionText { get; } =
         new TextObject("{=import_perk_text}Import perks").ToString();
-    
+
     [DataSourceProperty]
     public bool IsHeroListOpen
     {
@@ -308,7 +312,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             }
         }
     }
-    
+
     [DataSourceProperty]
     public HeroDetailsVM? HoveredHeroDetails
     {
@@ -324,20 +328,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         }
     }
 
-    [DataSourceProperty]
-    public bool IsDetailsVisible => _hoveredHeroDetails != null;
-    
-    [DataSourceProperty]
-    public bool IsDetailsHeroPinned
-    {
-        get => _isHeroDetailsPinned;
-        set
-        {
-            if (value != _isHeroDetailsPinned)
-            {
-                _isHeroDetailsPinned = value;
-                OnPropertyChanged();
-            }
-        }
-    }
+    [DataSourceProperty] public bool IsDetailsVisible => _hoveredHeroDetails != null;
+
+    [DataSourceProperty] public bool IsDetailsHeroPinned => _pinnedHero != null;
 }

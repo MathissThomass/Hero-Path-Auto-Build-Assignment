@@ -20,9 +20,6 @@ public class TemplateManagerVM : ViewModel
     private readonly TemplateListVM _templateListVM;
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private TemplateManagerCharacter _currentTemplate;
-    private string _cancelLbl;
-    private string _doneLbl;
-    private HintViewModel _resetHint;
     private bool _hasOrderChanged;
     private SkillObject? _lastSelectedSkill;
     private readonly List<TemplateManagerCharacter> _templateOrderAtOpen;
@@ -60,25 +57,12 @@ public class TemplateManagerVM : ViewModel
             OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign, OnTemplateMoved,
             selectedIndex);
 
-        _cancelLbl = new TextObject("{=3CpNUnVl}Cancel").ToString();
-        _doneLbl = new TextObject("{=WiNRdfsm}Done").ToString();
-        _resetHint = new HintViewModel(GameTexts.FindText("str_reset"));
         HeroesAssignedAtOpen = CollectAssignedHeroes(_templateManagerCharacterList);
         _heroSelectionPopupVm.ModeChanged += () =>
         {
             _templateListVM.OnHeroSelectionModeChanged();
             TemplateSkillGridVM?.OnHeroSelectionModeChanged();
         };
-        RefreshValues();
-    }
-
-    public override void RefreshValues()
-    {
-        base.RefreshValues();
-        OnPropertyChanged(nameof(CancelLbl));
-        OnPropertyChanged(nameof(DoneLbl));
-        OnPropertyChanged(nameof(TemplateListVM));
-        OnPropertyChanged(nameof(TemplateSkillGridVM));
     }
 
     public void ExecuteCancel()
@@ -104,9 +88,10 @@ public class TemplateManagerVM : ViewModel
     {
         TemplateBackupManager.CreateBackup();
 
+        // Saved directly: the screen closes right after, so the template list is not rebuilt for each saved template.
         foreach (var template in _templateManagerCharacterList)
         {
-            _skillGridByTemplate[template].SaveUsingCurrentName();
+            TemplateSaveManager.SaveTemplate(template);
         }
 
         TemplateOrderStore.Save(_templateManagerCharacterList.Select(template => template.Name));
@@ -290,47 +275,11 @@ public class TemplateManagerVM : ViewModel
         SetCurrentTemplate(_templateManagerCharacterList[newIndex]);
     }
 
-    [DataSourceProperty]
-    public string CancelLbl
-    {
-        get => _cancelLbl;
-        set
-        {
-            if (_cancelLbl != value)
-            {
-                _cancelLbl = value;
-                OnPropertyChanged();
-            }
-        }
-    }
+    [DataSourceProperty] public string CancelLbl { get; } = new TextObject("{=3CpNUnVl}Cancel").ToString();
 
-    [DataSourceProperty]
-    public string DoneLbl
-    {
-        get => _doneLbl;
-        set
-        {
-            if (_doneLbl != value)
-            {
-                _doneLbl = value;
-                OnPropertyChanged();
-            }
-        }
-    }
+    [DataSourceProperty] public string DoneLbl { get; } = new TextObject("{=WiNRdfsm}Done").ToString();
 
-    [DataSourceProperty]
-    public HintViewModel ResetHint
-    {
-        get => _resetHint;
-        set
-        {
-            if (value != _resetHint)
-            {
-                _resetHint = value;
-                OnPropertyChangedWithValue(value);
-            }
-        }
-    }
+    [DataSourceProperty] public HintViewModel ResetHint { get; } = new(GameTexts.FindText("str_reset"));
 
     [DataSourceProperty]
     public TemplateManagerSkillGridVM? TemplateSkillGridVM =>
@@ -338,9 +287,8 @@ public class TemplateManagerVM : ViewModel
 
     [DataSourceProperty] public TemplateListVM TemplateListVM => _templateListVM;
 
-    [DataSourceProperty]
-    public TemplateHeroSelectionPopupVM HeroSelectionPopupVm => _heroSelectionPopupVm;
+    [DataSourceProperty] public TemplateHeroSelectionPopupVM HeroSelectionPopupVm => _heroSelectionPopupVm;
 
     [DataSourceProperty]
-    public string TitleTemplateText { get; set; } = new TextObject("{=templates_title}Templates").ToString();
+    public string TitleTemplateText { get; } = new TextObject("{=templates_title}Templates").ToString();
 }

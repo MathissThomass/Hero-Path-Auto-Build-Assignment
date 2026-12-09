@@ -20,7 +20,7 @@ public class HeroAutoAssignTarget(Hero hero) : IAutoAssignTarget
     public int GetFocus(SkillObject skill) =>
         hero.HeroDeveloper.GetFocus(skill);
 
-    public bool GetPerkValue(PerkObject perk) =>
+    public bool IsPerkSelected(PerkObject perk) =>
         hero.HeroDeveloper.GetPerkValue(perk);
     
     // No pending selection outside the Character Developer, so applied equals selected.

@@ -69,20 +69,13 @@
                                     </Children>
                                 </Widget>
 
-                                <ButtonWidget Id="ConfirmSelection" DoNotPassEventsToChildren="true"
-                                              WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                              SuggestedWidth="180" SuggestedHeight="40"
-                                              Brush="@ConfirmButtonBrushStringId"
-                                              VerticalAlignment="Bottom" MarginBottom="20"
-                                              HorizontalAlignment="Center" IsVisible="@IsConfirmButtonVisible"
-                                              IsEnabled="@IsConfirmEnabled"
-                                              Command.Click="ExecuteConfirmSelection">
-                                    <Children>
-                                        <RichTextWidget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent"
-                                                        Brush="OverlayPopup.ButtonText" Brush.FontSize="20"
-                                                        Text="@ConfirmSelectionText"/>
-                                    </Children>
-                                </ButtonWidget>
+                                <TemplateActionButton Id="ConfirmSelection"
+                                                      VerticalAlignment="Bottom" MarginBottom="20"
+                                                      HorizontalAlignment="Center" IsVisible="@IsConfirmButtonVisible"
+                                                      Parameter.IsEnabled="@IsConfirmEnabled"
+                                                      Parameter.ButtonBrush="@ConfirmButtonBrushStringId"
+                                                      Parameter.ButtonText="@ConfirmSelectionText"
+                                                      Parameter.ButtonAction="ExecuteConfirmSelection"/>
 
                             </Children>
                         </ScrollablePanel>

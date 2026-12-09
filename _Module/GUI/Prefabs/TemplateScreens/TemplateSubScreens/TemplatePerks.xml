@@ -47,14 +47,6 @@
                                                 Sprite="CharacterDeveloper\progress_bar_fill" Color="#00FF00FF"/>
                                     </Children>
                                 </Widget>
-                                <ValueBasedVisibilityWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed"
-                                                            SuggestedWidth="40"
-                                                            SuggestedHeight="70" Sprite="CharacterDeveloper\indicator"
-                                                            Color="#ADAD49FF" IndexToBeVisibleFloat="1"
-                                                            WatchType="BiggerThanEqual"
-                                                            IndexToWatchFloat="@LearningRate"
-                                                            PositionXOffset="19" PositionYOffset="46"
-                                                            HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
                             </Children>
                         </Widget>
                         <ListPanel Id="PercentageIndicatorWidget" WidthSizePolicy="StretchToParent"
@@ -73,9 +65,6 @@
                                         Sprite="CharacterDeveloper\progress_bar_stick" ColorFactor="1.5"/>
                             </Children>
                         </ListPanel>
-                        <HintWidget DataSource="{LearningLimitTooltip}" WidthSizePolicy="StretchToParent"
-                                    HeightSizePolicy="StretchToParent" Command.HoverBegin="ExecuteBeginHint"
-                                    Command.HoverEnd="ExecuteEndHint" IsEnabled="false"/>
                         <Widget Id="SeperatorContainer" WidthSizePolicy="StretchToParent"
                                 HeightSizePolicy="StretchToParent"
                                 HorizontalAlignment="Center" IsEnabled="false">
@@ -148,11 +137,6 @@
                                                         SuggestedWidth="30" SuggestedHeight="30"
                                                         HorizontalAlignment="Center"
                                                         MarginTop="23" Sprite="@PerkId" ValueFactor="-100"/>
-                                                <TutorialHighlightItemBrushWidget WidthSizePolicy="StretchToParent"
-                                                                                  HeightSizePolicy="StretchToParent"
-                                                                                  Brush="TutorialHighlightBrush"
-                                                                                  IsHighlightEnabled="@IsTutorialHighlightEnabled"
-                                                                                  IsVisible="false"/>
                                             </Children>
                                         </BrushWidget>
                                         <HintWidget DataSource="{Hint}" WidthSizePolicy="StretchToParent"

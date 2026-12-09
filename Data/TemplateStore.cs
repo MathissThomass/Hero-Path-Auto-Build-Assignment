@@ -38,7 +38,7 @@ public sealed class TemplateStore
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
             return;
 
-        var previousTemplate = CharacterUtils.FindHeroAssignedTemplate(hero, TemplateList);
+        var previousTemplate = TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
         if (previousTemplate == targetTemplate)
             return;

@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Hero's Path doit-il assigner automatiquement les points d'attribut des héros auxquels un modèle est attribué ?" />
         <string id="focus_automatic_assignment_option_hint" text="Hero's Path doit-il assigner automatiquement les points de concentration des héros auxquels un modèle est attribué ?" />
         <string id="unselected_perk_random_assignment_option_title" text="Assignation aléatoire des Atouts non sélectionné" />
-        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path doit-il choisir une assignation aléatoire pour les atouts non sélectionés dans le template?" />
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path doit-il choisir une assignation aléatoire pour les atouts non sélectionés dans le template?" />
         <string id="reset_all_perks_on_force_apply_template_title" text="Réinitialiser tous les atouts avec Appliquer le modèle" />
         <string id="reset_all_perks_on_force_apply_template_hint" text="Lorsque cette option est activée, cliquer sur le bouton Appliquer le modèle dans l'écran de développement du personnage réinitialisera tous les atouts actuellement sélectionnés avant d'appliquer le modèle assigné. Cela permet au modèle de remplacer les atouts déjà sélectionnés." />    
     </strings>

@@ -30,7 +30,7 @@ internal sealed class HeroPathSettings : AttributeGlobalSettings<HeroPathSetting
     [SettingPropertyBool("{=unselected_perk_random_assignment_option_title}Unselected Perk random assignment",
         Order = 2,
         RequireRestart = false,
-        HintText = "{=unassigned_perk_random_assignment_option_hint}Should Hero's Path choose a random assignment for the unselected perk in the template?")]
+        HintText = "{=unselected_perk_random_assignment_option_hint}Should Hero's Path choose a random assignment for the unselected perk in the template?")]
     [SettingPropertyGroup(GeneralGroupName)]
     public bool UnSelectedPerkRandomAssignment { get; set; } = true;
     

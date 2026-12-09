@@ -12,9 +12,6 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
-    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
-
-    private TemplateManagerCharacter TemplateCharacter { get; }
     private readonly List<TemplateManagerCharacter> _allTemplates;
     private readonly bool _useWarSailsSkillGrid;
     private readonly bool _useVanillaSkillGrid;
@@ -23,11 +20,14 @@ public class TemplateManagerSkillGridVM : ViewModel
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private MBBindingList<TemplateManagerSkillVM> _skillsVM;
     private TemplateManagerSkillVM _currentSkillVM;
-
-    private float _skillPriorityValue = 0f;
+    private float _skillPriorityValue;
 
     // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
+
+    private TemplateManagerCharacter TemplateCharacter { get; }
+
+    public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
 
     public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
         List<TemplateManagerCharacter> allTemplates, Action<TemplateManagerCharacter> onSaveTemplate,
@@ -77,12 +77,6 @@ public class TemplateManagerSkillGridVM : ViewModel
         SyncSliderWithCurrentSkill();
     }
 
-    // Used by Done: the screen closes right after, so the template list is not rebuilt for each saved template.
-    public void SaveUsingCurrentName()
-    {
-        WriteTemplateToDisk();
-    }
-
     public void ExecuteSaveTemplate()
     {
         if (!TemplateCharacter.IsFromNewCreatedTemplate || TemplateCharacter.IsNameConfirmed)
@@ -126,14 +120,8 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void SaveTemplate()
     {
-        WriteTemplateToDisk();
-        _onSaveTemplate(TemplateCharacter);
-    }
-
-    private void WriteTemplateToDisk()
-    {
         TemplateSaveManager.SaveTemplate(TemplateCharacter);
-        TemplateCharacter.UpdateSavedStateSnapshot();
+        _onSaveTemplate(TemplateCharacter);
     }
 
     private void RefreshHeroSkills()
@@ -230,21 +218,21 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     [DataSourceProperty] public string SkillPriorityValueText => $"{_skillPriorityValue}";
 
-    [DataSourceProperty] public string SaveText { get; set; } = new TextObject("{=bV75iwKa}Save").ToString();
+    [DataSourceProperty] public string SaveText { get; } = new TextObject("{=bV75iwKa}Save").ToString();
 
     [DataSourceProperty]
-    public string ClearAllPerksText { get; set; } = new TextObject("{=clear_all_perks_text}Clear all perks").ToString();
+    public string ClearAllPerksText { get; } = new TextObject("{=clear_all_perks_text}Clear all perks").ToString();
 
     [DataSourceProperty]
-    public string ClearAllSkillPerkText { get; set; } =
+    public string ClearAllSkillPerkText { get; } =
         new TextObject("{=clear_all_skill_perk_text}Clear this skill perks").ToString();
 
     [DataSourceProperty]
-    public string SetSkillPriorityText { get; set; } =
+    public string SetSkillPriorityText { get; } =
         new TextObject("{=set_skill_priority_text}Set the priority of this skill :").ToString();
 
     [DataSourceProperty]
-    public string ImportPerkText { get; set; } = new TextObject("{=import_perk_text}Import perks").ToString();
+    public string ImportPerkText { get; } = new TextObject("{=import_perk_text}Import perks").ToString();
 
     [DataSourceProperty]
     public string ImportPerkButtonBrushStringId => _heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Single

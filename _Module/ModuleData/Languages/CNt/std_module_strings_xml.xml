@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Hero's Path 是否應自動為已指派範本的英雄分配屬性點數？"/>
         <string id="focus_automatic_assignment_option_hint" text="Hero's Path 是否應自動為已指派範本的英雄分配專注點數？"/>
         <string id="unselected_perk_random_assignment_option_title" text="隨機分配未選取的技能特長"/>
-        <string id="unassigned_perk_random_assignment_option_hint" text="Hero's Path 是否應為範本中未選取的技能特長隨機選擇一個選項？"/>
+        <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path 是否應為範本中未選取的技能特長隨機選擇一個選項？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="套用範本時重設所有技能特長"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="啟用後，在角色開發畫面按下「套用範本」按鈕時，會在套用已指派的範本前重設所有目前已選取的技能特長。如此一來，範本便能取代先前已選取的技能特長。"/>
     </strings>

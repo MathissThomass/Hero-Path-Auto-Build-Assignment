@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Bannerlord.UIExtenderEx.Attributes;
 using Bannerlord.UIExtenderEx.ViewModels;
 using HeroPathAutoBuildAssignment.AutoAssignment;
@@ -62,10 +63,10 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
     private void UpdateTemplateSelector()
     {
-        var templates = TemplateStore.Instance.TemplateList;
+        var templateList = TemplateStore.Instance.TemplateList;
         var currentHero = CurrentHero;
 
-        CanSelectTemplate = templates.Count > 0;
+        CanSelectTemplate = templateList.Count > 0;
 
         if (!CanSelectTemplate || currentHero == null)
             return;
@@ -76,10 +77,11 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
         var items = new List<TextObject> { new("{=koX9okuG}None") };
 
-        foreach (var template in templates)
+        foreach (var template in templateList.AsEnumerable().Reverse())
         {
             _selectorTemplates.Add(template);
-            items.Add(new TextObject(template.Name));
+            // Template names are user input: passed as a variable so braces are not parsed as TextObject markup.
+            items.Add(new TextObject("{TEMPLATE_NAME}").SetTextVariable("TEMPLATE_NAME", template.Name));
         }
 
         var assignedTemplate = FindCurrentHeroTemplate();
@@ -111,9 +113,9 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
         var currentHero = CurrentHero;
         return currentHero == null
             ? null
-            : CharacterUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
+            : TemplateHeroUtils.FindHeroAssignedTemplate(currentHero, TemplateStore.Instance.TemplateList);
     }
-    
+
     [DataSourceMethod]
     public void ExecuteOpenTemplateManager()
     {
@@ -203,7 +205,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     }
 
     [DataSourceProperty]
-    public string TitleTemplateText { get; set; } = new TextObject("{=templates_title}Templates").ToString();
+    public string TitleTemplateText { get; } = new TextObject("{=templates_title}Templates").ToString();
 
     [DataSourceProperty]
     public string ForceApplyTemplateText { get; set; } =

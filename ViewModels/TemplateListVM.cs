@@ -137,7 +137,7 @@ public class TemplateListVM : ViewModel
             _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
         }
 
-        var index = _listItemVm.FindIndex(obj => obj.Equals(_currentTemplateListItemVM));
+        var index = _listItemVm.FindIndex(listItem => listItem.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
         _templateManagerCharacterList[index].Name = newName;
         _templateManagerCharacterList[index].IsNameConfirmed = true;
@@ -176,7 +176,7 @@ public class TemplateListVM : ViewModel
 
     private string GenerateUniqueName(string baseName)
     {
-        var existingNames = _templateManagerCharacterList.Select(t => t.Name).ToList();
+        var existingNames = _templateManagerCharacterList.Select(template => template.Name).ToList();
 
         if (!existingNames.Contains(baseName))
         {
@@ -244,24 +244,24 @@ public class TemplateListVM : ViewModel
         : "ButtonBrush2";
 
     [DataSourceProperty]
-    public string TemplateListTitle { get; set; } = new TextObject("{=template_list_title}Template list").ToString();
+    public string TemplateListTitle { get; } = new TextObject("{=template_list_title}Template list").ToString();
 
     [DataSourceProperty]
-    public string DeleteCurrentText { get; set; } = new TextObject("{=delete_current_text}Delete current").ToString();
+    public string DeleteCurrentText { get; } = new TextObject("{=delete_current_text}Delete current").ToString();
 
     [DataSourceProperty]
-    public string CreateNewText { get; set; } = new TextObject("{=create_new_text}Create New").ToString();
+    public string CreateNewText { get; } = new TextObject("{=create_new_text}Create New").ToString();
 
     [DataSourceProperty]
-    public string DuplicateCurrentTemplateText { get; set; } =
+    public string DuplicateCurrentTemplateText { get; } =
         new TextObject("{=duplicate_current_template_text}Duplicate current template").ToString();
 
     [DataSourceProperty]
-    public string RenameCurrentTemplateText { get; set; } =
+    public string RenameCurrentTemplateText { get; } =
         new TextObject("{=rename_current_template_text}Rename current template").ToString();
 
     [DataSourceProperty]
-    public string AssignToHeroText { get; set; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
+    public string AssignToHeroText { get; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
 
     [DataSourceProperty] public bool HasTemplates => _templateManagerCharacterList.Count > 0;
 }

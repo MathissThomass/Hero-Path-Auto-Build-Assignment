@@ -22,7 +22,7 @@ public class CharacterDeveloperAutoAssignTarget(CharacterDeveloperHeroItemVM vm)
     public int GetFocus(SkillObject skill) =>
         GetSkillVM(skill)?.CurrentFocusLevel ?? 0;
 
-    public bool GetPerkValue(PerkObject perk)
+    public bool IsPerkSelected(PerkObject perk)
     {
         return vm.PerkSelection.IsPerkSelected(perk);
     }

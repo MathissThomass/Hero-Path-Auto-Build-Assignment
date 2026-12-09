@@ -39,7 +39,7 @@
         <string id="attribut_automatic_assignment_option_hint" text="Should Hero's Path automatically assign the Attributes point for the heroes you assigned a template?" />
         <string id="focus_automatic_assignment_option_hint" text="Should Hero's Path automatically assign the Focus point for the heroes you assigned a template?" />
         <string id="unselected_perk_random_assignment_option_title" text="Unselected Perk random assignment" />
-        <string id="unassigned_perk_random_assignment_option_hint" text="Should Hero's Path choose a random assignment for the unselected perk in the template?" />
+        <string id="unselected_perk_random_assignment_option_hint" text="Should Hero's Path choose a random assignment for the unselected perk in the template?" />
         <string id="reset_all_perks_on_force_apply_template_title" text="Reset all perks using Apply Template" />
         <string id="reset_all_perks_on_force_apply_template_hint" text="When enabled, clicking the Apply Template button in the Character Developer screen will reset all currently selected perks before applying the assigned template. This allows the template to replace perks that were already selected." />
     </strings>
