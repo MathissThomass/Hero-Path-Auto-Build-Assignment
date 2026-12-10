@@ -100,9 +100,14 @@ public static class TemplateSaveManager
         }
     }
 
+    internal static bool SaveFileExists(string templateName)
+    {
+        return File.Exists(GetTemplateFilePath(templateName));
+    }
+
     public static Tuple<bool, string> ValidateNewTemplateName(string templateName, bool isUsedByOtherTemplate)
     {
-        if (!isUsedByOtherTemplate && !File.Exists(GetTemplateFilePath(templateName)))
+        if (!isUsedByOtherTemplate && !SaveFileExists(templateName))
         {
             return new Tuple<bool, string>(true, string.Empty);
         }

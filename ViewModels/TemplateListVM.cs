@@ -131,10 +131,14 @@ public class TemplateListVM : ViewModel
 
     private void OnEnterNameAfter(string newName)
     {
-        if (!_currentTemplateListItemVM.TemplateCharacter.IsFromNewCreatedTemplate)
+        var currentTemplate = _currentTemplateListItemVM.TemplateCharacter;
+
+        // The default template has no file until its first save: renaming it is an unsaved change, not a file rename.
+        if (!currentTemplate.IsFromNewCreatedTemplate &&
+            TemplateSaveManager.SaveFileExists(_currentTemplateListItemVM.TemplateName))
         {
             TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
-            _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
+            currentTemplate.UpdateSavedStateName(newName);
         }
 
         var index = _listItemVm.FindIndex(listItem => listItem.Equals(_currentTemplateListItemVM));
