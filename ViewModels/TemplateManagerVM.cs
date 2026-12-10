@@ -89,9 +89,15 @@ public class TemplateManagerVM : ViewModel
         TemplateBackupManager.CreateBackup();
 
         // Saved directly: the screen closes right after, so the template list is not rebuilt for each saved template.
-        foreach (var template in _templateList)
+        var failedTemplateNames = (from template in _templateList
+            where !TemplateSaveManager.SaveTemplate(template)
+            select template.Name).ToList();
+
+        if (failedTemplateNames.Count > 0)
         {
-            TemplateSaveManager.SaveTemplate(template);
+            // The screen stays open so the unsaved edits are not lost.
+            TemplateSaveFailedInquiry.Show(failedTemplateNames);
+            return;
         }
 
         TemplateOrderStore.Save(_templateList.Select(template => template.Name));

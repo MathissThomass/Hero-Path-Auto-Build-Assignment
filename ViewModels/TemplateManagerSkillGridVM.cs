@@ -120,7 +120,12 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void SaveTemplate()
     {
-        TemplateSaveManager.SaveTemplate(Template);
+        if (!TemplateSaveManager.SaveTemplate(Template))
+        {
+            TemplateSaveFailedInquiry.Show([Template.Name]);
+            return;
+        }
+
         _onSaveTemplate(Template);
     }
 

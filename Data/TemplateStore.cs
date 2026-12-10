@@ -36,7 +36,7 @@ public sealed class TemplateStore
             ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateList)
             : null;
     }
-    
+
     /// <summary>
     /// Assigns pending perks, attribute points and focus points to the heroes assigned to a template since the
     /// Template Manager opened. Heroes already assigned when it opened were caught up earlier.
@@ -58,10 +58,11 @@ public sealed class TemplateStore
             }
         }
     }
-    
+
     /// <summary>
     /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
     /// A hero belongs to at most one template.
+    /// If a file cannot be written, the failure is logged and the change only lasts until the templates are reloaded from disk.
     /// </summary>
     public void AssignHeroToTemplate(Hero hero, TemplateManagerCharacter? targetTemplate)
     {

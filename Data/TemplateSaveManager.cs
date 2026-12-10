@@ -25,26 +25,33 @@ public static class TemplateSaveManager
             SanitizeFileName(templateName) + TemplateFileExtension);
     }
 
-    private static void SaveTemplate(TemplateCharacterDto templateDto)
+    private static bool SaveTemplate(TemplateCharacterDto templateDto)
     {
         try
         {
             string json = JsonConvert.SerializeObject(templateDto, Formatting.Indented);
             File.WriteAllText(GetTemplateFilePath(templateDto.Name), json);
+            return true;
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
         {
-            TM_Log.Error(e.Message);
-            throw;
+            TM_Log.Error($"Template not saved: {templateDto.Name} ({e.Message})", true);
+            return false;
         }
     }
 
-    public static void SaveTemplate(TemplateManagerCharacter template)
+    // Returns false when the file could not be written: a locked or read-only file must not crash the game from an event handler.
+    public static bool SaveTemplate(TemplateManagerCharacter template)
     {
         var dto = TemplateCharacterDto.FromModel(template);
-        SaveTemplate(dto);
+        if (!SaveTemplate(dto))
+        {
+            return false;
+        }
+
         // The saved file is the new reference for unsaved changes detection.
         template.UpdateSavedStateSnapshot();
+        return true;
     }
 
     private static TemplateCharacterDto LoadTemplateFromFile(string filePath)
