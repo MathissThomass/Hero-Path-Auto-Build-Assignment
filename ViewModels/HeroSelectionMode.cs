@@ -4,5 +4,5 @@ public enum HeroSelectionMode
 {
     Multiple,
     Single,
-    Close
+    Closed
 }
