@@ -150,8 +150,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             return;
         }
 
-        var settings = HeroPathSettings.Instance;
-        if (settings is { ResetAllPerksOnForceApplyTemplate: true })
+        if (HeroPathSettings.InstanceOrDefault.ResetAllPerksOnForceApplyTemplate)
         {
             PerkSnapshot.TakeAndClear(currentHero);
             // The assignment reads perk selection from the VM, so it must see the cleared perks.
