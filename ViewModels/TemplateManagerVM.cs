@@ -15,7 +15,7 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateManagerVM : ViewModel
 {
-    private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
+    private readonly List<TemplateManagerCharacter> _templateList;
     private readonly Dictionary<TemplateManagerCharacter, TemplateManagerSkillGridVM> _skillGridByTemplate = new();
     private readonly TemplateListVM _templateListVM;
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
@@ -32,32 +32,32 @@ public class TemplateManagerVM : ViewModel
 
     public TemplateManagerVM(TemplateManagerState templateManagerState)
     {
-        _templateManagerCharacterList = TemplateSaveManager.LoadSavedTemplatesList();
-        if (_templateManagerCharacterList.Count == 0)
+        _templateList = TemplateSaveManager.LoadSavedTemplatesList();
+        if (_templateList.Count == 0)
         {
-            _templateManagerCharacterList.Add(CreateDefaultTemplate());
+            _templateList.Add(CreateDefaultTemplate());
         }
 
-        _templateOrderAtOpen = new List<TemplateManagerCharacter>(_templateManagerCharacterList);
+        _templateOrderAtOpen = new List<TemplateManagerCharacter>(_templateList);
 
         _heroSelectionPopupVm = new TemplateHeroSelectionPopupVM();
-        _heroSelectionPopupVm.SetTemplateList(_templateManagerCharacterList);
+        _heroSelectionPopupVm.SetTemplateList(_templateList);
 
-        int selectedIndex = TemplateHeroUtils.FindTemplateIndexForHero(_templateManagerCharacterList,
+        int selectedIndex = TemplateHeroUtils.FindTemplateIndexForHero(_templateList,
             templateManagerState.SelectedHero);
-        _currentTemplate = _templateManagerCharacterList[selectedIndex];
+        _currentTemplate = _templateList[selectedIndex];
 
 
-        foreach (var template in _templateManagerCharacterList)
+        foreach (var template in _templateList)
         {
             _skillGridByTemplate[template] = CreateSkillGridVm(template);
         }
 
-        _templateListVM = new TemplateListVM(_templateManagerCharacterList, SetCurrentTemplate,
+        _templateListVM = new TemplateListVM(_templateList, SetCurrentTemplate,
             OnCreateNewTemplate, OnDeleteTemplate, _heroSelectionPopupVm, OnOpenHeroListToAssign, OnTemplateMoved,
             selectedIndex);
 
-        HeroesAssignedAtOpen = CollectAssignedHeroes(_templateManagerCharacterList);
+        HeroesAssignedAtOpen = CollectAssignedHeroes(_templateList);
         _heroSelectionPopupVm.ModeChanged += () =>
         {
             _templateListVM.OnHeroSelectionModeChanged();
@@ -67,7 +67,7 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteCancel()
     {
-        bool hasUnsavedTemplate = _templateManagerCharacterList.Any(template =>
+        bool hasUnsavedTemplate = _templateList.Any(template =>
             template.IsFromNewCreatedTemplate || template.HasUnsavedChanges());
 
         if (hasUnsavedTemplate || _hasOrderChanged)
@@ -89,37 +89,37 @@ public class TemplateManagerVM : ViewModel
         TemplateBackupManager.CreateBackup();
 
         // Saved directly: the screen closes right after, so the template list is not rebuilt for each saved template.
-        foreach (var template in _templateManagerCharacterList)
+        foreach (var template in _templateList)
         {
             TemplateSaveManager.SaveTemplate(template);
         }
 
-        TemplateOrderStore.Save(_templateManagerCharacterList.Select(template => template.Name));
+        TemplateOrderStore.Save(_templateList.Select(template => template.Name));
         Close();
     }
 
     public void ExecuteReset()
     {
         RememberSelectedSkill();
-        int previousIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
+        int previousIndex = _templateList.IndexOf(_currentTemplate);
 
         RemoveNewlyCreatedTemplates();
         RestoreOriginalOrder();
         RestoreUnsavedTemplates();
 
-        int selectedIndex = _templateManagerCharacterList.IndexOf(_currentTemplate);
+        int selectedIndex = _templateList.IndexOf(_currentTemplate);
         if (selectedIndex < 0)
         {
-            selectedIndex = Math.Max(0, Math.Min(previousIndex, _templateManagerCharacterList.Count - 1));
+            selectedIndex = Math.Max(0, Math.Min(previousIndex, _templateList.Count - 1));
         }
 
         _templateListVM.RefreshTemplateList(selectedIndex);
-        if (_templateManagerCharacterList.Count == 0)
+        if (_templateList.Count == 0)
         {
             return;
         }
 
-        SetCurrentTemplate(_templateManagerCharacterList[selectedIndex]);
+        SetCurrentTemplate(_templateList[selectedIndex]);
     }
 
     public void ExecuteDeleteSelectedTemplate()
@@ -145,22 +145,22 @@ public class TemplateManagerVM : ViewModel
 
     private void RemoveNewlyCreatedTemplates()
     {
-        var newlyCreatedTemplates = _templateManagerCharacterList
+        var newlyCreatedTemplates = _templateList
             .Where(template => template.IsFromNewCreatedTemplate)
             .ToList();
 
         foreach (var newlyCreatedTemplate in newlyCreatedTemplates)
         {
-            _templateManagerCharacterList.Remove(newlyCreatedTemplate);
+            _templateList.Remove(newlyCreatedTemplate);
             _skillGridByTemplate.Remove(newlyCreatedTemplate);
         }
     }
 
     private void RestoreOriginalOrder()
     {
-        var restoredOrder = _templateOrderAtOpen.Where(_templateManagerCharacterList.Contains).ToList();
-        _templateManagerCharacterList.Clear();
-        _templateManagerCharacterList.AddRange(restoredOrder);
+        var restoredOrder = _templateOrderAtOpen.Where(_templateList.Contains).ToList();
+        _templateList.Clear();
+        _templateList.AddRange(restoredOrder);
         _hasOrderChanged = false;
     }
 
@@ -171,7 +171,7 @@ public class TemplateManagerVM : ViewModel
 
     private void RestoreUnsavedTemplates()
     {
-        foreach (var template in _templateManagerCharacterList)
+        foreach (var template in _templateList)
         {
             if (!template.HasUnsavedChanges())
             {
@@ -185,7 +185,7 @@ public class TemplateManagerVM : ViewModel
 
     private TemplateManagerSkillGridVM CreateSkillGridVm(TemplateManagerCharacter template)
     {
-        return new TemplateManagerSkillGridVM(template, _templateManagerCharacterList, OnSaveTemplate,
+        return new TemplateManagerSkillGridVM(template, _templateList, OnSaveTemplate,
             OnExecuteOpenHeroSelectionForImportPerks, _heroSelectionPopupVm);
     }
 
@@ -226,18 +226,18 @@ public class TemplateManagerVM : ViewModel
     private void OnDeleteTemplate(TemplateManagerCharacter deletedTemplate)
     {
         _skillGridByTemplate.Remove(deletedTemplate);
-        if (_templateManagerCharacterList.Count == 0)
+        if (_templateList.Count == 0)
         {
             return;
         }
 
-        SetCurrentTemplate(_templateManagerCharacterList[_templateManagerCharacterList.Count - 1]);
+        SetCurrentTemplate(_templateList[_templateList.Count - 1]);
     }
 
     private void OnSaveTemplate(TemplateManagerCharacter savedTemplate)
     {
         savedTemplate.IsFromNewCreatedTemplate = false;
-        int savedTemplateIndex = _templateManagerCharacterList.IndexOf(savedTemplate);
+        int savedTemplateIndex = _templateList.IndexOf(savedTemplate);
         if (savedTemplateIndex < 0)
         {
             return;
@@ -254,8 +254,8 @@ public class TemplateManagerVM : ViewModel
             return;
         }
 
-        var currentTemplate = currentTemplateListItemVm.TemplateCharacter;
-        _heroSelectionPopupVm.OpenForTemplate(currentTemplate, _templateManagerCharacterList);
+        var currentTemplate = currentTemplateListItemVm.Template;
+        _heroSelectionPopupVm.OpenForTemplate(currentTemplate, _templateList);
     }
 
     private void OnExecuteOpenHeroSelectionForImportPerks()
@@ -272,7 +272,7 @@ public class TemplateManagerVM : ViewModel
     private void OnTemplateMoved(int oldIndex, int newIndex)
     {
         _hasOrderChanged = true;
-        SetCurrentTemplate(_templateManagerCharacterList[newIndex]);
+        SetCurrentTemplate(_templateList[newIndex]);
     }
 
     [DataSourceProperty] public string CancelLbl { get; } = new TextObject("{=3CpNUnVl}Cancel").ToString();
