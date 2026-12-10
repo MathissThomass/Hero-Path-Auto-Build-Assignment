@@ -58,7 +58,7 @@ public static class TemplateSaveManager
         template.UpdateSavedStateSnapshot();
         return true;
     }
-    
+
     // Opens the file for writing without changing it, so a save can be refused before any template is written.
     public static bool IsWritable(TemplateManagerCharacter template)
     {
@@ -184,7 +184,16 @@ public static class TemplateSaveManager
             // Two names can map to the same file name once sanitized: never delete the file just written.
             if (!string.Equals(oldFilePath, newFilePath, StringComparison.OrdinalIgnoreCase))
             {
-                File.Delete(oldFilePath);
+                try
+                {
+                    File.Delete(oldFilePath);
+                }
+                catch (Exception e) when (IsFileAccessError(e))
+                {
+                    // Roll back the copy, otherwise both files would be loaded as two templates.
+                    File.Delete(newFilePath);
+                    throw;
+                }
             }
 
             TemplateOrderStore.Rename(oldTemplateName, newTemplateName);
