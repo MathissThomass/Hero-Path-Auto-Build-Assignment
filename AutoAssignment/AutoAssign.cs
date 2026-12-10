@@ -350,6 +350,7 @@ public static class AutoAssign
                 data.Weight += weight;
                 data.SkillCount++;
                 data.LearningRateGain += learningRateAfterAttribute - currentLearningRate;
+                data.Priority += templateSkill.SkillPriority;
             }
         }
 
@@ -357,6 +358,7 @@ public static class AutoAssign
         foreach (var data in attributeData.Values)
         {
             data.Weight /= data.SkillCount;
+            data.Priority /= data.SkillCount;
         }
 
         return attributeData;
@@ -369,6 +371,11 @@ public static class AutoAssign
         if (candidateData.Weight > currentData.Weight + WeightTieTolerance)
         {
             return true;
+        }
+
+        if (candidateData.Priority < currentData.Priority)
+        {
+            return false;
         }
 
         if (Math.Abs(candidateData.Weight - currentData.Weight) > WeightTieTolerance)
