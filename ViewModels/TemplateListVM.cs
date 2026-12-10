@@ -178,7 +178,8 @@ public class TemplateListVM : ViewModel
     {
         var existingNames = _templateManagerCharacterList.Select(template => template.Name).ToList();
 
-        if (!existingNames.Contains(baseName))
+        // Case is ignored because template names become file names, which are case-insensitive on Windows.
+        if (!existingNames.Contains(baseName, StringComparer.OrdinalIgnoreCase))
         {
             return baseName;
         }
@@ -190,7 +191,7 @@ public class TemplateListVM : ViewModel
         {
             candidate = $"{baseName} {counter}";
             counter++;
-        } while (existingNames.Contains(candidate));
+        } while (existingNames.Contains(candidate, StringComparer.OrdinalIgnoreCase));
 
         return candidate;
     }
