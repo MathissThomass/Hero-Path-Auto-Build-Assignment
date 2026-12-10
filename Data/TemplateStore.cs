@@ -29,6 +29,14 @@ public sealed class TemplateStore
         _loadedTemplateList = TemplateSaveManager.LoadSavedTemplatesList();
     }
 
+    public TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
+    {
+        // The clan is checked first because the events using this lookup are raised for any hero of the game.
+        return hero.Clan == Clan.PlayerClan
+            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateList)
+            : null;
+    }
+    
     /// <summary>
     /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
     /// A hero belongs to at most one template.
