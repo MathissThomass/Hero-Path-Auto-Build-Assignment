@@ -62,23 +62,32 @@ public sealed class TemplateStore
     /// <summary>
     /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
     /// A hero belongs to at most one template.
-    /// If a file cannot be written, the failure is logged and the change only lasts until the templates are reloaded from disk.
+    /// Returns false and leaves the assignment unchanged when a template file cannot be written:
+    /// <paramref name="unsavedTemplateName"/> is then the name of that template (null if no file was involved).
     /// </summary>
-    public void AssignHeroToTemplate(Hero hero, TemplateManagerCharacter? targetTemplate)
+    public bool TryAssignHeroToTemplate(Hero hero, TemplateManagerCharacter? targetTemplate,
+        out string? unsavedTemplateName)
     {
+        unsavedTemplateName = null;
+
         if (targetTemplate != null && !TemplateList.Contains(targetTemplate))
-            return;
+            return false;
 
         var previousTemplate = TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateList);
 
         if (previousTemplate == targetTemplate)
-            return;
+            return true;
 
         if (previousTemplate != null)
         {
             previousTemplate.HeroList.RemoveAll(assignedHero => assignedHero == hero);
 
-            TemplateSaveManager.SaveTemplate(previousTemplate);
+            if (!TemplateSaveManager.SaveTemplate(previousTemplate))
+            {
+                previousTemplate.HeroList.Add(hero);
+                unsavedTemplateName = previousTemplate.Name;
+                return false;
+            }
         }
 
         if (targetTemplate != null)
@@ -88,13 +97,29 @@ public sealed class TemplateStore
                 targetTemplate.HeroList.Add(hero);
             }
 
-            TemplateSaveManager.SaveTemplate(targetTemplate);
+            if (!TemplateSaveManager.SaveTemplate(targetTemplate))
+            {
+                targetTemplate.HeroList.Remove(hero);
+
+                // The file of the previous template was already written without the hero: it gets the hero back.
+                if (previousTemplate != null)
+                {
+                    previousTemplate.HeroList.Add(hero);
+                    TemplateSaveManager.SaveTemplate(previousTemplate);
+                }
+
+                unsavedTemplateName = targetTemplate.Name;
+                return false;
+            }
+
             EducationAutoResolver.ResolvePendingNotification(hero);
         }
+
+        return true;
     }
 
     public void UnassignHero(Hero hero)
     {
-        AssignHeroToTemplate(hero, null);
+        TryAssignHeroToTemplate(hero, null, out _);
     }
 }

@@ -84,10 +84,8 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             items.Add(new TextObject("{TEMPLATE_NAME}").SetTextVariable("TEMPLATE_NAME", template.Name));
         }
 
-        var assignedTemplate = FindCurrentHeroTemplate();
-        int selectedIndex = assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
-
-        TemplateSelector = new SelectorVM<SelectorItemVM>(items, selectedIndex, OnTemplateSelectionChanged);
+        TemplateSelector =
+            new SelectorVM<SelectorItemVM>(items, GetAssignedTemplateIndex(), OnTemplateSelectionChanged);
     }
 
     private void OnTemplateSelectionChanged(SelectorVM<SelectorItemVM> selector)
@@ -103,9 +101,24 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
         var selectedTemplate = _selectorTemplates[selectedIndex];
 
-        TemplateStore.Instance.AssignHeroToTemplate(currentHero, selectedTemplate);
+        if (!TemplateStore.Instance.TryAssignHeroToTemplate(currentHero, selectedTemplate, out var unsavedTemplateName))
+        {
+            if (unsavedTemplateName != null)
+            {
+                TemplateFileErrorInquiry.Show([unsavedTemplateName]);
+            }
+
+            // The assignment did not change: the dropdown goes back to the template the hero still has.
+            selector.SelectedIndex = GetAssignedTemplateIndex();
+        }
 
         UpdateCanApplyTemplate();
+    }
+
+    private int GetAssignedTemplateIndex()
+    {
+        var assignedTemplate = FindCurrentHeroTemplate();
+        return assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
     }
 
     private TemplateManagerCharacter? FindCurrentHeroTemplate()
