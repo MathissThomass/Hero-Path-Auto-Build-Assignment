@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="应用分配给英雄的模板，自动分配可用的属性点、专注点和技能特长。{newline}除非启用了使用此按钮时重置所有技能特长的选项，否则不会更改现有分配。{newline}如果自动分配停止工作、使用其他模组重置属性点、专注点或技能特长后，或者需要根据 MCM 中启用的选项重置技能特长，请使用此按钮。"/>
         <string id="hero_info_text" text="等级 {LEVEL} - 年龄 {AGE}"/>
         <string id="education_advice_log" text="给 {CHILD_NAME} 的教育建议：{TITLES}。"/>
+        <string id="template_file_error_title" text="模板文件错误"/>
+        <string id="template_file_error_text" text="无法修改以下模板文件：{TEMPLATE_NAMES}。请检查这些文件是否在其他程序中打开，或被设置为只读。"/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="自动分配属性点"/>

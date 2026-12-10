@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="英雄に割り当てられたテンプレートを適用し、利用可能な能力値ポイント、集中力ポイント、パークを自動的に割り当てます。{newline}このボタンの使用時にすべてのパークをリセットするオプションが有効でない限り、既存の割り当ては変更されません。{newline}自動割り当てが機能しなくなった場合や、別のMODで能力値、集中力ポイント、パークをリセットした後、またはMCMで有効にしたオプションに従ってパークをリセットする場合に使用してください。"/>
         <string id="hero_info_text" text="レベル {LEVEL} - 年齢 {AGE}"/>
         <string id="education_advice_log" text="{CHILD_NAME}への教育アドバイス：{TITLES}。"/>
+        <string id="template_file_error_title" text="テンプレートファイルのエラー"/>
+        <string id="template_file_error_text" text="次のテンプレートファイルを変更できませんでした：{TEMPLATE_NAMES}。他のプログラムで開かれていないか、読み取り専用になっていないか確認してください。"/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="能力値の自動割り当て"/>

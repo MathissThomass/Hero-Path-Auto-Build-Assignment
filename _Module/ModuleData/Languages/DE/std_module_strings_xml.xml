@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Wendet die dem Helden zugewiesene Vorlage an, indem verfügbare Attributpunkte, Fokus-Punkte und Talente automatisch vergeben werden.{newline}Bestehende Zuweisungen bleiben unverändert, sofern die Option zum Zurücksetzen aller Talente bei Verwendung dieser Schaltfläche nicht aktiviert ist.{newline}Verwende diese Schaltfläche, wenn die automatische Zuweisung nicht mehr funktioniert oder nachdem Attribute, Fokus-Punkte oder Talente mit einem anderen Mod zurückgesetzt wurden, oder um Talente gemäß den aktivierten MCM-Optionen zurückzusetzen."/>
         <string id="hero_info_text" text="Stufe {LEVEL} - Alter {AGE}"/>
         <string id="education_advice_log" text="Erziehungshinweise für {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Fehler bei Vorlagendatei"/>
+        <string id="template_file_error_text" text="Die Vorlagendateien konnten nicht geändert werden: {TEMPLATE_NAMES}. Überprüfe, ob sie in einem anderen Programm geöffnet oder schreibgeschützt sind."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Automatische Attributzuweisung"/>

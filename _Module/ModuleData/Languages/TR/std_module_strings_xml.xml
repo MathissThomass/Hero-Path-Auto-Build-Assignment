@@ -32,7 +32,9 @@
         <string id="templates_force_apply_hint" text="Kahramana atanmış şablonu uygular ve kullanılabilir nitelik puanlarını, odak puanlarını ve yetkinlikleri otomatik olarak dağıtır.{newline}Bu düğme kullanıldığında tüm yetkinlikleri sıfırlama seçeneği etkin değilse mevcut atamalar değiştirilmez.{newline}Otomatik atama çalışmayı durdurursa, başka bir mod ile nitelikleri, odak puanlarını veya yetkinlikleri sıfırladıktan sonra ya da MCM'de etkinleştirilen seçeneklerle yetkinlikleri sıfırlamak için bu düğmeyi kullanın."/>
         <string id="hero_info_text" text="Seviye {LEVEL} - Yaş {AGE}"/>
         <string id="education_advice_log" text="{CHILD_NAME} için eğitim tavsiyesi: {TITLES}."/>
-
+        <string id="template_file_error_title" text="Şablon dosyası hatası"/>
+        <string id="template_file_error_text" text="Şablon dosyaları değiştirilemedi: {TEMPLATE_NAMES}. Dosyaların başka bir programda açık olmadığını veya salt okunur olarak ayarlanmadığını kontrol edin."/>
+        
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Otomatik nitelik ataması"/>
         <string id="focus_automatic_assignment_option_title" text="Otomatik odak ataması"/>

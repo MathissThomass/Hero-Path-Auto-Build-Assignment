@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Aplica o modelo atribuído ao herói, distribuindo automaticamente os pontos de atributo, pontos de foco e vantagens disponíveis.{newline}As atribuições existentes não serão alteradas, a menos que a opção de redefinir todas as vantagens ao usar este botão esteja ativada.{newline}Use este botão se a atribuição automática parar de funcionar, após redefinir atributos, pontos de foco ou vantagens com outro mod, ou para redefinir vantagens conforme as opções ativadas no MCM."/>
         <string id="hero_info_text" text="Nível {LEVEL} - Idade {AGE}"/>
         <string id="education_advice_log" text="Conselhos de educação para {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Erro de arquivo de modelo"/>
+        <string id="template_file_error_text" text="Não foi possível modificar os arquivos dos modelos: {TEMPLATE_NAMES}. Verifique se não estão abertos em outro programa nem definidos como somente leitura."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Atribuição automática de atributos"/>

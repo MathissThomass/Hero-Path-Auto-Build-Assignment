@@ -19,6 +19,11 @@ public static class TemplateSaveManager
         return string.IsNullOrEmpty(sanitizedName) ? "template" : sanitizedName;
     }
 
+    private static bool IsFileAccessError(Exception exception)
+    {
+        return exception is IOException || exception is UnauthorizedAccessException;
+    }
+
     private static string GetTemplateFilePath(string templateName)
     {
         return Path.Combine(TemplateStoragePaths.GetSavesFolder(),
@@ -33,9 +38,9 @@ public static class TemplateSaveManager
             File.WriteAllText(GetTemplateFilePath(templateDto.Name), json);
             return true;
         }
-        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
+        catch (Exception e) when (IsFileAccessError(e) || e is JsonException)
         {
-            TM_Log.Error($"Template not saved: {templateDto.Name} ({e.Message})", true);
+            TM_Log.Error($"Template not saved: {templateDto.Name} ({e.Message})");
             return false;
         }
     }
@@ -53,6 +58,30 @@ public static class TemplateSaveManager
         template.UpdateSavedStateSnapshot();
         return true;
     }
+    
+    // Opens the file for writing without changing it, so a save can be refused before any template is written.
+    public static bool IsWritable(TemplateManagerCharacter template)
+    {
+        try
+        {
+            string filePath = GetTemplateFilePath(template.Name);
+            if (!File.Exists(filePath))
+            {
+                return true;
+            }
+
+            using (new FileStream(filePath, FileMode.Open, FileAccess.Write, FileShare.Read))
+            {
+            }
+
+            return true;
+        }
+        catch (Exception e) when (IsFileAccessError(e))
+        {
+            TM_Log.Error($"Template file not writable: {template.Name} ({e.Message})");
+            return false;
+        }
+    }
 
     private static TemplateCharacterDto LoadTemplateFromFile(string filePath)
     {
@@ -62,7 +91,15 @@ public static class TemplateSaveManager
 
     internal static string[] ListSavedTemplates()
     {
-        return Directory.GetFiles(TemplateStoragePaths.GetSavesFolder(), "*" + TemplateFileExtension);
+        try
+        {
+            return Directory.GetFiles(TemplateStoragePaths.GetSavesFolder(), "*" + TemplateFileExtension);
+        }
+        catch (Exception e) when (IsFileAccessError(e))
+        {
+            TM_Log.Error($"Template folder could not be read: {e.Message}");
+            return Array.Empty<string>();
+        }
     }
 
     public static List<TemplateManagerCharacter> LoadSavedTemplatesList()
@@ -88,22 +125,25 @@ public static class TemplateSaveManager
         return TemplateOrderStore.SortBySavedOrder(templateManagerCharacterList);
     }
 
-    public static void DeleteTemplate(string templateName)
+    // Returns false when the file could not be deleted, so the caller keeps the template instead of letting it come back on the next load.
+    public static bool DeleteTemplate(string templateName)
     {
         try
         {
             string filePath = GetTemplateFilePath(templateName);
             if (!File.Exists(filePath))
             {
-                return;
+                return true;
             }
 
             File.Delete(filePath);
             TemplateOrderStore.Remove(templateName);
+            return true;
         }
-        catch (IOException e)
+        catch (Exception e) when (IsFileAccessError(e))
         {
-            TM_Log.Error($"IO error while deleting template: {e.Message}");
+            TM_Log.Error($"Template not deleted: {templateName} ({e.Message})");
+            return false;
         }
     }
 
@@ -123,19 +163,20 @@ public static class TemplateSaveManager
             new TextObject("{=template_name_already_exists}Name already exists").ToString());
     }
 
-    public static void RenameSaveFile(string newTemplateName, string oldTemplateName)
+    // Returns false when the file could not be renamed, so the caller keeps the old name instead of leaving a second file behind.
+    public static bool RenameSaveFile(string newTemplateName, string oldTemplateName)
     {
-        string oldFilePath = GetTemplateFilePath(oldTemplateName);
-        string newFilePath = GetTemplateFilePath(newTemplateName);
-
-        if (!File.Exists(oldFilePath))
-        {
-            TM_Log.Error($"Template file to rename does not exist: {oldFilePath}");
-            return;
-        }
-
         try
         {
+            string oldFilePath = GetTemplateFilePath(oldTemplateName);
+            string newFilePath = GetTemplateFilePath(newTemplateName);
+
+            // A template never saved has no file yet: it is written under its new name on the next save.
+            if (!File.Exists(oldFilePath))
+            {
+                return true;
+            }
+
             var templateDto = JsonConvert.DeserializeObject<TemplateCharacterDto>(File.ReadAllText(oldFilePath));
             templateDto?.Name = newTemplateName;
             File.WriteAllText(newFilePath, JsonConvert.SerializeObject(templateDto, Formatting.Indented));
@@ -147,10 +188,12 @@ public static class TemplateSaveManager
             }
 
             TemplateOrderStore.Rename(oldTemplateName, newTemplateName);
+            return true;
         }
         catch (Exception e)
         {
-            TM_Log.Error($"Failed to rename template: {e.Message}");
+            TM_Log.Error($"Template not renamed: {oldTemplateName} ({e.Message})");
+            return false;
         }
     }
 }

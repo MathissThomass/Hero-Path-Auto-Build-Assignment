@@ -122,7 +122,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     {
         if (!TemplateSaveManager.SaveTemplate(Template))
         {
-            TemplateSaveFailedInquiry.Show([Template.Name]);
+            TemplateFileErrorInquiry.Show([Template.Name]);
             return;
         }
 

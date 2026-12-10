@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="영웅에게 할당된 템플릿을 적용하고 사용 가능한 속성 포인트, 집중 포인트 및 특성을 자동으로 배분합니다.{newline}이 버튼을 사용할 때 모든 특성을 초기화하는 옵션이 활성화되어 있지 않으면 기존 할당은 변경되지 않습니다.{newline}자동 배분이 작동하지 않거나 다른 모드로 속성, 집중 포인트 또는 특성을 초기화한 후, 또는 MCM에서 활성화한 옵션에 따라 특성을 초기화하려면 이 버튼을 사용하세요."/>
         <string id="hero_info_text" text="레벨 {LEVEL} - 나이 {AGE}"/>
         <string id="education_advice_log" text="{CHILD_NAME}에 대한 교육 조언: {TITLES}."/>
+        <string id="template_file_error_title" text="템플릿 파일 오류"/>
+        <string id="template_file_error_text" text="다음 템플릿 파일을 수정할 수 없습니다: {TEMPLATE_NAMES}. 다른 프로그램에서 열려 있거나 읽기 전용으로 설정되어 있지 않은지 확인하세요."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="속성 자동 배분"/>

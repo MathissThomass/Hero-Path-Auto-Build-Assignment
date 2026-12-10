@@ -137,7 +137,11 @@ public class TemplateListVM : ViewModel
         if (!currentTemplate.IsFromNewCreatedTemplate &&
             TemplateSaveManager.SaveFileExists(_currentTemplateListItemVM.TemplateName))
         {
-            TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
+            if (!TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName))
+            {
+                TemplateFileErrorInquiry.Show(new[] { _currentTemplateListItemVM.TemplateName });
+                return;
+            }
             currentTemplate.UpdateSavedStateName(newName);
         }
 
@@ -168,7 +172,12 @@ public class TemplateListVM : ViewModel
     private void OnDeleteCurrentTemplate()
     {
         var deletedTemplate = _currentTemplateListItemVM.Template;
-        TemplateSaveManager.DeleteTemplate(deletedTemplate.Name);
+        if (!TemplateSaveManager.DeleteTemplate(deletedTemplate.Name))
+        {
+            // The template stays in the list: its file still exists and would come back on the next load.
+            TemplateFileErrorInquiry.Show(new[] { deletedTemplate.Name });
+            return;
+        }
 
         _templateList.Remove(deletedTemplate);
         _onDeleteTemplate(deletedTemplate);

@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="套用指派給英雄的範本，自動分配可用的屬性點數、專注點數和技能特長。{newline}除非啟用了使用此按鈕時重設所有技能特長的選項，否則不會變更現有指派。{newline}如果自動分配停止運作、使用其他模組重設屬性點數、專注點數或技能特長後，或要依照 MCM 中啟用的選項重設技能特長，請使用此按鈕。"/>
         <string id="hero_info_text" text="等級 {LEVEL} - 年齡 {AGE}"/>
         <string id="education_advice_log" text="給 {CHILD_NAME} 的教育建議：{TITLES}。"/>
+        <string id="template_file_error_title" text="範本檔案錯誤"/>
+        <string id="template_file_error_text" text="無法修改以下範本檔案：{TEMPLATE_NAMES}。請檢查這些檔案是否在其他程式中開啟，或被設為唯讀。"/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="自動分配屬性點數"/>

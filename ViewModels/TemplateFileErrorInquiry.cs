@@ -5,17 +5,17 @@ using TaleWorlds.Localization;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
 
-internal static class TemplateSaveFailedInquiry
+internal static class TemplateFileErrorInquiry
 {
     public static void Show(IEnumerable<string> templateNames)
     {
         var text = new TextObject(
-                "{=template_save_failed_text}These templates could not be saved: {TEMPLATE_NAMES}. Check that their files are not open in another program or read-only.")
+                "{=template_file_error_text}The template files could not be modified: {TEMPLATE_NAMES}. Check that they are not open in another program or set to read-only.")
             .SetTextVariable("TEMPLATE_NAMES", string.Join(", ", templateNames))
             .ToString();
 
         var inquiry = new InquiryData(
-            titleText: new TextObject("{=template_save_failed_title}Template not saved").ToString(),
+            titleText: new TextObject("{=template_file_error_title}Template file error").ToString(),
             text: text,
             isAffirmativeOptionShown: true,
             isNegativeOptionShown: false,

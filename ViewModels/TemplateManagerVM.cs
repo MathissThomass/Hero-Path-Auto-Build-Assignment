@@ -67,8 +67,7 @@ public class TemplateManagerVM : ViewModel
 
     public void ExecuteCancel()
     {
-        bool hasUnsavedTemplate = _templateList.Any(template =>
-            template.IsFromNewCreatedTemplate || template.HasUnsavedChanges());
+        bool hasUnsavedTemplate = _templateList.Any(IsSaveRequired);
 
         if (hasUnsavedTemplate || _hasOrderChanged)
         {
@@ -88,15 +87,33 @@ public class TemplateManagerVM : ViewModel
     {
         TemplateBackupManager.CreateBackup();
 
+        var templatesToSave = _templateList.Where(IsSaveRequired).ToList();
+
+        // Checked before writing anything: templates already written could not be undone by Reset.
+        var unwritableTemplateNames = templatesToSave
+            .Where(template => !TemplateSaveManager.IsWritable(template))
+            .Select(template => template.Name)
+            .ToList();
+        if (unwritableTemplateNames.Count > 0)
+        {
+            // The screen stays open so the unsaved edits are not lost.
+            TemplateFileErrorInquiry.Show(unwritableTemplateNames);
+            return;
+        }
+
         // Saved directly: the screen closes right after, so the template list is not rebuilt for each saved template.
-        var failedTemplateNames = (from template in _templateList
-            where !TemplateSaveManager.SaveTemplate(template)
-            select template.Name).ToList();
+        var failedTemplateNames = new List<string>();
+        foreach (var template in templatesToSave)
+        {
+            if (!TemplateSaveManager.SaveTemplate(template))
+            {
+                failedTemplateNames.Add(template.Name);
+            }
+        }
 
         if (failedTemplateNames.Count > 0)
         {
-            // The screen stays open so the unsaved edits are not lost.
-            TemplateSaveFailedInquiry.Show(failedTemplateNames);
+            TemplateFileErrorInquiry.Show(failedTemplateNames);
             return;
         }
 
@@ -149,6 +166,11 @@ public class TemplateManagerVM : ViewModel
         return defaultTemplate;
     }
 
+    private static bool IsSaveRequired(TemplateManagerCharacter template)
+    {
+        return template.IsFromNewCreatedTemplate || template.HasUnsavedChanges();
+    }
+    
     private void RemoveNewlyCreatedTemplates()
     {
         var newlyCreatedTemplates = _templateList

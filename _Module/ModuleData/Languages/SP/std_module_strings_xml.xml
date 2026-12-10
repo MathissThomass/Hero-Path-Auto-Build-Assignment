@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Aplica la plantilla asignada al héroe distribuyendo automáticamente los puntos de atributo, los puntos de enfoque y las ventajas disponibles.{newline}Las asignaciones existentes no cambiarán, a menos que esté activada la opción para restablecer todas las ventajas al usar este botón.{newline}Usa este botón si la asignación automática deja de funcionar, después de restablecer atributos, puntos de enfoque o ventajas con otro mod, o para restablecer ventajas según las opciones activadas en el MCM."/>
         <string id="hero_info_text" text="Nivel {LEVEL} - Edad {AGE}"/>
         <string id="education_advice_log" text="Consejos de educación para {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Error de archivo de plantilla"/>
+        <string id="template_file_error_text" text="No se pudieron modificar los archivos de plantilla: {TEMPLATE_NAMES}. Comprueba que no estén abiertos en otro programa ni configurados como de solo lectura."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Asignación automática de atributos"/>

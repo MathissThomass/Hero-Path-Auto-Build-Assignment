@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM." />
         <string id="hero_info_text" text="Level {LEVEL} - Age {AGE}" />
         <string id="education_advice_log" text="Education advice for {CHILD_NAME}: {TITLES}." />
+        <string id="template_file_error_title" text="Template file error"/>
+        <string id="template_file_error_text" text="The template files could not be modified: {TEMPLATE_NAMES}. Check that they are not open in another program or set to read-only."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Attributes automatic assignment" />

@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Zastosowuje szablon przypisany bohaterowi, automatycznie przydzielając dostępne punkty atrybutów, punkty skupienia i atuty.{newline}Istniejące przypisania nie zostaną zmienione, chyba że włączono opcję resetowania wszystkich atutów podczas używania tego przycisku.{newline}Użyj tego przycisku, jeśli automatyczne przydzielanie przestanie działać, po zresetowaniu atrybutów, punktów skupienia lub atutów innym modem albo aby zresetować atuty zgodnie z włączonymi opcjami MCM."/>
         <string id="hero_info_text" text="Poziom {LEVEL} - Wiek {AGE}"/>
         <string id="education_advice_log" text="Porady dotyczące wychowania dla {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Błąd pliku szablonu"/>
+        <string id="template_file_error_text" text="Nie udało się zmodyfikować plików szablonów: {TEMPLATE_NAMES}. Sprawdź, czy nie są otwarte w innym programie ani ustawione jako tylko do odczytu."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Automatyczne przydzielanie atrybutów"/>

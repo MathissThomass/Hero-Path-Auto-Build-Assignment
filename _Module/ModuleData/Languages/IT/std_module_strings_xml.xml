@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Applica il modello assegnato all'eroe distribuendo automaticamente i punti attributo, i punti concentrazione e i talenti disponibili.{newline}Le assegnazioni esistenti non verranno modificate, a meno che non sia attiva l'opzione per azzerare tutti i talenti quando si usa questo pulsante.{newline}Usa questo pulsante se l'assegnazione automatica smette di funzionare, dopo aver azzerato attributi, punti concentrazione o talenti con un'altra mod, oppure per azzerare i talenti in base alle opzioni MCM attivate."/>
         <string id="hero_info_text" text="Livello {LEVEL} - Età {AGE}"/>
         <string id="education_advice_log" text="Consigli sull'educazione per {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Errore del file del modello"/>
+        <string id="template_file_error_text" text="Impossibile modificare i file dei modelli: {TEMPLATE_NAMES}. Verifica che non siano aperti in un altro programma o impostati in sola lettura."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Assegnazione automatica degli attributi"/>
