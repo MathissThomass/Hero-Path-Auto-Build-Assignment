@@ -38,6 +38,28 @@ public sealed class TemplateStore
     }
     
     /// <summary>
+    /// Assigns pending perks, attribute points and focus points to the heroes assigned to a template since the
+    /// Template Manager opened. Heroes already assigned when it opened were caught up earlier.
+    /// </summary>
+    public void CatchUpNewlyAssignedHeroes(HashSet<Hero> heroesAssignedBefore)
+    {
+        var processedHeroes = new HashSet<Hero>();
+        foreach (var template in TemplateList)
+        {
+            foreach (var hero in template.HeroList)
+            {
+                if (!processedHeroes.Add(hero) || heroesAssignedBefore.Contains(hero))
+                {
+                    continue;
+                }
+
+                AutoAssign.CatchUpAssignedHero(new HeroAutoAssignTarget(hero), template);
+                EducationAutoResolver.ResolvePendingNotification(hero);
+            }
+        }
+    }
+    
+    /// <summary>
     /// Moves the hero to <paramref name="targetTemplate"/> (null to unassign) and saves the templates that changed.
     /// A hero belongs to at most one template.
     /// </summary>
