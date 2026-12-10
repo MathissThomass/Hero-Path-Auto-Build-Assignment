@@ -5,6 +5,9 @@ using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
+using HeroPathAutoBuildAssignment.ViewModels.Skills;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.Information;
@@ -170,7 +173,7 @@ public class TemplateManagerVM : ViewModel
     {
         return template.IsFromNewCreatedTemplate || template.HasUnsavedChanges();
     }
-    
+
     private void RemoveNewlyCreatedTemplates()
     {
         var newlyCreatedTemplates = _templateList

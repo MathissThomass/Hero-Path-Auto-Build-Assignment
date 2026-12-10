@@ -1,4 +1,4 @@
-﻿namespace HeroPathAutoBuildAssignment.ViewModels;
+﻿namespace HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
 
 public enum HeroSelectionMode
 {

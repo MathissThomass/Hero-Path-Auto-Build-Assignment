@@ -3,7 +3,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 
 internal static class TemplateFileErrorInquiry
 {

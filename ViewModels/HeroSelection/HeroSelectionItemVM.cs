@@ -5,7 +5,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.ImageIdentifiers;
 using TaleWorlds.Library;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
 
 public class HeroSelectionItemVM : ViewModel
 {
@@ -29,7 +29,6 @@ public class HeroSelectionItemVM : ViewModel
         _onHeroHovered = onHeroHovered;
         _onHeroDetailsPinned = onHeroDetailsPinned;
         IsChild = (FaceGen.GetMaturityTypeWithAge(Hero.Age) <= BodyMeshMaturityType.Child);
-        
     }
 
     private void ExecuteToggleHero()
@@ -46,7 +45,7 @@ public class HeroSelectionItemVM : ViewModel
     private void ExecuteHover() => _onHeroHovered(Hero);
 
     private void ExecuteEndHover() => _onHeroHovered(null);
-    
+
     private void ExecutePinHeroDetails() => _onHeroDetailsPinned(Hero);
 
     [DataSourceProperty] public string NameText { get; }
@@ -54,7 +53,7 @@ public class HeroSelectionItemVM : ViewModel
     [DataSourceProperty] public CharacterImageIdentifierVM Visual { get; }
 
     [DataSourceProperty] public bool IsChild { get; }
-    
+
     [DataSourceProperty]
     public bool IsEnabled
     {
@@ -82,7 +81,7 @@ public class HeroSelectionItemVM : ViewModel
             }
         }
     }
-    
+
     [DataSourceProperty]
     public bool IsHeroDetailsPinned
     {

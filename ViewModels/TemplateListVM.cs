@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -142,6 +144,7 @@ public class TemplateListVM : ViewModel
                 TemplateFileErrorInquiry.Show(new[] { _currentTemplateListItemVM.TemplateName });
                 return;
             }
+
             currentTemplate.UpdateSavedStateName(newName);
         }
 

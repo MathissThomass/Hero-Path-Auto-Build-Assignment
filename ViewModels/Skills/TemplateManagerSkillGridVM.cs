@@ -4,11 +4,13 @@ using System.Linq;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Skills;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {

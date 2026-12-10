@@ -1,6 +1,7 @@
 ﻿using System;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.Skills;
 using TaleWorlds.Library;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
