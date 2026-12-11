@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="テンプレート内で未選択のパークについて、Hero's Pathがランダムに選択しますか？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="テンプレート適用時にすべてのパークをリセット"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="有効にすると、キャラクター開発画面で「テンプレートを適用」をクリックした際、割り当てられたテンプレートを適用する前に、現在選択されているすべてのパークをリセットします。これにより、テンプレートで既存の選択を置き換えられます。"/>
+        <string id="auto_template_assignment_title" text="テンプレートの自動割り当て" />
+        <string id="auto_template_assignment_hint" text="新生児とクランに加入する英雄にテンプレートを自動で割り当てます。無効の場合、自動割り当ては行われません。" />
+        <string id="new_birth_assignment_title" text="出生" />
+        <string id="new_birth_assignment_hint" text="クランで生まれた子供にテンプレートを自動で割り当てます。" />
+        <string id="hero_joins_clan_assignment_title" text="クランに加入する英雄" />
+        <string id="hero_joins_clan_assignment_hint" text="クランに加入する英雄にテンプレートを自動で割り当てます。" />
+        <string id="clan_needs_distribution_title" text="クランの需要に応じて配分" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Hero's Path - クラン需要のテンプレート比重 ページの設定値に応じて、クランの新生児にテンプレートを割り当てます。" />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Hero's Path - クラン需要のテンプレート比重 ページの設定値に応じて、クランに加入する英雄にテンプレートを割り当てます。" />
+        <string id="random_distribution_title" text="ランダム配分" />
+        <string id="random_distribution_hint" text="テンプレートはランダムに選ばれます。クラン需要の比重は無視され、変更されません。" />
+        <string id="skill_level_distribution_title" text="スキルの適合度に応じて配分" />
+        <string id="skill_level_distribution_hint" text="クランに加入する各英雄に、スキル優先度がそのスキルレベルに最も適合するテンプレートを割り当てます。" />
+        <string id="template_weights_page_title" text="クラン需要のテンプレート比重" />
     </strings>
 </base>

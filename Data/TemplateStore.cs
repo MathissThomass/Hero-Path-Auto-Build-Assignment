@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 
@@ -27,6 +29,7 @@ public sealed class TemplateStore
     public void LoadFromDisk()
     {
         _loadedTemplateList = TemplateSaveManager.LoadSavedTemplatesList();
+        TemplateWeightSettingsPage.Rebuild(_loadedTemplateList.Select(template => template.Name).ToList());
     }
 
     public TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)

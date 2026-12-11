@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path 是否應為範本中未選取的技能特長隨機選擇一個選項？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="套用範本時重設所有技能特長"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="啟用後，在角色開發畫面按下「套用範本」按鈕時，會在套用已指派的範本前重設所有目前已選取的技能特長。如此一來，範本便能取代先前已選取的技能特長。"/>
+        <string id="auto_template_assignment_title" text="自動分配範本" />
+        <string id="auto_template_assignment_hint" text="自動為新生兒和加入你家族的英雄分配範本。停用後不會自動分配任何範本。" />
+        <string id="new_birth_assignment_title" text="新生兒" />
+        <string id="new_birth_assignment_hint" text="自動為你家族中出生的孩子分配範本。" />
+        <string id="hero_joins_clan_assignment_title" text="加入家族的英雄" />
+        <string id="hero_joins_clan_assignment_hint" text="自動為加入你家族的英雄分配範本。" />
+        <string id="clan_needs_distribution_title" text="按家族需求分配" />
+        <string id="new_birth_clan_needs_distribution_hint" text="根據 Hero's Path - 家族需求範本權重 頁面中設定的權重，為家族中的每個新生兒分配範本。" />
+        <string id="hero_joins_clan_needs_distribution_hint" text="根據 Hero's Path - 家族需求範本權重 頁面中設定的權重，為每個加入家族的英雄分配範本。" />
+        <string id="random_distribution_title" text="隨機分配" />
+        <string id="random_distribution_hint" text="隨機抽取範本。家族需求權重將被忽略且保持不變。" />
+        <string id="skill_level_distribution_title" text="按技能最佳匹配分配" />
+        <string id="skill_level_distribution_hint" text="為每個加入你家族的英雄分配技能優先級與其技能等級最匹配的範本。" />
+        <string id="template_weights_page_title" text="家族需求範本權重" />
     </strings>
 </base>

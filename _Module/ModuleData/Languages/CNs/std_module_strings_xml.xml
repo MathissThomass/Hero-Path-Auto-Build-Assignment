@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path 是否应为模板中未选择的技能特长随机选择一个选项？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="应用模板时重置所有技能特长"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="启用后，在角色开发界面点击“应用模板”按钮时，会在应用已分配的模板之前重置所有当前已选择的技能特长。这样模板就可以替换之前已选择的技能特长。"/>
+        <string id="auto_template_assignment_title" text="自动分配模板" />
+        <string id="auto_template_assignment_hint" text="自动为新生儿和加入你家族的英雄分配模板。禁用后不会自动分配任何模板。" />
+        <string id="new_birth_assignment_title" text="新生儿" />
+        <string id="new_birth_assignment_hint" text="自动为你家族中出生的孩子分配模板。" />
+        <string id="hero_joins_clan_assignment_title" text="加入家族的英雄" />
+        <string id="hero_joins_clan_assignment_hint" text="自动为加入你家族的英雄分配模板。" />
+        <string id="clan_needs_distribution_title" text="按家族需求分配" />
+        <string id="new_birth_clan_needs_distribution_hint" text="根据 Hero's Path - 家族需求模板权重 页面中设置的权重，为家族中的每个新生儿分配模板。" />
+        <string id="hero_joins_clan_needs_distribution_hint" text="根据 Hero's Path - 家族需求模板权重 页面中设置的权重，为每个加入家族的英雄分配模板。" />
+        <string id="random_distribution_title" text="随机分配" />
+        <string id="random_distribution_hint" text="随机抽取模板。家族需求权重将被忽略且保持不变。" />
+        <string id="skill_level_distribution_title" text="按技能最佳匹配分配" />
+        <string id="skill_level_distribution_hint" text="为每个加入你家族的英雄分配技能优先级与其技能等级最匹配的模板。" />
+        <string id="template_weights_page_title" text="家族需求模板权重" />
     </strings>
 </base>

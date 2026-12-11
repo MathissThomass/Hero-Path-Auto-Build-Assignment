@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Should Hero's Path choose a random assignment for the unselected perk in the template?" />
         <string id="reset_all_perks_on_force_apply_template_title" text="Reset all perks using Apply Template" />
         <string id="reset_all_perks_on_force_apply_template_hint" text="When enabled, clicking the Apply Template button in the Character Developer screen will reset all currently selected perks before applying the assigned template. This allows the template to replace perks that were already selected." />
+        <string id="auto_template_assignment_title" text="Automatic template assignment" />
+        <string id="auto_template_assignment_hint" text="Automatically assigns templates to newborns and heroes joining your clan. When disabled, no template is assigned automatically." />
+        <string id="new_birth_assignment_title" text="New births" />
+        <string id="new_birth_assignment_hint" text="Automatically assigns a template to children born in your clan." />
+        <string id="hero_joins_clan_assignment_title" text="Heroes joining the clan" />
+        <string id="hero_joins_clan_assignment_hint" text="Automatically assigns a template to heroes joining your clan." />
+        <string id="clan_needs_distribution_title" text="Distribute according to clan needs" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Assigns a template to each newborn of your clan according to the weights set on the page Hero's Path - Template clan needs weights." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Assigns a template to each hero joining your clan according to the weights set on the page Hero's Path - Template clan needs weights." />
+        <string id="random_distribution_title" text="Random distribution" />
+        <string id="random_distribution_hint" text="Templates are drawn at random. The clan needs weights are ignored and left unchanged." />
+        <string id="skill_level_distribution_title" text="Distribute according to best skill match" />
+        <string id="skill_level_distribution_hint" text="Assigns each hero joining your clan the template whose skill priorities best match their skill levels." />
+        <string id="template_weights_page_title" text="Template clan needs weights" />
     </strings>
 </base>

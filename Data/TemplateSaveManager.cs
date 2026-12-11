@@ -102,6 +102,31 @@ public static class TemplateSaveManager
         }
     }
 
+    // Names only, without building the models: used before any campaign exists (weights page at the main menu),
+    // where hero references cannot be resolved yet.
+    internal static List<string> ListSavedTemplateNames()
+    {
+        var templateNames = new List<string>();
+        foreach (string filePath in ListSavedTemplates())
+        {
+            try
+            {
+                var templateDto = LoadTemplateFromFile(filePath);
+                if (templateDto != null)
+                {
+                    templateNames.Add(templateDto.Name);
+                }
+            }
+            catch (Exception exception)
+            {
+                // One faulty file must not prevent the other templates from loading.
+                TM_Log.Error($"Template file skipped, it could not be read: {filePath} ({exception.Message})");
+            }
+        }
+
+        return templateNames;
+    }
+
     public static List<TemplateManagerCharacter> LoadSavedTemplatesList()
     {
         var templateManagerCharacterList = new List<TemplateManagerCharacter>();
@@ -138,6 +163,7 @@ public static class TemplateSaveManager
 
             File.Delete(filePath);
             TemplateOrderStore.Remove(templateName);
+            TemplateWeightStore.Remove(templateName);
             return true;
         }
         catch (Exception e) when (IsFileAccessError(e))
@@ -197,6 +223,7 @@ public static class TemplateSaveManager
             }
 
             TemplateOrderStore.Rename(oldTemplateName, newTemplateName);
+            TemplateWeightStore.Rename(oldTemplateName, newTemplateName);
             return true;
         }
         catch (Exception e)

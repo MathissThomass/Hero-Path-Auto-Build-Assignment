@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="¿Hero's Path debe elegir aleatoriamente una opción para las ventajas no seleccionadas de la plantilla?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Restablecer todas las ventajas al aplicar la plantilla"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Cuando está activada, al pulsar el botón Aplicar plantilla en la pantalla de desarrollo del personaje se restablecerán todas las ventajas seleccionadas antes de aplicar la plantilla asignada. Esto permite que la plantilla sustituya ventajas que ya estaban seleccionadas."/>
+        <string id="auto_template_assignment_title" text="Asignación automática de plantillas" />
+        <string id="auto_template_assignment_hint" text="Asigna automáticamente plantillas a los recién nacidos y a los héroes que se unen a tu clan. Si se desactiva, no se asigna ninguna plantilla automáticamente." />
+        <string id="new_birth_assignment_title" text="Nacimientos" />
+        <string id="new_birth_assignment_hint" text="Asigna automáticamente una plantilla a los niños nacidos en tu clan." />
+        <string id="hero_joins_clan_assignment_title" text="Héroes que se unen al clan" />
+        <string id="hero_joins_clan_assignment_hint" text="Asigna automáticamente una plantilla a los héroes que se unen a tu clan." />
+        <string id="clan_needs_distribution_title" text="Repartir según las necesidades del clan" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Asigna una plantilla a cada recién nacido del clan según los pesos definidos en la página Hero's Path - Pesos de plantillas según las necesidades del clan." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Asigna una plantilla a cada héroe que se une al clan según los pesos definidos en la página Hero's Path - Pesos de plantillas según las necesidades del clan." />
+        <string id="random_distribution_title" text="Reparto aleatorio" />
+        <string id="random_distribution_hint" text="Las plantillas se eligen al azar. Los pesos de necesidades del clan se ignoran y no se modifican." />
+        <string id="skill_level_distribution_title" text="Repartir según la mejor coincidencia de habilidades" />
+        <string id="skill_level_distribution_hint" text="Asigna a cada héroe que se une al clan la plantilla cuyas prioridades de habilidad mejor coinciden con sus niveles." />
+        <string id="template_weights_page_title" text="Pesos de plantillas según las necesidades del clan" />
     </strings>
 </base>

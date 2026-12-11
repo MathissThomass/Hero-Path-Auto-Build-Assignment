@@ -44,5 +44,19 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Czy Hero's Path ma losowo wybierać atuty dla niewybranych opcji w szablonie?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Resetuj wszystkie atuty podczas stosowania szablonu"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Po włączeniu tej opcji kliknięcie przycisku Zastosuj szablon na ekranie rozwoju postaci zresetuje wszystkie aktualnie wybrane atuty przed zastosowaniem przypisanego szablonu. Dzięki temu szablon może zastąpić wcześniej wybrane atuty."/>
+        <string id="auto_template_assignment_title" text="Automatyczne przydzielanie szablonów" />
+        <string id="auto_template_assignment_hint" text="Automatycznie przydziela szablony noworodkom i bohaterom dołączającym do klanu. Po wyłączeniu żaden szablon nie jest przydzielany automatycznie." />
+        <string id="new_birth_assignment_title" text="Narodziny" />
+        <string id="new_birth_assignment_hint" text="Automatycznie przydziela szablon dzieciom urodzonym w twoim klanie." />
+        <string id="hero_joins_clan_assignment_title" text="Bohaterowie dołączający do klanu" />
+        <string id="hero_joins_clan_assignment_hint" text="Automatycznie przydziela szablon bohaterom dołączającym do klanu." />
+        <string id="clan_needs_distribution_title" text="Rozdziel według potrzeb klanu" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Przydziela szablon każdemu noworodkowi w klanie według wag ustawionych na stronie Hero's Path - Wagi szablonów według potrzeb klanu." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Przydziela szablon każdemu bohaterowi dołączającemu do klanu według wag ustawionych na stronie Hero's Path - Wagi szablonów według potrzeb klanu." />
+        <string id="random_distribution_title" text="Losowy przydział" />
+        <string id="random_distribution_hint" text="Szablony są losowane. Wagi potrzeb klanu są ignorowane i pozostają bez zmian." />
+        <string id="skill_level_distribution_title" text="Rozdziel według najlepszego dopasowania umiejętności" />
+        <string id="skill_level_distribution_hint" text="Przydziela każdemu bohaterowi dołączającemu do klanu szablon, którego priorytety umiejętności najlepiej pasują do jego poziomów." />
+        <string id="template_weights_page_title" text="Wagi szablonów według potrzeb klanu" />
     </strings>
 </base>
