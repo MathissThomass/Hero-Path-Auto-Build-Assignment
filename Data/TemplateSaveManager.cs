@@ -175,7 +175,15 @@ public static class TemplateSaveManager
 
     internal static bool SaveFileExists(string templateName)
     {
-        return File.Exists(GetTemplateFilePath(templateName));
+        try
+        {
+            return File.Exists(GetTemplateFilePath(templateName));
+        }
+        catch (Exception e) when (IsFileAccessError(e))
+        {
+            TM_Log.Error($"Template file existence not checked: {templateName} ({e.Message})");
+            return false;
+        }
     }
 
     public static Tuple<bool, string> ValidateNewTemplateName(string templateName, bool isUsedByOtherTemplate)
