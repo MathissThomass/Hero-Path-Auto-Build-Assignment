@@ -48,6 +48,9 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnSessionLaunched(CampaignGameStarter campaignGameStarter)
     {
+        // A new campaign has no game-load event: legacy files must be migrated before the first assignment rewrites them.
+        TemplateBackupManager.CreateBackup();
+        LegacyTemplateMigration.ConvertSkillPriorities();
         TemplateStore.Instance.LoadFromDisk();
     }
 
