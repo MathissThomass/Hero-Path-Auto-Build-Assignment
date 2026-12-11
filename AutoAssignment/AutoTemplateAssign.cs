@@ -12,7 +12,14 @@ public static class AutoTemplateAssign
 {
     public static void AssignTemplateBasedOnSkills(Hero hero)
     {
-        //TODO
+        var templateList = TemplateStore.Instance.TemplateList;
+
+        if (!NeedsTemplate(hero) || templateList.Count == 0)
+        {
+            return;
+        }
+
+        AssignTemplate(hero, FindBestMatchTemplateBasedOnSkill(hero, templateList));
     }
 
     public static void AssignTemplateBasedOnClanNeeds(Hero hero)
@@ -82,6 +89,27 @@ public static class AutoTemplateAssign
             .First();
     }
 
+    private static TemplateManagerCharacter FindBestMatchTemplateBasedOnSkill(Hero hero,
+        List<TemplateManagerCharacter> templates)
+    {
+        var skillsById = CharacterUtils.GetSkillsInGridOrder()
+            .GroupBy(skill => skill.StringId)
+            .ToDictionary(skillGroup => skillGroup.Key, skillGroup => skillGroup.First());
+
+        TemplateManagerCharacter bestTemplate = null!;
+        var bestScore = float.MaxValue;
+        foreach (var template in templates)
+        {
+            var score = CalculateSkillMatchScore(hero, template, skillsById);
+            if (!(score < bestScore)) continue;
+
+            bestScore = score;
+            bestTemplate = template;
+        }
+
+        return bestTemplate;
+    }
+
     // Starts from the campaign heroes: template files are shared between save games and may list other heroes.
     private static Dictionary<TemplateManagerCharacter, int> CountClanHeroesByTemplate(
         List<TemplateManagerCharacter> templateList)
@@ -97,5 +125,31 @@ public static class AutoTemplateAssign
         }
 
         return heroCountByTemplate;
+    }
+
+    // Compares the hero's skill profile with the template's priorities. Both are brought to [0, 1]:
+    // skill level over the max level on one side, priority mapped from [-1, 1] on the other.
+    // Lower score means a better match.
+    private static float CalculateSkillMatchScore(Hero hero, TemplateManagerCharacter template,
+        Dictionary<string, SkillObject> skillsById)
+    {
+        var squaredDistanceSum = 0f;
+
+        foreach (var skillEntry in template.SkillList)
+        {
+            if (!skillsById.TryGetValue(skillEntry.StringId, out var skill))
+            {
+                continue;
+            }
+
+            var maxSkillLevel = CharacterUtils.GetMaxSkillLevel(skill);
+            var heroNormalizedLevel = maxSkillLevel > 0 ? (float)hero.GetSkillValue(skill) / maxSkillLevel : 0f;
+            var templateNormalizedPriority = (skillEntry.SkillPriority + 1f) / 2f;
+
+            var distance = heroNormalizedLevel - templateNormalizedPriority;
+            squaredDistanceSum += distance * distance;
+        }
+
+        return squaredDistanceSum;
     }
 }
