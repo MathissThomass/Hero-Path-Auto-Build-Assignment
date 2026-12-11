@@ -35,12 +35,14 @@ public class AutoTemplateAssignBehavior : CampaignBehaviorBase
     {
         if (hero.Clan != Clan.PlayerClan) return;
 
-        if (!isBornNaturally)
+        if (isBornNaturally)
+        {
+            AssignTemplateToChild(hero);
+        }
+        else
         {
             AssignTemplateToJoiningHero(hero);
         }
-
-        AssignTemplateToChild(hero);
     }
 
     private static void OnNewCompanionAdded(Hero hero)
@@ -79,13 +81,12 @@ public class AutoTemplateAssignBehavior : CampaignBehaviorBase
             return;
         }
 
-        // Check each child Clan in case a mod allow to adopt the child of a mother not in player clan
-        if (settings.AssignTemplateToChildBasedOnClanNeeds && child.Clan == Clan.PlayerClan)
+        if (settings.AssignTemplateToChildBasedOnClanNeeds)
         {
             AutoTemplateAssign.AssignTemplateBasedOnClanNeeds(child);
         }
 
-        if (settings.RandomChildTemplateAssignment && child.Clan == Clan.PlayerClan)
+        if (settings.RandomChildTemplateAssignment)
         {
             AutoTemplateAssign.AssignRandomTemplate(child);
         }
