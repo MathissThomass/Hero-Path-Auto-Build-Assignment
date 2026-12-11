@@ -83,7 +83,9 @@ internal sealed class HeroPathSettings : AttributeGlobalSettings<HeroPathSetting
     [SettingPropertyBool(AutoTemplateAssignGroupName,
         Order = 1,
         RequireRestart = false,
-        IsToggle = true)]
+        IsToggle = true,
+        HintText =
+            "{=auto_template_assignment_hint}Automatically assigns templates to newborns and heroes joining your clan. When disabled, no template is assigned automatically.")]
     [SettingPropertyGroup(AutoTemplateAssignGroupName, GroupOrder = 1)]
     public bool AutoTemplateAssign { get; set; } = false;
 

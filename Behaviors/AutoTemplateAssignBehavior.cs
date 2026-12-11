@@ -53,7 +53,7 @@ public class AutoTemplateAssignBehavior : CampaignBehaviorBase
     {
         var settings = HeroPathSettings.InstanceOrDefault;
 
-        if (!settings.AssignTemplateToHeroJoinsClan) return;
+        if (!settings.AssignTemplateToHeroJoinsClan || !settings.AssignTemplateToHeroJoinsClan) return;
 
         if (settings.AssignTemplateToHeroJoinsClanBasedOnClanNeeds)
         {
@@ -74,7 +74,7 @@ public class AutoTemplateAssignBehavior : CampaignBehaviorBase
     private static void AssignTemplateToChild(Hero child)
     {
         var settings = HeroPathSettings.InstanceOrDefault;
-        if (!settings.AssignTemplateToChild)
+        if (!settings.AssignTemplateToChild || !settings.AssignTemplateToChild)
         {
             return;
         }
