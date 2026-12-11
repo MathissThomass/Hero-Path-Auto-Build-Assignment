@@ -1,7 +1,5 @@
 ﻿using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
-using HeroPathAutoBuildAssignment.Models;
-using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Actions;
 using TaleWorlds.Core;
@@ -26,7 +24,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnHeroGainedSkill(Hero hero, SkillObject skill, int change, bool shouldNotify)
     {
-        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        var heroTemplate = TemplateStore.Instance.FindPlayerClanHeroTemplate(hero);
         if (heroTemplate == null)
         {
             return;
@@ -39,7 +37,7 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
     private static void OnHeroLevelledUp(Hero hero, bool shouldNotify)
     {
-        var heroTemplate = FindPlayerClanHeroTemplate(hero);
+        var heroTemplate = TemplateStore.Instance.FindPlayerClanHeroTemplate(hero);
         if (heroTemplate == null)
         {
             return;
@@ -47,9 +45,12 @@ public class AutoAssignBehavior : CampaignBehaviorBase
 
         AutoAssign.AssignAttributeAndFocusPoints(new HeroAutoAssignTarget(hero), heroTemplate);
     }
-    
+
     private static void OnSessionLaunched(CampaignGameStarter campaignGameStarter)
     {
+        // A new campaign has no game-load event: legacy files must be migrated before the first assignment rewrites them.
+        TemplateBackupManager.CreateBackup();
+        LegacyTemplateMigration.ConvertSkillPriorities();
         TemplateStore.Instance.LoadFromDisk();
     }
 
@@ -70,13 +71,5 @@ public class AutoAssignBehavior : CampaignBehaviorBase
         }
 
         TemplateStore.Instance.UnassignHero(victim);
-    }
-
-    internal static TemplateManagerCharacter? FindPlayerClanHeroTemplate(Hero hero)
-    {
-        // The clan is checked first because these events are raised for any hero of the game.
-        return hero.Clan == Clan.PlayerClan
-            ? TemplateHeroUtils.FindHeroAssignedTemplate(hero, TemplateStore.Instance.TemplateList)
-            : null;
     }
 }

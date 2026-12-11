@@ -56,6 +56,26 @@ internal static class TemplateOrderStore
 
     public static List<TemplateManagerCharacter> SortBySavedOrder(List<TemplateManagerCharacter> templates)
     {
+        var positions = GetPositionBySavedOrder();
+        return templates
+            .OrderBy(template =>
+                positions.TryGetValue(template.Name, out var savedPosition) ? savedPosition : int.MaxValue)
+            .ThenBy(template => template.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+
+    public static List<string> SortNamesBySavedOrder(List<string> templateNames)
+    {
+        var positions = GetPositionBySavedOrder();
+        return templateNames
+            .OrderBy(templateName =>
+                positions.TryGetValue(templateName, out var savedPosition) ? savedPosition : int.MaxValue)
+            .ThenBy(templateName => templateName, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+
+    private static Dictionary<string, int> GetPositionBySavedOrder()
+    {
         var order = Load();
         var positions = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         for (int i = 0; i < order.Count; i++)
@@ -66,11 +86,7 @@ internal static class TemplateOrderStore
             }
         }
 
-        return templates
-            .OrderBy(template =>
-                positions.TryGetValue(template.Name, out var savedPosition) ? savedPosition : int.MaxValue)
-            .ThenBy(template => template.Name, StringComparer.CurrentCultureIgnoreCase)
-            .ToList();
+        return positions;
     }
 
     private static List<string> Load()

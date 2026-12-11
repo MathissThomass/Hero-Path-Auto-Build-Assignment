@@ -4,7 +4,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Core.ViewModelCollection.Information;
 using TaleWorlds.Library;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Skills;
 
 public class TemplateSkillOverviewVM : ViewModel
 {
@@ -15,7 +15,7 @@ public class TemplateSkillOverviewVM : ViewModel
     private readonly SkillObject _skill;
     private BasicTooltipViewModel _hint;
 
-    
+
     public TemplateSkillOverviewVM(SkillObject skillObject, float skillPriority)
         : this(skillObject,
             TemplateManagerCharacter.ClampSkillPriority(skillPriority).ToString("0.##"),
@@ -23,7 +23,7 @@ public class TemplateSkillOverviewVM : ViewModel
             null)
     {
     }
-    
+
     public TemplateSkillOverviewVM(SkillObject skillObject, string valueText, bool hasValue,
         Func<string>? extraHintProvider)
     {
@@ -48,8 +48,7 @@ public class TemplateSkillOverviewVM : ViewModel
         });
     }
 
-    [DataSourceProperty]
-    public string ValueText => _valueText;
+    [DataSourceProperty] public string ValueText => _valueText;
 
     [DataSourceProperty] public bool HasValue => _hasValue;
 

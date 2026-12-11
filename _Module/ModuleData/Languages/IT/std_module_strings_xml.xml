@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Applica il modello assegnato all'eroe distribuendo automaticamente i punti attributo, i punti concentrazione e i talenti disponibili.{newline}Le assegnazioni esistenti non verranno modificate, a meno che non sia attiva l'opzione per azzerare tutti i talenti quando si usa questo pulsante.{newline}Usa questo pulsante se l'assegnazione automatica smette di funzionare, dopo aver azzerato attributi, punti concentrazione o talenti con un'altra mod, oppure per azzerare i talenti in base alle opzioni MCM attivate."/>
         <string id="hero_info_text" text="Livello {LEVEL} - Età {AGE}"/>
         <string id="education_advice_log" text="Consigli sull'educazione per {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Errore del file del modello"/>
+        <string id="template_file_error_text" text="Impossibile modificare i file dei modelli: {TEMPLATE_NAMES}. Verifica che non siano aperti in un altro programma o impostati in sola lettura."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Assegnazione automatica degli attributi"/>
@@ -42,5 +44,20 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path deve scegliere casualmente un'opzione per i talenti non selezionati nel modello?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Azzera tutti i talenti con Applica modello"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando è attiva, facendo clic su Applica modello nella schermata Sviluppatore del personaggio, tutti i talenti selezionati verranno azzerati prima di applicare il modello assegnato. In questo modo il modello può sostituire i talenti già selezionati."/>
+        <string id="general_settings_title" text="Generale"/>
+        <string id="auto_template_assignment_title" text="Assegnazione automatica dei modelli" />
+        <string id="auto_template_assignment_hint" text="Assegna automaticamente i modelli ai neonati e agli eroi che si uniscono al tuo clan. Se disattivato, nessun modello viene assegnato automaticamente." />
+        <string id="new_birth_assignment_title" text="Nascite" />
+        <string id="new_birth_assignment_hint" text="Assegna automaticamente un modello ai bambini nati nel tuo clan." />
+        <string id="hero_joins_clan_assignment_title" text="Eroi che si uniscono al clan" />
+        <string id="hero_joins_clan_assignment_hint" text="Assegna automaticamente un modello agli eroi che si uniscono al tuo clan." />
+        <string id="clan_needs_distribution_title" text="Distribuisci in base alle esigenze del clan" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Assegna un modello a ogni neonato del clan secondo i pesi impostati nella pagina Hero's Path - Pesi dei modelli per le esigenze del clan." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Assegna un modello a ogni eroe che si unisce al clan secondo i pesi impostati nella pagina Hero's Path - Pesi dei modelli per le esigenze del clan." />
+        <string id="random_distribution_title" text="Distribuzione casuale" />
+        <string id="random_distribution_hint" text="I modelli vengono estratti a caso. I pesi delle esigenze del clan sono ignorati e restano invariati." />
+        <string id="skill_level_distribution_title" text="Distribuisci in base alla migliore corrispondenza di abilità" />
+        <string id="skill_level_distribution_hint" text="Assegna a ogni eroe che si unisce al clan il modello le cui priorità di abilità corrispondono meglio ai suoi livelli." />
+        <string id="template_weights_page_title" text="Pesi dei modelli per le esigenze del clan" />
     </strings>
 </base>

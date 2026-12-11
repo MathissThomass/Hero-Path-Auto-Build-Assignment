@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Применяет назначенный герою шаблон, автоматически распределяя доступные очки характеристик, очки фокуса и перки.{newline}Существующие назначения не изменятся, если только не включена опция сброса всех перков при использовании этой кнопки.{newline}Используйте эту кнопку, если автоматическое распределение перестало работать, после сброса характеристик, очков фокуса или перков другим модом, либо чтобы сбросить перки в соответствии с активированными настройками MCM."/>
         <string id="hero_info_text" text="Уровень {LEVEL} - Возраст {AGE}"/>
         <string id="education_advice_log" text="Советы по воспитанию для {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Ошибка файла шаблона"/>
+        <string id="template_file_error_text" text="Не удалось изменить файлы шаблонов: {TEMPLATE_NAMES}. Проверьте, что они не открыты в другой программе и не помечены как «только для чтения»."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Автоматическое распределение характеристик"/>
@@ -42,5 +44,20 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Должен ли Hero's Path случайным образом выбирать перки для невыбранных вариантов в шаблоне?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Сбрасывать все перки при применении шаблона"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Если включено, нажатие кнопки «Применить шаблон» на экране развития персонажа сбросит все выбранные перки перед применением назначенного шаблона. Это позволит шаблону заменить перки, которые уже были выбраны."/>
+        <string id="general_settings_title" text="Общие"/>
+        <string id="auto_template_assignment_title" text="Автоматическое назначение шаблонов" />
+        <string id="auto_template_assignment_hint" text="Автоматически назначает шаблоны новорождённым и героям, вступающим в ваш клан. Если отключено, шаблоны не назначаются автоматически." />
+        <string id="new_birth_assignment_title" text="Рождения" />
+        <string id="new_birth_assignment_hint" text="Автоматически назначает шаблон детям, рождённым в вашем клане." />
+        <string id="hero_joins_clan_assignment_title" text="Герои, вступающие в клан" />
+        <string id="hero_joins_clan_assignment_hint" text="Автоматически назначает шаблон героям, вступающим в ваш клан." />
+        <string id="clan_needs_distribution_title" text="Распределять по потребностям клана" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Назначает шаблон каждому новорождённому клана согласно весам на странице Hero's Path - Веса шаблонов по потребностям клана." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Назначает шаблон каждому вступающему в клан герою согласно весам на странице Hero's Path - Веса шаблонов по потребностям клана." />
+        <string id="random_distribution_title" text="Случайное распределение" />
+        <string id="random_distribution_hint" text="Шаблоны выбираются случайно. Веса потребностей клана игнорируются и не изменяются." />
+        <string id="skill_level_distribution_title" text="Распределять по лучшему соответствию навыков" />
+        <string id="skill_level_distribution_hint" text="Назначает каждому вступающему в клан герою шаблон, приоритеты навыков которого лучше всего соответствуют уровням его навыков." />
+        <string id="template_weights_page_title" text="Веса шаблонов по потребностям клана" />
     </strings>
 </base>

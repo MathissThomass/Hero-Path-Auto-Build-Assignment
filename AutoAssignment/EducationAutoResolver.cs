@@ -1,9 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using HeroPathAutoBuildAssignment.Behaviors;
+using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
 using TaleWorlds.CampaignSystem;
@@ -18,7 +17,7 @@ public static class EducationAutoResolver
 {
     private static readonly FieldInfo? MapNoticesField =
         AccessTools.Field(typeof(CampaignInformationManager), "_mapNotices");
-    
+
     internal static void ResolvePlayerClanNotifications()
     {
         if (!TryGetMapNotices(out var mapNotices))
@@ -41,7 +40,7 @@ public static class EducationAutoResolver
     {
         var hero = notification.Child;
 
-        var template = AutoAssignBehavior.FindPlayerClanHeroTemplate(hero);
+        var template = TemplateStore.Instance.FindPlayerClanHeroTemplate(hero);
         if (template == null || hero.Age >= Campaign.Current.Models.AgeModel.HeroComesOfAge)
         {
             return;
@@ -52,7 +51,7 @@ public static class EducationAutoResolver
             MBInformationManager.MapNoticeRemoved(notification);
         }
     }
-    
+
     internal static void ResolvePendingNotification(Hero hero)
     {
         if (!TryGetPendingNotification(hero, out var notification))
@@ -66,7 +65,7 @@ public static class EducationAutoResolver
     // Returns false when the stage could not be resolved, so the vanilla notification is still shown as a fallback.
     internal static bool TryResolveInsteadOfNotification(Hero child)
     {
-        var template = AutoAssignBehavior.FindPlayerClanHeroTemplate(child);
+        var template = TemplateStore.Instance.FindPlayerClanHeroTemplate(child);
         return template != null && ResolveCurrentStage(child, template);
     }
 
@@ -204,13 +203,16 @@ public static class EducationAutoResolver
 
         if (MapNoticesField == null)
         {
-            TM_Log.Error("CampaignInformationManager._mapNotices not found, pending education notices cannot be resolved.");
+            TM_Log.Error(
+                "CampaignInformationManager._mapNotices not found, pending education notices cannot be resolved.");
             return false;
         }
 
-        if (MapNoticesField.GetValue(Campaign.Current.CampaignInformationManager) is not IEnumerable<InformationData> notices)
+        if (MapNoticesField.GetValue(Campaign.Current.CampaignInformationManager) is not IEnumerable<InformationData>
+            notices)
         {
-            TM_Log.Error($"CampaignInformationManager._mapNotices is not an information data collection: {MapNoticesField.FieldType}.");
+            TM_Log.Error(
+                $"CampaignInformationManager._mapNotices is not an information data collection: {MapNoticesField.FieldType}.");
             return false;
         }
 

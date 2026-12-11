@@ -7,7 +7,7 @@ using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
 
 public class TemplateHeroSelectionPopupVM : ViewModel
 {
@@ -39,7 +39,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
         _heroItemList = new MBBindingList<HeroSelectionItemVM>();
         _assignToHeroTitle = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
         _importPerksTitle = new TextObject("{=import_perk_text}Import perks").ToString();
-        _currentMode = HeroSelectionMode.Close;
+        _currentMode = HeroSelectionMode.Closed;
         _teleportationBehavior = Campaign.Current.GetCampaignBehavior<ITeleportationCampaignBehavior>();
     }
 
@@ -69,7 +69,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
 
     public void Close()
     {
-        SetMode(HeroSelectionMode.Close);
+        SetMode(HeroSelectionMode.Closed);
         _currentTemplate = null;
         _selectedHero = null;
         _onHeroConfirmed = null;
@@ -87,7 +87,7 @@ public class TemplateHeroSelectionPopupVM : ViewModel
             return;
 
         _currentMode = mode;
-        IsHeroListOpen = mode != HeroSelectionMode.Close;
+        IsHeroListOpen = mode != HeroSelectionMode.Closed;
 
         OnPropertyChanged(nameof(CurrentMode));
         ModeChanged?.Invoke();

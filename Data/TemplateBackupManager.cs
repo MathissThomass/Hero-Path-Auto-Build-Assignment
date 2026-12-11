@@ -15,10 +15,13 @@ internal static class TemplateBackupManager
         try
         {
             var filesToBackup = TemplateSaveManager.ListSavedTemplates().ToList();
-            var orderFilePath = TemplateOrderStore.GetOrderFilePath();
-            if (File.Exists(orderFilePath))
+            var sharedFilePaths = new[] { TemplateOrderStore.GetOrderFilePath(), TemplateWeightStore.GetWeightFilePath() };
+            foreach (var sharedFilePath in sharedFilePaths)
             {
-                filesToBackup.Add(orderFilePath);
+                if (File.Exists(sharedFilePath))
+                {
+                    filesToBackup.Add(sharedFilePath);
+                }
             }
 
             var backupsFolder = TemplateStoragePaths.GetBackupsFolder();

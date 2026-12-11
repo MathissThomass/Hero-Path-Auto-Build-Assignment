@@ -1,4 +1,5 @@
 using HeroPathAutoBuildAssignment.AutoAssignment;
+using HeroPathAutoBuildAssignment.Data;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.MapNotificationTypes;
 using TaleWorlds.Core;
@@ -34,7 +35,7 @@ public class HeroEducationAutoResolveBehavior : CampaignBehaviorBase
 
     private static void OnHeroComesOfAge(Hero hero)
     {
-        var template = AutoAssignBehavior.FindPlayerClanHeroTemplate(hero);
+        var template = TemplateStore.Instance.FindPlayerClanHeroTemplate(hero);
         if (template == null) return;
 
         var target = new HeroAutoAssignTarget(hero);
