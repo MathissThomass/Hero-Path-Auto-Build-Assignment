@@ -69,7 +69,7 @@ internal static class TemplateWeightStore
         }
     }
 
-    private static string GetWeightFilePath()
+    internal static string GetWeightFilePath()
     {
         return Path.Combine(TemplateStoragePaths.GetConfigFolder(), WeightFileName);
     }
