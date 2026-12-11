@@ -44,6 +44,7 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path deve scegliere casualmente un'opzione per i talenti non selezionati nel modello?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Azzera tutti i talenti con Applica modello"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando è attiva, facendo clic su Applica modello nella schermata Sviluppatore del personaggio, tutti i talenti selezionati verranno azzerati prima di applicare il modello assegnato. In questo modo il modello può sostituire i talenti già selezionati."/>
+        <string id="general_settings_title" text="Generale"/>
         <string id="auto_template_assignment_title" text="Assegnazione automatica dei modelli" />
         <string id="auto_template_assignment_hint" text="Assegna automaticamente i modelli ai neonati e agli eroi che si uniscono al tuo clan. Se disattivato, nessun modello viene assegnato automaticamente." />
         <string id="new_birth_assignment_title" text="Nascite" />

@@ -44,6 +44,7 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Czy Hero's Path ma losowo wybierać atuty dla niewybranych opcji w szablonie?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Resetuj wszystkie atuty podczas stosowania szablonu"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Po włączeniu tej opcji kliknięcie przycisku Zastosuj szablon na ekranie rozwoju postaci zresetuje wszystkie aktualnie wybrane atuty przed zastosowaniem przypisanego szablonu. Dzięki temu szablon może zastąpić wcześniej wybrane atuty."/>
+        <string id="general_settings_title" text="Ogólne"/>
         <string id="auto_template_assignment_title" text="Automatyczne przydzielanie szablonów" />
         <string id="auto_template_assignment_hint" text="Automatycznie przydziela szablony noworodkom i bohaterom dołączającym do klanu. Po wyłączeniu żaden szablon nie jest przydzielany automatycznie." />
         <string id="new_birth_assignment_title" text="Narodziny" />

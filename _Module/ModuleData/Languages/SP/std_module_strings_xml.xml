@@ -44,6 +44,7 @@
         <string id="unselected_perk_random_assignment_option_hint" text="¿Hero's Path debe elegir aleatoriamente una opción para las ventajas no seleccionadas de la plantilla?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Restablecer todas las ventajas al aplicar la plantilla"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Cuando está activada, al pulsar el botón Aplicar plantilla en la pantalla de desarrollo del personaje se restablecerán todas las ventajas seleccionadas antes de aplicar la plantilla asignada. Esto permite que la plantilla sustituya ventajas que ya estaban seleccionadas."/>
+        <string id="general_settings_title" text="General"/>
         <string id="auto_template_assignment_title" text="Asignación automática de plantillas" />
         <string id="auto_template_assignment_hint" text="Asigna automáticamente plantillas a los recién nacidos y a los héroes que se unen a tu clan. Si se desactiva, no se asigna ninguna plantilla automáticamente." />
         <string id="new_birth_assignment_title" text="Nacimientos" />

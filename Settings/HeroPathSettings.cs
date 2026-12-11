@@ -7,7 +7,7 @@ namespace HeroPathAutoBuildAssignment.Settings;
 
 internal sealed class HeroPathSettings : AttributeGlobalSettings<HeroPathSettings>
 {
-    private const string GeneralGroupName = "General";
+    private const string GeneralGroupName = "{=general_settings_title}General";
 
     internal const string AutoTemplateAssignGroupName =
         "{=auto_template_assignment_title}Automatic template assignment";

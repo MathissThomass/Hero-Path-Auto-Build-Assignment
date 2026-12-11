@@ -44,6 +44,7 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path 是否應為範本中未選取的技能特長隨機選擇一個選項？"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="套用範本時重設所有技能特長"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="啟用後，在角色開發畫面按下「套用範本」按鈕時，會在套用已指派的範本前重設所有目前已選取的技能特長。如此一來，範本便能取代先前已選取的技能特長。"/>
+        <string id="general_settings_title" text="一般"/>
         <string id="auto_template_assignment_title" text="自動分配範本" />
         <string id="auto_template_assignment_hint" text="自動為新生兒和加入你家族的英雄分配範本。停用後不會自動分配任何範本。" />
         <string id="new_birth_assignment_title" text="新生兒" />

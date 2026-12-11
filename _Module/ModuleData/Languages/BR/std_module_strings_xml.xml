@@ -44,6 +44,7 @@
         <string id="unselected_perk_random_assignment_option_hint" text="O Hero's Path deve escolher aleatoriamente uma opção para as vantagens não selecionadas no modelo?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Redefinir todas as vantagens ao aplicar o modelo"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando ativado, clicar no botão Aplicar modelo na tela de desenvolvimento do personagem redefinirá todas as vantagens selecionadas antes de aplicar o modelo atribuído. Isso permite que o modelo substitua vantagens que já estavam selecionadas."/>
+        <string id="general_settings_title" text="Geral"/>
         <string id="auto_template_assignment_title" text="Atribuição automática de modelos" />
         <string id="auto_template_assignment_hint" text="Atribui modelos automaticamente a recém-nascidos e heróis que entram no seu clã. Se desativado, nenhum modelo é atribuído automaticamente." />
         <string id="new_birth_assignment_title" text="Nascimentos" />
