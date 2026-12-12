@@ -5,6 +5,7 @@ using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Settings;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.ModuleManager;
 using TaleWorlds.MountAndBlade;
 
 namespace HeroPathAutoBuildAssignment
@@ -53,6 +54,11 @@ namespace HeroPathAutoBuildAssignment
         {
             base.OnBeforeInitialModuleScreenSetAsRoot();
 
+            if (!ModuleHelper.IsModuleActive("Bannerlord.MBOptionScreen"))
+            {
+                return;
+            }
+            
             TemplateWeightSettingsPage.Rebuild(
                 TemplateOrderStore.SortNamesBySavedOrder(TemplateSaveManager.ListSavedTemplateNames()));
         }
