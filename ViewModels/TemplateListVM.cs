@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
+using HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
@@ -10,7 +12,7 @@ namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListVM : ViewModel
 {
-    private readonly List<TemplateManagerCharacter> _templateManagerCharacterList;
+    private readonly List<TemplateManagerCharacter> _templateList;
     private readonly TemplateHeroSelectionPopupVM _heroSelectionPopupVm;
     private readonly Action<TemplateManagerCharacter> _onTemplateSelectedChanged;
     private readonly Action<TemplateManagerCharacter> _onCreateNewTemplate;
@@ -20,7 +22,7 @@ public class TemplateListVM : ViewModel
     private MBBindingList<TemplateListItemVM> _listItemVm;
     private TemplateListItemVM _currentTemplateListItemVM;
 
-    public TemplateListVM(List<TemplateManagerCharacter> templateManagerCharacterList,
+    public TemplateListVM(List<TemplateManagerCharacter> templateList,
         Action<TemplateManagerCharacter> onTemplateSelectedChanged,
         Action<TemplateManagerCharacter> onCreateNewTemplate,
         Action<TemplateManagerCharacter> onDeleteTemplate,
@@ -29,7 +31,7 @@ public class TemplateListVM : ViewModel
         Action<int, int> onTemplateMoved,
         int initialIndex = 0)
     {
-        _templateManagerCharacterList = templateManagerCharacterList;
+        _templateList = templateList;
         _listItemVm = new MBBindingList<TemplateListItemVM>();
         _onTemplateSelectedChanged = onTemplateSelectedChanged;
         _onCreateNewTemplate = onCreateNewTemplate;
@@ -43,10 +45,10 @@ public class TemplateListVM : ViewModel
     public void RefreshTemplateList(int inspectedIndex)
     {
         ListItemVM.Clear();
-        for (int i = 0; i < _templateManagerCharacterList.Count; i++)
+        for (int i = 0; i < _templateList.Count; i++)
         {
-            ListItemVM.Add(new TemplateListItemVM(_templateManagerCharacterList[i], OnTemplateSelectedChanged,
-                OnMoveRequested, OnItemDropped, i, _templateManagerCharacterList.Count));
+            ListItemVM.Add(new TemplateListItemVM(_templateList[i], OnTemplateSelectedChanged,
+                OnMoveRequested, OnItemDropped, i, _templateList.Count));
         }
 
         if (ListItemVM.Count > 0)
@@ -59,7 +61,7 @@ public class TemplateListVM : ViewModel
 
         if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
         {
-            _heroSelectionPopupVm.RefreshItemListForTemplate(_templateManagerCharacterList);
+            _heroSelectionPopupVm.RefreshItemListForTemplate(_templateList);
         }
 
         OnPropertyChanged(nameof(ListItemVM));
@@ -84,15 +86,15 @@ public class TemplateListVM : ViewModel
         {
             Name = GenerateUniqueName(newCreatedTemplateText)
         };
-        _templateManagerCharacterList.Add(newTemplate);
-        var index = _templateManagerCharacterList.Count - 1;
+        _templateList.Add(newTemplate);
+        var index = _templateList.Count - 1;
         RefreshTemplateList(index);
         _onCreateNewTemplate(newTemplate);
     }
 
     private void ExecuteDuplicateCurrentTemplate()
     {
-        var original = _currentTemplateListItemVM.TemplateCharacter;
+        var original = _currentTemplateListItemVM.Template;
 
         var duplicateDto = TemplateCharacterDto.FromModel(original);
         duplicateDto.Name = GenerateUniqueName(
@@ -106,16 +108,16 @@ public class TemplateListVM : ViewModel
         duplicateDto.ApplyToModel(newTemplate);
         newTemplate.UpdateSavedStateSnapshot();
 
-        _templateManagerCharacterList.Add(newTemplate);
-        int newTemplateIndex = _templateManagerCharacterList.Count - 1;
+        _templateList.Add(newTemplate);
+        int newTemplateIndex = _templateList.Count - 1;
         RefreshTemplateList(newTemplateIndex);
         _onCreateNewTemplate(newTemplate);
     }
 
     private void ExecuteRenameCurrentTemplate()
     {
-        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.TemplateCharacter,
-            _templateManagerCharacterList, _currentTemplateListItemVM.TemplateName);
+        TemplateNameInquiry.Show(OnEnterNameAfter, _currentTemplateListItemVM.Template,
+            _templateList, _currentTemplateListItemVM.TemplateName);
     }
 
     private void ExecuteOpenHeroListToAssign()
@@ -131,16 +133,25 @@ public class TemplateListVM : ViewModel
 
     private void OnEnterNameAfter(string newName)
     {
-        if (!_currentTemplateListItemVM.TemplateCharacter.IsFromNewCreatedTemplate)
+        var currentTemplate = _currentTemplateListItemVM.Template;
+
+        // The default template has no file until its first save: renaming it is an unsaved change, not a file rename.
+        if (!currentTemplate.IsFromNewCreatedTemplate &&
+            TemplateSaveManager.SaveFileExists(_currentTemplateListItemVM.TemplateName))
         {
-            TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName);
-            _currentTemplateListItemVM.TemplateCharacter.UpdateSavedStateName(newName);
+            if (!TemplateSaveManager.RenameSaveFile(newName, _currentTemplateListItemVM.TemplateName))
+            {
+                TemplateFileErrorInquiry.Show(new[] { _currentTemplateListItemVM.TemplateName });
+                return;
+            }
+
+            currentTemplate.UpdateSavedStateName(newName);
         }
 
         var index = _listItemVm.FindIndex(listItem => listItem.Equals(_currentTemplateListItemVM));
         _currentTemplateListItemVM.TemplateName = newName;
-        _templateManagerCharacterList[index].Name = newName;
-        _templateManagerCharacterList[index].IsNameConfirmed = true;
+        _templateList[index].Name = newName;
+        _templateList[index].IsNameConfirmed = true;
         RefreshTemplateList(index);
     }
 
@@ -151,34 +162,40 @@ public class TemplateListVM : ViewModel
             _currentTemplateListItemVM.IsInspected = false;
 
             _currentTemplateListItemVM = templateListItemVm;
-            _onTemplateSelectedChanged(_currentTemplateListItemVM.TemplateCharacter);
+            _onTemplateSelectedChanged(_currentTemplateListItemVM.Template);
 
             if (_heroSelectionPopupVm.CurrentMode == HeroSelectionMode.Multiple)
             {
-                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.TemplateCharacter,
-                    _templateManagerCharacterList);
+                _heroSelectionPopupVm.OpenForTemplate(templateListItemVm.Template,
+                    _templateList);
             }
         }
     }
 
     private void OnDeleteCurrentTemplate()
     {
-        var deletedTemplate = _currentTemplateListItemVM.TemplateCharacter;
-        TemplateSaveManager.DeleteTemplate(deletedTemplate.Name);
+        var deletedTemplate = _currentTemplateListItemVM.Template;
+        if (!TemplateSaveManager.DeleteTemplate(deletedTemplate.Name))
+        {
+            // The template stays in the list: its file still exists and would come back on the next load.
+            TemplateFileErrorInquiry.Show(new[] { deletedTemplate.Name });
+            return;
+        }
 
-        _templateManagerCharacterList.Remove(deletedTemplate);
+        _templateList.Remove(deletedTemplate);
         _onDeleteTemplate(deletedTemplate);
-        int indexToSelect = _templateManagerCharacterList.Count > 0
-            ? _templateManagerCharacterList.Count - 1
+        int indexToSelect = _templateList.Count > 0
+            ? _templateList.Count - 1
             : 0;
         RefreshTemplateList(indexToSelect);
     }
 
     private string GenerateUniqueName(string baseName)
     {
-        var existingNames = _templateManagerCharacterList.Select(template => template.Name).ToList();
+        var existingNames = _templateList.Select(template => template.Name).ToList();
 
-        if (!existingNames.Contains(baseName))
+        // Case is ignored because template names become file names, which are case-insensitive on Windows.
+        if (!existingNames.Contains(baseName, StringComparer.OrdinalIgnoreCase))
         {
             return baseName;
         }
@@ -190,7 +207,7 @@ public class TemplateListVM : ViewModel
         {
             candidate = $"{baseName} {counter}";
             counter++;
-        } while (existingNames.Contains(candidate));
+        } while (existingNames.Contains(candidate, StringComparer.OrdinalIgnoreCase));
 
         return candidate;
     }
@@ -203,15 +220,15 @@ public class TemplateListVM : ViewModel
 
     private void MoveTemplate(int oldIndex, int newIndex)
     {
-        int count = _templateManagerCharacterList.Count;
+        int count = _templateList.Count;
         if (oldIndex == newIndex || oldIndex < 0 || newIndex < 0 || oldIndex >= count || newIndex >= count)
         {
             return;
         }
 
-        var template = _templateManagerCharacterList[oldIndex];
-        _templateManagerCharacterList.RemoveAt(oldIndex);
-        _templateManagerCharacterList.Insert(newIndex, template);
+        var template = _templateList[oldIndex];
+        _templateList.RemoveAt(oldIndex);
+        _templateList.Insert(newIndex, template);
 
         _onTemplateMoved(oldIndex, newIndex);
         RefreshTemplateList(newIndex);
@@ -263,5 +280,5 @@ public class TemplateListVM : ViewModel
     [DataSourceProperty]
     public string AssignToHeroText { get; } = new TextObject("{=assign_to_hero_text}Assign to hero").ToString();
 
-    [DataSourceProperty] public bool HasTemplates => _templateManagerCharacterList.Count > 0;
+    [DataSourceProperty] public bool HasTemplates => _templateList.Count > 0;
 }

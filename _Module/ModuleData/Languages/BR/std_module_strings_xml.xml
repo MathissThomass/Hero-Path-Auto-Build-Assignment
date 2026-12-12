@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Aplica o modelo atribuído ao herói, distribuindo automaticamente os pontos de atributo, pontos de foco e vantagens disponíveis.{newline}As atribuições existentes não serão alteradas, a menos que a opção de redefinir todas as vantagens ao usar este botão esteja ativada.{newline}Use este botão se a atribuição automática parar de funcionar, após redefinir atributos, pontos de foco ou vantagens com outro mod, ou para redefinir vantagens conforme as opções ativadas no MCM."/>
         <string id="hero_info_text" text="Nível {LEVEL} - Idade {AGE}"/>
         <string id="education_advice_log" text="Conselhos de educação para {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Erro de arquivo de modelo"/>
+        <string id="template_file_error_text" text="Não foi possível modificar os arquivos dos modelos: {TEMPLATE_NAMES}. Verifique se não estão abertos em outro programa nem definidos como somente leitura."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Atribuição automática de atributos"/>
@@ -42,5 +44,20 @@
         <string id="unselected_perk_random_assignment_option_hint" text="O Hero's Path deve escolher aleatoriamente uma opção para as vantagens não selecionadas no modelo?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Redefinir todas as vantagens ao aplicar o modelo"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Quando ativado, clicar no botão Aplicar modelo na tela de desenvolvimento do personagem redefinirá todas as vantagens selecionadas antes de aplicar o modelo atribuído. Isso permite que o modelo substitua vantagens que já estavam selecionadas."/>
+        <string id="general_settings_title" text="Geral"/>
+        <string id="auto_template_assignment_title" text="Atribuição automática de modelos" />
+        <string id="auto_template_assignment_hint" text="Atribui modelos automaticamente a recém-nascidos e heróis que entram no seu clã. Se desativado, nenhum modelo é atribuído automaticamente." />
+        <string id="new_birth_assignment_title" text="Nascimentos" />
+        <string id="new_birth_assignment_hint" text="Atribui automaticamente um modelo às crianças nascidas no seu clã." />
+        <string id="hero_joins_clan_assignment_title" text="Heróis que entram no clã" />
+        <string id="hero_joins_clan_assignment_hint" text="Atribui automaticamente um modelo aos heróis que entram no seu clã." />
+        <string id="clan_needs_distribution_title" text="Distribuir conforme as necessidades do clã" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Atribui um modelo a cada recém-nascido do clã conforme os pesos definidos na página Hero's Path - Pesos dos modelos por necessidade do clã." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Atribui um modelo a cada herói que entra no clã conforme os pesos definidos na página Hero's Path - Pesos dos modelos por necessidade do clã." />
+        <string id="random_distribution_title" text="Distribuição aleatória" />
+        <string id="random_distribution_hint" text="Os modelos são sorteados. Os pesos de necessidade do clã são ignorados e permanecem inalterados." />
+        <string id="skill_level_distribution_title" text="Distribuir pela melhor correspondência de perícias" />
+        <string id="skill_level_distribution_hint" text="Atribui a cada herói que entra no clã o modelo cujas prioridades de perícia melhor correspondem aos níveis dele." />
+        <string id="template_weights_page_title" text="Pesos dos modelos por necessidade do clã" />
     </strings>
 </base>

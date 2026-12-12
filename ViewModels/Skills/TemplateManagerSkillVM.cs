@@ -6,7 +6,7 @@ using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Skills;
 
 public class TemplateManagerSkillVM : ViewModel
 {
@@ -30,7 +30,6 @@ public class TemplateManagerSkillVM : ViewModel
         MaxLevel = CharacterUtils.GetMaxSkillLevel(skillObject);
         RefreshPerks();
         RefreshNumOfUnopenedPerks();
-    
     }
 
     public void RefreshSkillPerksState()
@@ -104,7 +103,7 @@ public class TemplateManagerSkillVM : ViewModel
     {
         return _template.GetPerkValue(perk);
     }
-    
+
     [DataSourceProperty] public MBBindingList<TemplateManagerPerkVM> Perks { get; } = new();
 
     [DataSourceProperty] public string NameText { get; }

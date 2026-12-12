@@ -32,7 +32,9 @@
         <string id="templates_force_apply_hint" text="Kahramana atanmış şablonu uygular ve kullanılabilir nitelik puanlarını, odak puanlarını ve yetkinlikleri otomatik olarak dağıtır.{newline}Bu düğme kullanıldığında tüm yetkinlikleri sıfırlama seçeneği etkin değilse mevcut atamalar değiştirilmez.{newline}Otomatik atama çalışmayı durdurursa, başka bir mod ile nitelikleri, odak puanlarını veya yetkinlikleri sıfırladıktan sonra ya da MCM'de etkinleştirilen seçeneklerle yetkinlikleri sıfırlamak için bu düğmeyi kullanın."/>
         <string id="hero_info_text" text="Seviye {LEVEL} - Yaş {AGE}"/>
         <string id="education_advice_log" text="{CHILD_NAME} için eğitim tavsiyesi: {TITLES}."/>
-
+        <string id="template_file_error_title" text="Şablon dosyası hatası"/>
+        <string id="template_file_error_text" text="Şablon dosyaları değiştirilemedi: {TEMPLATE_NAMES}. Dosyaların başka bir programda açık olmadığını veya salt okunur olarak ayarlanmadığını kontrol edin."/>
+        
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Otomatik nitelik ataması"/>
         <string id="focus_automatic_assignment_option_title" text="Otomatik odak ataması"/>
@@ -42,5 +44,20 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path, şablondaki seçilmemiş yetkinlikler için rastgele bir seçim yapsın mı?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Şablonu Uygula ile tüm yetkinlikleri sıfırla"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Etkinleştirildiğinde, Karakter Geliştirici ekranındaki Şablonu Uygula düğmesine tıklamak, atanmış şablon uygulanmadan önce seçili tüm yetkinlikleri sıfırlar. Böylece şablon daha önce seçilmiş yetkinliklerin yerini alabilir."/>
+        <string id="general_settings_title" text="Genel"/>
+        <string id="auto_template_assignment_title" text="Otomatik şablon atama" />
+        <string id="auto_template_assignment_hint" text="Yeni doğanlara ve klanınıza katılan kahramanlara otomatik olarak şablon atar. Devre dışıyken hiçbir şablon otomatik atanmaz." />
+        <string id="new_birth_assignment_title" text="Doğumlar" />
+        <string id="new_birth_assignment_hint" text="Klanınızda doğan çocuklara otomatik olarak şablon atar." />
+        <string id="hero_joins_clan_assignment_title" text="Klana katılan kahramanlar" />
+        <string id="hero_joins_clan_assignment_hint" text="Klanınıza katılan kahramanlara otomatik olarak şablon atar." />
+        <string id="clan_needs_distribution_title" text="Klan ihtiyaçlarına göre dağıt" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Hero's Path - Klan ihtiyacı şablon ağırlıkları sayfasında belirlenen ağırlıklara göre klanın her yeni doğanına şablon atar." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Hero's Path - Klan ihtiyacı şablon ağırlıkları sayfasında belirlenen ağırlıklara göre klana katılan her kahramana şablon atar." />
+        <string id="random_distribution_title" text="Rastgele dağıtım" />
+        <string id="random_distribution_hint" text="Şablonlar rastgele seçilir. Klan ihtiyacı ağırlıkları yok sayılır ve değiştirilmez." />
+        <string id="skill_level_distribution_title" text="En iyi yetenek uyumuna göre dağıt" />
+        <string id="skill_level_distribution_hint" text="Klana katılan her kahramana, yetenek öncelikleri yetenek seviyelerine en iyi uyan şablonu atar." />
+        <string id="template_weights_page_title" text="Klan ihtiyacı şablon ağırlıkları" />
     </strings>
 </base>

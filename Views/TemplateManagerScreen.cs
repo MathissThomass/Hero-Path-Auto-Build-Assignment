@@ -1,10 +1,8 @@
 ﻿using System.Collections.Generic;
-using HeroPathAutoBuildAssignment.AutoAssignment;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.HarmonyPatches;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.ViewModels;
-using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.Engine.GauntletUI;
 using TaleWorlds.InputSystem;
@@ -107,7 +105,7 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         TemplateStore.Instance.LoadFromDisk();
         if (heroesAssignedAtOpen != null)
         {
-            CatchUpHeroesSavedDuringSession(heroesAssignedAtOpen);
+            TemplateStore.Instance.CatchUpNewlyAssignedHeroes(heroesAssignedAtOpen);
         }
     }
 
@@ -136,23 +134,5 @@ public class TemplateManagerScreen(TemplateManagerState state) : ScreenBase, IGa
         }
 
         _spriteCategoriesLoadedByScreen.Clear();
-    }
-
-    private static void CatchUpHeroesSavedDuringSession(HashSet<Hero> heroesAssignedAtOpen)
-    {
-        var processedHeroes = new HashSet<Hero>();
-        foreach (var template in TemplateStore.Instance.TemplateList)
-        {
-            foreach (var hero in template.HeroList)
-            {
-                if (!processedHeroes.Add(hero) || heroesAssignedAtOpen.Contains(hero))
-                {
-                    continue;
-                }
-
-                AutoAssign.CatchUpAssignedHero(new HeroAutoAssignTarget(hero), template);
-                EducationAutoResolver.ResolvePendingNotification(hero);
-            }
-        }
     }
 }

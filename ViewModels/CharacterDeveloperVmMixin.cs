@@ -9,6 +9,7 @@ using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Settings;
 using HeroPathAutoBuildAssignment.State;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.ViewModelCollection.CharacterDeveloper;
 using TaleWorlds.Core;
@@ -84,10 +85,8 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             items.Add(new TextObject("{TEMPLATE_NAME}").SetTextVariable("TEMPLATE_NAME", template.Name));
         }
 
-        var assignedTemplate = FindCurrentHeroTemplate();
-        int selectedIndex = assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
-
-        TemplateSelector = new SelectorVM<SelectorItemVM>(items, selectedIndex, OnTemplateSelectionChanged);
+        TemplateSelector =
+            new SelectorVM<SelectorItemVM>(items, GetAssignedTemplateIndex(), OnTemplateSelectionChanged);
     }
 
     private void OnTemplateSelectionChanged(SelectorVM<SelectorItemVM> selector)
@@ -103,9 +102,24 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
 
         var selectedTemplate = _selectorTemplates[selectedIndex];
 
-        TemplateStore.Instance.AssignHeroToTemplate(currentHero, selectedTemplate);
+        if (!TemplateStore.Instance.TryAssignHeroToTemplate(currentHero, selectedTemplate, out var unsavedTemplateName))
+        {
+            if (unsavedTemplateName != null)
+            {
+                TemplateFileErrorInquiry.Show([unsavedTemplateName]);
+            }
+
+            // The assignment did not change: the dropdown goes back to the template the hero still has.
+            selector.SelectedIndex = GetAssignedTemplateIndex();
+        }
 
         UpdateCanApplyTemplate();
+    }
+
+    private int GetAssignedTemplateIndex()
+    {
+        var assignedTemplate = FindCurrentHeroTemplate();
+        return assignedTemplate == null ? 0 : _selectorTemplates.IndexOf(assignedTemplate);
     }
 
     private TemplateManagerCharacter? FindCurrentHeroTemplate()
@@ -137,8 +151,7 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
             return;
         }
 
-        var settings = HeroPathSettings.Instance;
-        if (settings is { ResetAllPerksOnForceApplyTemplate: true })
+        if (HeroPathSettings.InstanceOrDefault.ResetAllPerksOnForceApplyTemplate)
         {
             PerkSnapshot.TakeAndClear(currentHero);
             // The assignment reads perk selection from the VM, so it must see the cleared perks.
@@ -208,10 +221,10 @@ internal class CharacterDeveloperVmMixin : BaseViewModelMixin<CharacterDeveloper
     public string TitleTemplateText { get; } = new TextObject("{=templates_title}Templates").ToString();
 
     [DataSourceProperty]
-    public string ForceApplyTemplateText { get; set; } =
+    public string ForceApplyTemplateText { get; } =
         new TextObject("{=templates_force_apply}Apply Template").ToString();
 
     [DataSourceProperty]
-    public HintViewModel ApplyTemplateHint { get; set; } = new HintViewModel(new TextObject(
+    public HintViewModel ApplyTemplateHint { get; } = new HintViewModel(new TextObject(
         "{=templates_force_apply_hint}Applies the hero's assigned template by automatically assigning available attribute points, focus points and perks.{newline}Existing assignments will not be changed, unless the option to reset all perks when using this button is enabled.{newline}Use this button if automatic assignment stops working or after resetting attributes, focus points or perks with another mod or to reset perks with the activated options in MCM."));
 }

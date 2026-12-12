@@ -1,7 +1,7 @@
 ﻿using TaleWorlds.Core;
 using TaleWorlds.Library;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
 
 public class HeroAttributeHeaderVM : ViewModel
 {

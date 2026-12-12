@@ -35,12 +35,7 @@ public static class AutoAssign
 
     public static void AssignAttributeAndFocusPoints(IAutoAssignTarget target, TemplateManagerCharacter template)
     {
-        var settings = HeroPathSettings.Instance;
-
-        if (settings == null)
-        {
-            return;
-        }
+        var settings = HeroPathSettings.InstanceOrDefault;
 
         // One point at a time, alternating, so each choice sees the points already assigned to the other type.
         var assignedPoint = true;
@@ -92,8 +87,7 @@ public static class AutoAssign
             .FindAll(perk => perk.Enable)
             .Select(perk => perk.StringId)
             .ToHashSet();
-        var settings = HeroPathSettings.Instance;
-        bool randomEnabled = settings == null || settings.UnSelectedPerkRandomAssignment;
+        var randomEnabled = HeroPathSettings.InstanceOrDefault.UnSelectedPerkRandomAssignment;
 
         var handled = new HashSet<PerkObject>();
 
@@ -356,6 +350,7 @@ public static class AutoAssign
                 data.Weight += weight;
                 data.SkillCount++;
                 data.LearningRateGain += learningRateAfterAttribute - currentLearningRate;
+                data.Priority += templateSkill.SkillPriority;
             }
         }
 
@@ -363,6 +358,7 @@ public static class AutoAssign
         foreach (var data in attributeData.Values)
         {
             data.Weight /= data.SkillCount;
+            data.Priority /= data.SkillCount;
         }
 
         return attributeData;
@@ -375,6 +371,11 @@ public static class AutoAssign
         if (candidateData.Weight > currentData.Weight + WeightTieTolerance)
         {
             return true;
+        }
+
+        if (candidateData.Priority < currentData.Priority)
+        {
+            return false;
         }
 
         if (Math.Abs(candidateData.Weight - currentData.Weight) > WeightTieTolerance)

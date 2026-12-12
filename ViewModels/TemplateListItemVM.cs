@@ -1,14 +1,15 @@
 ﻿using System;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.Skills;
 using TaleWorlds.Library;
 
 namespace HeroPathAutoBuildAssignment.ViewModels;
 
 public class TemplateListItemVM : ViewModel
 {
-    public TemplateManagerCharacter TemplateCharacter { get; }
-    
+    public TemplateManagerCharacter Template { get; }
+
     private readonly Action<TemplateListItemVM> _onTemplateSelection;
     private readonly Action<TemplateListItemVM, int> _onMoveRequested;
     private readonly Action<TemplateListItemVM, TemplateListItemVM> _onDropped;
@@ -20,15 +21,15 @@ public class TemplateListItemVM : ViewModel
     private string _templateName;
     private MBBindingList<TemplateSkillOverviewVM> _skillsVm;
 
-    public TemplateListItemVM(TemplateManagerCharacter templateManagerCharacter,
+    public TemplateListItemVM(TemplateManagerCharacter template,
         Action<TemplateListItemVM> onTemplateSelection,
         Action<TemplateListItemVM, int> onMoveRequested,
         Action<TemplateListItemVM, TemplateListItemVM> onDropped,
         int index, int totalCount)
     {
         _isInspected = false;
-        _templateName = templateManagerCharacter.Name;
-        TemplateCharacter = templateManagerCharacter;
+        _templateName = template.Name;
+        Template = template;
         _onTemplateSelection = onTemplateSelection;
         _onMoveRequested = onMoveRequested;
         _canMoveUp = index < totalCount - 1;
@@ -37,7 +38,7 @@ public class TemplateListItemVM : ViewModel
         _skillsVm = new MBBindingList<TemplateSkillOverviewVM>();
         _useWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
         _useVanillaSkillGrid = !_useWarSailsSkillGrid;
-        RefreshSkillsVm(templateManagerCharacter);
+        RefreshSkillsVm(template);
     }
 
     public void ExecuteMoveUp() => _onMoveRequested(this, 1);

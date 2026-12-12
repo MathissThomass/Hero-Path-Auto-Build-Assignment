@@ -1,8 +1,11 @@
 ﻿using Bannerlord.UIExtenderEx;
 using HarmonyLib;
 using HeroPathAutoBuildAssignment.Behaviors;
+using HeroPathAutoBuildAssignment.Data;
+using HeroPathAutoBuildAssignment.Settings;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
+using TaleWorlds.ModuleManager;
 using TaleWorlds.MountAndBlade;
 
 namespace HeroPathAutoBuildAssignment
@@ -40,10 +43,24 @@ namespace HeroPathAutoBuildAssignment
             if (game.GameType is Campaign && gameStarterObject is CampaignGameStarter campaignGameStarter)
             {
                 campaignGameStarter.AddBehavior(new AutoAssignBehavior());
-                
+
                 // Keep after AutoAssignBehavior: its game-load handler migrates and reloads the templates that education resolution reads.
                 campaignGameStarter.AddBehavior(new HeroEducationAutoResolveBehavior());
+                campaignGameStarter.AddBehavior(new AutoTemplateAssignBehavior());
             }
+        }
+
+        protected override void OnBeforeInitialModuleScreenSetAsRoot()
+        {
+            base.OnBeforeInitialModuleScreenSetAsRoot();
+
+            if (!ModuleHelper.IsModuleActive("Bannerlord.MBOptionScreen"))
+            {
+                return;
+            }
+            
+            TemplateWeightSettingsPage.Rebuild(
+                TemplateOrderStore.SortNamesBySavedOrder(TemplateSaveManager.ListSavedTemplateNames()));
         }
     }
 }

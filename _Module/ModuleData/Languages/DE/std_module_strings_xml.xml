@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Wendet die dem Helden zugewiesene Vorlage an, indem verfügbare Attributpunkte, Fokus-Punkte und Talente automatisch vergeben werden.{newline}Bestehende Zuweisungen bleiben unverändert, sofern die Option zum Zurücksetzen aller Talente bei Verwendung dieser Schaltfläche nicht aktiviert ist.{newline}Verwende diese Schaltfläche, wenn die automatische Zuweisung nicht mehr funktioniert oder nachdem Attribute, Fokus-Punkte oder Talente mit einem anderen Mod zurückgesetzt wurden, oder um Talente gemäß den aktivierten MCM-Optionen zurückzusetzen."/>
         <string id="hero_info_text" text="Stufe {LEVEL} - Alter {AGE}"/>
         <string id="education_advice_log" text="Erziehungshinweise für {CHILD_NAME}: {TITLES}."/>
+        <string id="template_file_error_title" text="Fehler bei Vorlagendatei"/>
+        <string id="template_file_error_text" text="Die Vorlagendateien konnten nicht geändert werden: {TEMPLATE_NAMES}. Überprüfe, ob sie in einem anderen Programm geöffnet oder schreibgeschützt sind."/>
 
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Automatische Attributzuweisung"/>
@@ -42,5 +44,20 @@
         <string id="unselected_perk_random_assignment_option_hint" text="Soll Hero's Path für nicht ausgewählte Talente in der Vorlage zufällig eine Auswahl treffen?"/>
         <string id="reset_all_perks_on_force_apply_template_title" text="Alle Talente beim Anwenden der Vorlage zurücksetzen"/>
         <string id="reset_all_perks_on_force_apply_template_hint" text="Wenn diese Option aktiviert ist, werden beim Klicken auf die Schaltfläche Vorlage anwenden im Charakterentwickler alle aktuell ausgewählten Talente zurückgesetzt, bevor die zugewiesene Vorlage angewendet wird. Dadurch kann die Vorlage bereits ausgewählte Talente ersetzen."/>
+        <string id="general_settings_title" text="Allgemein"/>
+        <string id="auto_template_assignment_title" text="Automatische Vorlagenzuweisung" />
+        <string id="auto_template_assignment_hint" text="Weist Neugeborenen und Helden, die deinem Clan beitreten, automatisch Vorlagen zu. Wenn deaktiviert, wird keine Vorlage automatisch zugewiesen." />
+        <string id="new_birth_assignment_title" text="Geburten" />
+        <string id="new_birth_assignment_hint" text="Weist in deinem Clan geborenen Kindern automatisch eine Vorlage zu." />
+        <string id="hero_joins_clan_assignment_title" text="Clanbeitritte" />
+        <string id="hero_joins_clan_assignment_hint" text="Weist Helden, die deinem Clan beitreten, automatisch eine Vorlage zu." />
+        <string id="clan_needs_distribution_title" text="Nach Clanbedarf verteilen" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Weist jedem Neugeborenen deines Clans eine Vorlage gemäß den Gewichtungen auf der Seite Hero's Path - Vorlagengewichtung nach Clanbedarf zu." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Weist jedem Helden, der deinem Clan beitritt, eine Vorlage gemäß den Gewichtungen auf der Seite Hero's Path - Vorlagengewichtung nach Clanbedarf zu." />
+        <string id="random_distribution_title" text="Zufällige Verteilung" />
+        <string id="random_distribution_hint" text="Vorlagen werden zufällig gezogen. Die Bedarfsgewichtungen werden ignoriert und bleiben unverändert." />
+        <string id="skill_level_distribution_title" text="Nach bester Fertigkeitsübereinstimmung verteilen" />
+        <string id="skill_level_distribution_hint" text="Weist jedem Helden, der deinem Clan beitritt, die Vorlage zu, deren Fertigkeitsprioritäten am besten zu seinen Fertigkeitsstufen passen." />
+        <string id="template_weights_page_title" text="Vorlagengewichtung nach Clanbedarf" />
     </strings>
 </base>

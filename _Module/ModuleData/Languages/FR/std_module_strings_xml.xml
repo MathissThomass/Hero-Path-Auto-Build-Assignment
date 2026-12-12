@@ -32,6 +32,8 @@
         <string id="templates_force_apply_hint" text="Applique le modèle assigné au héros en attribuant automatiquement les points d'attribut, de compétence et les atouts disponibles.{newline}Les affectations existantes ne seront pas modifiées, sauf si l'option de réinitialisation des atouts lors de l'utilisation de ce bouton est activée.{newline}Utilisez ce bouton si l'attribution automatique cesse de fonctionner ou après avoir réinitialisé des attributs, des points de compétence ou des atouts avec un autre mod, ou pour réinitialiser les atouts avec l'option activée dans MCM." />
         <string id="hero_info_text" text="Niveau {LEVEL} - Âge {AGE}" />
         <string id="education_advice_log" text="Conseils d'éducation pour {CHILD_NAME} : {TITLES}."/>
+        <string id="template_file_error_title" text="Erreur de fichier de modèle"/>
+        <string id="template_file_error_text" text="Les fichiers de modèle n'ont pas pu être modifiés : {TEMPLATE_NAMES}. Vérifiez qu'ils ne sont pas ouverts dans un autre programme ni en lecture seule."/>
         
         <!-- Settings string-->
         <string id="attribut_automatic_assignment_option_title" text="Assignation automatique des attributs" />
@@ -41,6 +43,21 @@
         <string id="unselected_perk_random_assignment_option_title" text="Assignation aléatoire des Atouts non sélectionné" />
         <string id="unselected_perk_random_assignment_option_hint" text="Hero's Path doit-il choisir une assignation aléatoire pour les atouts non sélectionés dans le template?" />
         <string id="reset_all_perks_on_force_apply_template_title" text="Réinitialiser tous les atouts avec Appliquer le modèle" />
-        <string id="reset_all_perks_on_force_apply_template_hint" text="Lorsque cette option est activée, cliquer sur le bouton Appliquer le modèle dans l'écran de développement du personnage réinitialisera tous les atouts actuellement sélectionnés avant d'appliquer le modèle assigné. Cela permet au modèle de remplacer les atouts déjà sélectionnés." />    
+        <string id="reset_all_perks_on_force_apply_template_hint" text="Lorsque cette option est activée, cliquer sur le bouton Appliquer le modèle dans l'écran de développement du personnage réinitialisera tous les atouts actuellement sélectionnés avant d'appliquer le modèle assigné. Cela permet au modèle de remplacer les atouts déjà sélectionnés." />
+        <string id="general_settings_title" text="Général" />
+        <string id="auto_template_assignment_title" text="Attribution automatique des modèles" />
+        <string id="auto_template_assignment_hint" text="Assignation automatiquement des modèles aux nouveau-nés et aux héros qui rejoignent votre clan. Si désactivé, aucun modèle n'est attribué automatiquement." />
+        <string id="new_birth_assignment_title" text="Naissances" />
+        <string id="new_birth_assignment_hint" text="Assignation automatiquement un modèle aux enfants nés dans votre clan." />
+        <string id="hero_joins_clan_assignment_title" text="Héros rejoignant le clan" />
+        <string id="hero_joins_clan_assignment_hint" text="Assignation automatiquement un modèle aux héros qui rejoignent votre clan." />
+        <string id="clan_needs_distribution_title" text="Répartir selon les besoins du clan" />
+        <string id="new_birth_clan_needs_distribution_hint" text="Assigne un modèle à chaque nouveau-né de votre clan selon les poids définis sur la page Hero's Path - Poids des modèles selon les besoins du clan." />
+        <string id="hero_joins_clan_needs_distribution_hint" text="Assigne un modèle à chaque héros qui rejoint votre clan selon les poids définis sur la page Hero's Path - Poids des modèles selon les besoins du clan." />
+        <string id="random_distribution_title" text="Répartition aléatoire" />
+        <string id="random_distribution_hint" text="Les modèles sont tirés au hasard. Les poids des besoins du clan sont ignorés et restent inchangés." />
+        <string id="skill_level_distribution_title" text="Répartir selon la meilleure correspondance de compétences" />
+        <string id="skill_level_distribution_hint" text="Assigne à chaque héros qui rejoint votre clan le modèle dont les priorités de compétences correspondent le mieux à ses niveaux." />
+        <string id="template_weights_page_title" text="Poids des modèles selon les besoins du clan" />
     </strings>
 </base>

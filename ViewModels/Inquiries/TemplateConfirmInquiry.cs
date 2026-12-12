@@ -2,7 +2,7 @@ using System;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 
 internal static class TemplateConfirmInquiry
 {

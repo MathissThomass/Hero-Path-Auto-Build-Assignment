@@ -4,11 +4,13 @@ using System.Linq;
 using HeroPathAutoBuildAssignment.Data;
 using HeroPathAutoBuildAssignment.Models;
 using HeroPathAutoBuildAssignment.Utils;
+using HeroPathAutoBuildAssignment.ViewModels.HeroSelection;
+using HeroPathAutoBuildAssignment.ViewModels.Inquiries;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
 
-namespace HeroPathAutoBuildAssignment.ViewModels;
+namespace HeroPathAutoBuildAssignment.ViewModels.Skills;
 
 public class TemplateManagerSkillGridVM : ViewModel
 {
@@ -25,15 +27,15 @@ public class TemplateManagerSkillGridVM : ViewModel
     // Set while the slider is synchronized with the selected skill, so the programmatic update is not written back to the template.
     private bool _suppressPriorityApply;
 
-    private TemplateManagerCharacter TemplateCharacter { get; }
+    private TemplateManagerCharacter Template { get; }
 
     public SkillObject CurrentSkillObject => _currentSkillVM.Skill;
 
-    public TemplateManagerSkillGridVM(TemplateManagerCharacter templateCharacter,
+    public TemplateManagerSkillGridVM(TemplateManagerCharacter template,
         List<TemplateManagerCharacter> allTemplates, Action<TemplateManagerCharacter> onSaveTemplate,
         Action onExecuteOpenHeroSelectionForImportPerks, TemplateHeroSelectionPopupVM heroSelectionPopupVm)
     {
-        TemplateCharacter = templateCharacter;
+        Template = template;
         _allTemplates = allTemplates;
         _skillsVM = new MBBindingList<TemplateManagerSkillVM>();
         _useWarSailsSkillGrid = CharacterUtils.IsWarSailsActive();
@@ -56,7 +58,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     {
         foreach (var skillVm in _skillsVM)
         {
-            skillVm.SkillPriority = TemplateCharacter.GetSkillPriority(skillVm.Skill);
+            skillVm.SkillPriority = Template.GetSkillPriority(skillVm.Skill);
         }
 
         RefreshAllSkillPerksState();
@@ -79,13 +81,13 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     public void ExecuteSaveTemplate()
     {
-        if (!TemplateCharacter.IsFromNewCreatedTemplate || TemplateCharacter.IsNameConfirmed)
+        if (!Template.IsFromNewCreatedTemplate || Template.IsNameConfirmed)
         {
             SaveTemplate();
         }
         else
         {
-            TemplateNameInquiry.Show(OnEnterNameAfter, TemplateCharacter, _allTemplates);
+            TemplateNameInquiry.Show(OnEnterNameAfter, Template, _allTemplates);
         }
     }
 
@@ -101,27 +103,32 @@ public class TemplateManagerSkillGridVM : ViewModel
 
     private void ExecuteClearSkillPerks()
     {
-        TemplateCharacter.ClearPerkSkill(_currentSkillVM.Skill);
+        Template.ClearPerkSkill(_currentSkillVM.Skill);
         _currentSkillVM.RefreshSkillPerksState();
     }
 
     private void ExecuteClearAllPerks()
     {
-        TemplateCharacter.ClearAllPerks();
+        Template.ClearAllPerks();
         RefreshAllSkillPerksState();
     }
 
     private void OnEnterNameAfter(string saveName)
     {
-        TemplateCharacter.Name = saveName;
-        TemplateCharacter.IsNameConfirmed = true;
+        Template.Name = saveName;
+        Template.IsNameConfirmed = true;
         SaveTemplate();
     }
 
     private void SaveTemplate()
     {
-        TemplateSaveManager.SaveTemplate(TemplateCharacter);
-        _onSaveTemplate(TemplateCharacter);
+        if (!TemplateSaveManager.SaveTemplate(Template))
+        {
+            TemplateFileErrorInquiry.Show([Template.Name]);
+            return;
+        }
+
+        _onSaveTemplate(Template);
     }
 
     private void RefreshHeroSkills()
@@ -130,8 +137,8 @@ public class TemplateManagerSkillGridVM : ViewModel
         var skillObjectList = CharacterUtils.GetSkillsInGridOrder();
         foreach (SkillObject current in skillObjectList)
         {
-            SkillsVM.Add(new TemplateManagerSkillVM(current, TemplateCharacter,
-                TemplateCharacter.GetSkillPriority(current), OnSkillSelectedChange));
+            SkillsVM.Add(new TemplateManagerSkillVM(current, Template,
+                Template.GetSkillPriority(current), OnSkillSelectedChange));
         }
 
         SkillsVM[0].IsInspected = true;
@@ -161,7 +168,7 @@ public class TemplateManagerSkillGridVM : ViewModel
     private void ApplyPriorityToCurrentSkill(float skillPriority)
     {
         _currentSkillVM.SkillPriority = skillPriority;
-        TemplateCharacter.SetSkillPriority(_currentSkillVM.Skill, skillPriority);
+        Template.SetSkillPriority(_currentSkillVM.Skill, skillPriority);
     }
 
     [DataSourceProperty] public bool UseWarSailsSkillGrid => _useWarSailsSkillGrid;
